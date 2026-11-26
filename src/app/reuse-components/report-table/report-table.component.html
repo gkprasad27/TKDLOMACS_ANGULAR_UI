@@ -37,7 +37,7 @@
         }
 
 
-        @if(routeParam == 'payslip' || routeParam == 'ptstatement' || routeParam == 'glsireport' || routeParam == 'esireport' || routeParam == 'epfstatement' || routeParam == 'salarybankstatement') {
+        @if(routeParam == 'payslip' || routeParam == 'ptstatement' || routeParam == 'glsireport' || routeParam == 'esireport' || routeParam == 'epfstatement' || routeParam == 'salarybankstatement'|| routeParam == 'payrolestatement') {
 
         <mat-form-field class="col-3">
           <mat-label>Select Month</mat-label>
@@ -250,7 +250,8 @@
         ||routeParam=='Salesanalysisbybranch'||routeParam=='ProductWiseMonthlyPurchase'||routeParam=='DailySales'||routeParam=='Shift'||routeParam=='ProductPriceList'
         ||routeParam=='ReceiptsAndPaymentsDetailed'||routeParam=='ReceiptsAndPaymentsSummary'||routeParam=='SMSSummary'||routeParam=='SalesGST'||routeParam=='24HrsSaleValue6AmTo6Am'
         ||routeParam=='TrialBalance'||routeParam=='24HrsMeterReading'||routeParam=='ClosingBalance'||routeParam=='BankReconciliation'||routeParam=='StockValuation'||routeParam=='FourColumnCashBook'||routeParam=='FourColumnCashBook'||routeParam=='ProductMonthWisePurchaseLtrs'
-        ||routeParam=='BranchWiseMonthlySalesByLiters'||routeParam=='BranchWiseStockStatementLtrs'||routeParam=='BranchWiseStockStatementQty'||routeParam=='einvoice'||routeParam=='purchaseinvoicereport'||routeParam=='journalvoucherreport'||routeParam=='payslip'||routeParam=='salaryprocess'||routeParam=='ptstatement'||routeParam=='glsireport'||routeParam=="esireport"||routeParam=="epfstatement"||routeParam=="salarybankstatement")
+        ||routeParam=='BranchWiseMonthlySalesByLiters'||routeParam=='BranchWiseStockStatementLtrs'||routeParam=='BranchWiseStockStatementQty'||routeParam=='einvoice'||routeParam=='purchaseinvoicereport'||routeParam=='journalvoucherreport'||routeParam=='payslip'||routeParam=='salaryprocess'||
+        routeParam=='ptstatement'||routeParam=='glsireport'||routeParam=="esireport"||routeParam=="epfstatement"||routeParam=="salarybankstatement"|| routeParam == 'payrolestatement')
         {
         <div class="d-flex align-items-center">
           <button mat-raised-button class="button-color-bule text-white ml-2"
@@ -266,9 +267,10 @@
         @for(header of getHeaders | keyvalue: keepOrder; track header) {
         <div class="col-6">
           <span style="margin-right: 30px; margin-bottom: 5px;">
-            <strong style="min-width: 150px; display: inline-block;">{{ getTranslationKey(header.key)
+            @if(headerData[0][header.key]) {
+            <strong style="min-width: 150px; display: inline-block;" >{{ getTranslationKey(header.key)
               | translate }}</strong>
-            : {{ headerData[0][header.key] }}
+            : } {{ headerData[0][header.key] }}
           </span>
         </div>
         }
@@ -432,8 +434,11 @@
               {{ getTranslationKey(header.key) | translate }}
 
             </strong>
-
-            :{{ formatCellValue(headerData[0][header.key], header.key) }}
+            @if(headerData[0][header.key]) {
+            : 
+            }
+            
+            {{ formatCellValue(headerData[0][header.key], header.key) }}
 
           </span>
 

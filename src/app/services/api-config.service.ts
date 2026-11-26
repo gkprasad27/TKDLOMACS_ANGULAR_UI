@@ -945,6 +945,8 @@ export class ApiConfigService {
 
   getBankStatementReport = `${environment.baseUrl}Reports/PayrollReport/GetBankStatementReport`;
 
+  getPayrollStatementReport = `${environment.baseUrl}Reports/PayrollReport/GetPayrollStatementReport`;
+
   /****************************** Settings *********************************************************** */
   getRoles = `${environment.baseUrl}Auth/getRoles`;
   getParentMenus = `${environment.baseUrl}Auth/getParentMenu`;

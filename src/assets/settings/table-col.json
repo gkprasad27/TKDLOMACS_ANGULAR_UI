@@ -2270,5 +2270,36 @@
       "colspan": 4,
       "TotalNetSalary": "TotalNetSalary"
     }
-  }
+  },
+  "payrolestatement": {
+    "q": "sdfsdfs", 
+    "w": "dfdfs", 
+    "e": "sdfsdfsd", 
+    "r": "sdfsdfsdf", 
+    "t": "dfsdfsd", 
+    "y": "sdfsdfsfs", 
+    "u": "sdfsdfsd", 
+    "i": "dfgdgdfg", 
+    "o": "dfgdsfgsf", 
+    "p": "dfgsfsfses", 
+    "a": "fsdfsdfsd", 
+    "s": "Dfgdgdfg", 
+    "d": "fsdfsd", 
+    "f": "sdfsdfsdf", 
+    "g": "sdfsdfsd", 
+    "h": "dgsfsdf", 
+    "j":"sfdfsdfsd", 
+    "k": "sdfsdfsdfs", 
+    "l": "dfgsfsfd", 
+    "z": "Sdfsfsfd",
+    "x":"Sfsdfsdfsd" ,
+     "headers": {
+      "empty": "",
+      "MonthName": "Month",
+      "Address": "Address",
+      "ReportDate": "Date",
+      "Phone": "Phone",
+      "CreatedBy": "Created By"
+    }
+}
 }
