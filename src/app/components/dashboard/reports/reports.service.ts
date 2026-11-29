@@ -180,7 +180,7 @@ export class ReportsService {
         return this.dynamicData;
       case 'payrolestatement':
         this.dynamicData.url = this.apiConfigService.getPayrollStatementReport;
-        this.dynamicData.listName = 'accountLedgerList';
+        this.dynamicData.listName = 'SalaryDetails';
         return this.dynamicData;
       default:
     }

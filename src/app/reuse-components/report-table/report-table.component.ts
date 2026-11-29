@@ -123,6 +123,15 @@ export class ReportTableComponent implements OnInit, OnChanges {
     { id: 12, name: 'December' }
   ];
 
+  groupHeaders = [
+    { title: 'Employee Details', colspan: 8 },
+    { title: 'Earnings', colspan: 3 },
+    { title: 'Gross Salary 1', rowspan: 2, color: '#D8CDE5' },
+    { title: 'Deductions', colspan: 8, color: '#f6f0f0' },
+    { title: 'Net Salary', rowspan: 2, color: '#D9A9C0' }
+  ];
+
+
 
   AccountLedgers = [];
   ReportBranches = [];

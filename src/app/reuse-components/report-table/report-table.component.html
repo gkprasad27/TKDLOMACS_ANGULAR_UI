@@ -37,7 +37,9 @@
         }
 
 
-        @if(routeParam == 'payslip' || routeParam == 'ptstatement' || routeParam == 'glsireport' || routeParam == 'esireport' || routeParam == 'epfstatement' || routeParam == 'salarybankstatement'|| routeParam == 'payrolestatement') {
+        @if(routeParam == 'payslip' || routeParam == 'ptstatement' || routeParam == 'glsireport' || routeParam ==
+        'esireport' || routeParam == 'epfstatement' || routeParam == 'salarybankstatement'|| routeParam ==
+        'payrolestatement') {
 
         <mat-form-field class="col-3">
           <mat-label>Select Month</mat-label>
@@ -251,7 +253,8 @@
         ||routeParam=='ReceiptsAndPaymentsDetailed'||routeParam=='ReceiptsAndPaymentsSummary'||routeParam=='SMSSummary'||routeParam=='SalesGST'||routeParam=='24HrsSaleValue6AmTo6Am'
         ||routeParam=='TrialBalance'||routeParam=='24HrsMeterReading'||routeParam=='ClosingBalance'||routeParam=='BankReconciliation'||routeParam=='StockValuation'||routeParam=='FourColumnCashBook'||routeParam=='FourColumnCashBook'||routeParam=='ProductMonthWisePurchaseLtrs'
         ||routeParam=='BranchWiseMonthlySalesByLiters'||routeParam=='BranchWiseStockStatementLtrs'||routeParam=='BranchWiseStockStatementQty'||routeParam=='einvoice'||routeParam=='purchaseinvoicereport'||routeParam=='journalvoucherreport'||routeParam=='payslip'||routeParam=='salaryprocess'||
-        routeParam=='ptstatement'||routeParam=='glsireport'||routeParam=="esireport"||routeParam=="epfstatement"||routeParam=="salarybankstatement"|| routeParam == 'payrolestatement')
+        routeParam=='ptstatement'||routeParam=='glsireport'||routeParam=="esireport"||routeParam=="epfstatement"||routeParam=="salarybankstatement"||
+        routeParam == 'payrolestatement')
         {
         <div class="d-flex align-items-center">
           <button mat-raised-button class="button-color-bule text-white ml-2"
@@ -268,7 +271,7 @@
         <div class="col-6">
           <span style="margin-right: 30px; margin-bottom: 5px;">
             @if(headerData[0][header.key]) {
-            <strong style="min-width: 150px; display: inline-block;" >{{ getTranslationKey(header.key)
+            <strong style="min-width: 150px; display: inline-block;">{{ getTranslationKey(header.key)
               | translate }}</strong>
             : } {{ headerData[0][header.key] }}
           </span>
@@ -435,9 +438,9 @@
 
             </strong>
             @if(headerData[0][header.key]) {
-            : 
+            :
             }
-            
+
             {{ formatCellValue(headerData[0][header.key], header.key) }}
 
           </span>
@@ -461,310 +464,332 @@
 
     @for(row of initialData; track $index; let i = $index) {
 
-      <div style="
+    <div style="
       min-height: 700px;
             height: 700px;
             max-height: 700px;
             box-sizing: border-box;
-            page-break-after: always;
-            break-after: page;
+            margin-bottom: 50px;
             page-break-inside: avoid;
             break-inside: avoid;
-            overflow: hidden;">
+            overflow: hidden;" [ngStyle]="(i + 1) % 2 === 0 
+       ? {'break-after': 'page', 'page-break-after': 'always'} 
+       : {}">
 
- <div style="
+      <div style="
         text-align: center;
         margin-bottom: 10px;
         padding-bottom: 6px;
         border-bottom: 1px solid #d9d9d9;
-      " >
+      ">
 
-      <div style="
+        <div style="
           font-size: 15px;
           font-weight: bold;
           margin-bottom: 3px;
         ">
 
-        THE KRISHNA DISTRICT LORRY OWNERS MUTUALLY AIDED CO-OPERATIVE STORES LIMITED
+          THE KRISHNA DISTRICT LORRY OWNERS MUTUALLY AIDED CO-OPERATIVE STORES LIMITED
 
-      </div>
+        </div>
 
-      <div style="
+        <div style="
           font-size: 14px;
           font-weight: 600;
         ">
 
-        Pay Slip Report
+          Pay Slip Report
+
+        </div>
 
       </div>
 
-    </div>
-
-    <div style="
+      <div style="
         margin-bottom: 10px;
         font-size: 13px;
       ">
 
-      <div style="margin-bottom: 2px; display: flex; flex-wrap: wrap;">
+        <div style="margin-bottom: 2px; display: flex; flex-wrap: wrap;">
 
-        <div [style.flex]="'0 0 50%'">
-          <span style=" display: inline-block; margin-bottom: 2px; ">
-            <strong style=" min-width: 150px; display: inline-block; "> Branch </strong>
-            : {{ row?.header?.Branch_Name }}
-          </span>
+          <div [style.flex]="'0 0 50%'">
+            <span style=" display: inline-block; margin-bottom: 2px; ">
+              <strong style=" min-width: 150px; display: inline-block; "> Branch </strong>
+              : {{ row?.header?.Branch_Name }}
+            </span>
+          </div>
+
+          <div [style.flex]="'0 0 50%'">
+            <span style=" display: inline-block; margin-bottom: 2px; ">
+              <strong style=" min-width: 150px; display: inline-block; "> Month </strong>
+              : {{ row?.header?.Sal_Month }}
+            </span>
+          </div>
+
+          <div [style.flex]="'0 0 50%'">
+            <span style=" display: inline-block; margin-bottom: 2px; ">
+              <strong style=" min-width: 150px; display: inline-block; "> Address </strong>
+              : {{ row?.header?.Address }}
+            </span>
+          </div>
+
+
+          <div [style.flex]="'0 0 50%'">
+            <span style=" display: inline-block; margin-bottom: 2px; ">
+              <strong style=" min-width: 150px; display: inline-block; "> Date </strong>
+              : {{ row?.header?.Report_Date }}
+            </span>
+          </div>
+
+
+          <div [style.flex]="'0 0 50%'">
+            <span style=" display: inline-block; margin-bottom: 2px; ">
+              <strong style=" min-width: 150px; display: inline-block; "> Phone </strong>
+              : {{ row?.header?.Company_Phone }}
+            </span>
+          </div>
+
+
+          <div [style.flex]="'0 0 50%'">
+            <span style=" display: inline-block; margin-bottom: 2px; ">
+              <strong style=" min-width: 150px; display: inline-block; "> Created By </strong>
+              : {{ row?.header?.Created_By }}
+            </span>
+          </div>
+
         </div>
 
-        <div [style.flex]="'0 0 50%'">
-          <span style=" display: inline-block; margin-bottom: 2px; ">
-            <strong style=" min-width: 150px; display: inline-block; "> Month </strong>
-            : {{ row?.header?.Sal_Month }}
-          </span>
-        </div>
-
-        <div [style.flex]="'0 0 50%'">
-          <span style=" display: inline-block; margin-bottom: 2px; ">
-            <strong style=" min-width: 150px; display: inline-block; "> Address </strong>
-            : {{ row?.header?.Address }}
-          </span>
-        </div>
-
-
-        <div [style.flex]="'0 0 50%'">
-          <span style=" display: inline-block; margin-bottom: 2px; ">
-            <strong style=" min-width: 150px; display: inline-block; "> Date </strong>
-            : {{ row?.header?.Report_Date }}
-          </span>
-        </div>
-
-
-        <div [style.flex]="'0 0 50%'">
-          <span style=" display: inline-block; margin-bottom: 2px; ">
-            <strong style=" min-width: 150px; display: inline-block; "> Phone </strong>
-            : {{ row?.header?.Company_Phone }}
-          </span>
-        </div>
-
-
-        <div [style.flex]="'0 0 50%'">
-          <span style=" display: inline-block; margin-bottom: 2px; ">
-            <strong style=" min-width: 150px; display: inline-block; "> Created By </strong>
-            : {{ row?.header?.Created_By }}
-          </span>
-        </div>
 
       </div>
 
 
-    </div>
-
-
-    <div style="
+      <div style="
         margin-bottom: 15px;
         padding-bottom: 6px;
         border-top: 3px solid black;
         padding-top: 10px;
       ">
 
-      <div style="
+        <div style="
         text-align: center;
           font-size: 15px;
           font-weight: bold;
           margin-bottom: 25px;
         ">
 
-        K.D.L.O.M.A.C.S,MUSEUM ROAD, GOVERNORPET,VIJAYAWADA 520 002 WAGESLIP (FORM XI)
+          K.D.L.O.M.A.C.S,MUSEUM ROAD, GOVERNORPET,VIJAYAWADA 520 002 WAGESLIP (FORM XI)
 
-      </div>
+        </div>
 
-      <div style="font-size: 15px;
+        <div style="font-size: 15px;
           margin-bottom: 3px;">
-        <ol>
-          <li style="padding-bottom: 8px;">
-            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;">   Employee Code </span> <span> {{ row?.header?.Emp_Code }} </span>
-            </div>
-          </li>
-           <li style="padding-bottom: 8px;">
-            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Name of the
-                Employee </span> <span> {{ row?.header?.Emp_Name }} </span>
-            </div>
-          </li>
-          <li style="padding-bottom: 8px;">
-            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Designation
-              </span> <span> {{ row?.header?.Designation_Name }}, {{ row?.header?.Branch_Name }} </span> </div>
-          </li>
-          <li style="padding-bottom: 8px;">
-            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> No. of days
-                worked </span> <span> {{ row?.header?.Days_Worked }} </span>
-            </div>
-          </li>
-          <li style="padding-bottom: 8px;">
-            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Overtime
-                wages earned </span> <span> {{ row?.header?.Overtime_Wages_Earned }} </span> </div>
-          </li>
-          <li style="padding-bottom: 8px;">
-            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Gross wages
-                earned </span> <span> {{ row?.footer?.Gross_Earnings }} </span> </div>
-          </li>
-        </ol>
-      </div>
+          <ol>
+            <li style="padding-bottom: 8px;">
+              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Employee
+                  Code </span> <span> {{ row?.header?.Emp_Code }} </span>
+              </div>
+            </li>
+            <li style="padding-bottom: 8px;">
+              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Name of the
+                  Employee </span> <span> {{ row?.header?.Emp_Name }} </span>
+              </div>
+            </li>
+            <li style="padding-bottom: 8px;">
+              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Designation
+                </span> <span> {{ row?.header?.Designation_Name }}, {{ row?.header?.Branch_Name }} </span> </div>
+            </li>
+            <li style="padding-bottom: 8px;">
+              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> No. of days
+                  worked </span> <span> {{ row?.header?.Days_Worked }} </span>
+              </div>
+            </li>
+            <li style="padding-bottom: 8px;">
+              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Overtime
+                  wages earned </span> <span> {{ row?.header?.Overtime_Wages_Earned }} </span> </div>
+            </li>
+            <li style="padding-bottom: 8px;">
+              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Gross wages
+                  earned </span> <span> {{ row?.footer?.Gross_Earnings }} </span> </div>
+            </li>
+          </ol>
+        </div>
 
-      <div style="display: flex; margin: 0px 24px;">
-        <div style="width: 50%; ">
+        <div style="display: flex; margin: 0px 24px;">
+          <div style="width: 50%; ">
 
-          <div style="font-weight: bold;padding-bottom: 8px;"> 6. Details of Earnings </div>
-          <div> a] Nature of Earnings </div>
+            <div style="font-weight: bold;padding-bottom: 8px;"> 6. Details of Earnings </div>
+            <div> a] Nature of Earnings </div>
 
-          <ol style="padding: 0px 18px; margin-bottom: 0px;">
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[0]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[0]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[1]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[1]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[2]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[2]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[3]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[3]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[4]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[4]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px; list-style: none; min-height: 20px;">
-              <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+            <ol style="padding: 0px 18px; margin-bottom: 0px;">
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[0]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[0]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[1]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[1]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[2]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[2]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[3]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[3]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[4]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[4]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px; list-style: none; min-height: 20px;">
+                <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
                   (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Name : '' }}
                 </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Amount : '' }} </span>
               </div> -->
-            </li>
-            <li style="padding-bottom: 8px; list-style: none; min-height: 20px;">
-              <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+              </li>
+              <li style="padding-bottom: 8px; list-style: none; min-height: 20px;">
+                <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
                   (tableData && tableData.length) ? tableData[5].Component_Name : '' }}
                 </span> <span> {{ (tableData && tableData.length) ? tableData[5].Component_Amount : '' }} </span>
               </div> -->
-            </li>
+              </li>
               <!-- <li style="padding-bottom: 8px; list-style: none; min-height: 20px;"> -->
               <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
                   (tableData && tableData.length) ? tableData[5].Component_Name : '' }}
                 </span> <span> {{ (tableData && tableData.length) ? tableData[5].Component_Amount : '' }} </span>
               </div> -->
-            <!-- </li> -->
-          </ol>
+              <!-- </li> -->
+            </ol>
 
-          <div style="display: flex;padding-bottom: 8px;"> <span style="width: 300px; min-width: 300px; "> a] Total Earnings
-            </span> <span> {{ row?.footer?.Gross_Earnings }} </span>
+            <div style="display: flex;padding-bottom: 8px;"> <span style="width: 300px; min-width: 300px; "> a] Total
+                Earnings
+              </span> <span> {{ row?.footer?.Gross_Earnings }} </span>
+            </div>
+
+            <div style="display: flex;padding-bottom: 8px;"> <span
+                style="width: 300px; min-width: 300px; font-weight: bold; "> 8. Net wage
+                payable
+              </span> <span> {{ row?.footer?.Net_Salary }} </span>
+            </div>
+
+            <div style="display: flex;padding-bottom: 8px;"> <span
+                style="width: 300px; min-width: 300px; font-weight: bold; "> 9. Date of
+                Issue of Wage Slip
+              </span> <span> {{ row?.header?.Report_Date | date: 'dd-MMM-yy' }} </span>
+            </div>
+
+            <div style="display: flex;padding-bottom: 8px;"> <span
+                style="width: 300px; min-width: 300px; font-weight: bold; "> 10. Signature
+                of the pay in-charge
+              </span> <span> </span>
+            </div>
+
           </div>
+          <div style="width: 50%; ">
 
-          <div style="display: flex;padding-bottom: 8px;"> <span style="width: 300px; min-width: 300px; font-weight: bold; "> 8. Net wage
-              payable
-            </span> <span> {{ row?.footer?.Net_Salary }} </span>
-          </div>
+            <div style="font-weight: bold;padding-bottom: 8px;"> 7. Details of Deductions </div>
+            <div> a] Nature of Deductions </div>
 
-          <div style="display: flex;padding-bottom: 8px;"> <span style="width: 300px; min-width: 300px; font-weight: bold; "> 9. Date of
-              Issue of Wage Slip
-            </span> <span> {{ row?.header?.Report_Date | date: 'dd-MMM-yy' }} </span>
-          </div>
-
-          <div style="display: flex;padding-bottom: 8px;"> <span style="width: 300px; min-width: 300px; font-weight: bold; "> 10. Signature
-              of the pay in-charge
-            </span> <span> </span>
-          </div>
-
-        </div>
-        <div style="width: 50%; ">
-
-          <div style="font-weight: bold;padding-bottom: 8px;"> 7. Details of Deductions </div>
-          <div> a] Nature of Deductions </div>
-
-          <ol style="padding: 0px 18px; margin-bottom: 0px;">
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[6]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[6]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[7]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[7]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[8]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[8]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[9]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[9]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[10]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[10]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <li style="padding-bottom: 8px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
-                  (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[11]?.Component_Name : '' }}
-                </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[11]?.Component_Amount : '' }} </span>
-              </div>
-            </li>
-            <!-- <li style="padding-bottom: 8px; list-style: none; min-height: 20px;"> -->
+            <ol style="padding: 0px 18px; margin-bottom: 0px;">
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[5]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[6]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[6]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[7]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[7]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[8]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[8]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[9]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[9]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[10]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[10]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <li style="padding-bottom: 8px;">
+                <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+                    (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[11]?.Component_Name : '' }}
+                  </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
+                    row?.payslipList[11]?.Component_Amount : '' }} </span>
+                </div>
+              </li>
+              <!-- <li style="padding-bottom: 8px; list-style: none; min-height: 20px;"> -->
               <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
                   (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[12]?.Component_Name : '' }}
                 </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[12]?.Component_Amount : '' }} </span>
               </div> -->
-            <!-- </li> -->
-          </ol>
+              <!-- </li> -->
+            </ol>
 
-          <div style="display: flex;padding-bottom: 8px;"> <span style="width: 300px; min-width: 300px; "> b] Total Deductions
-            </span> <span> {{ row?.footer?.Total_Deductions }} </span>
-          </div>
+            <div style="display: flex;padding-bottom: 8px;"> <span style="width: 300px; min-width: 300px; "> b] Total
+                Deductions
+              </span> <span> {{ row?.footer?.Total_Deductions }} </span>
+            </div>
 
-        </div>
-      </div>
-
-      <div style="display: flex; margin: 0px 24px;">
-        <div style="width: 50%;">
-          <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> Received wage slip for the month of
-            </span> <span> {{ getMonthName(row?.header?.Sal_Month) }} </span>
           </div>
         </div>
-         <div style="width: 50%;">
-          <div style="display: flex;"> <span style="width: 300px; min-width: 300px; text-align: center; font-weight: bold;"> Signature of the employee
-            </span> <span> </span>
+
+        <div style="display: flex; margin: 0px 24px;">
+          <div style="width: 50%;">
+            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> Received wage slip for the
+                month of
+              </span> <span> {{ getMonthName(row?.header?.Sal_Month) }} </span>
+            </div>
+          </div>
+          <div style="width: 50%;">
+            <div style="display: flex;"> <span
+                style="width: 300px; min-width: 300px; text-align: center; font-weight: bold;"> Signature of the
+                employee
+              </span> <span> </span>
+            </div>
           </div>
         </div>
+
       </div>
 
     </div>
 
-    </div>
-    
     }
     }
 
@@ -986,10 +1011,241 @@
 
     </table>
     }
+    @else if(routeParam === 'payrolestatement') {
 
 
-    @else {
 
+    <div class="payroll-container"
+      style="width:100%;box-sizing:border-box;font-family:'Times New Roman',serif;color:#000;background:#fff;">
+
+      <!-- <div style="text-align:center;margin-bottom:5px;">
+    <div style="font-size:20px;text-decoration:underline;">
+      The Krishna District Lorry Owners Mutually Aided Cooperative Stores Ltd
+    </div>
+
+    <div style="font-size:18px;text-decoration:underline;margin-top:3px;">
+      Payroll Report
+    </div>
+  </div> -->
+
+      <!-- <table style="width:100%;border-collapse:collapse;margin-bottom:5px;font-size:14px;">
+    <tr>
+      <td style="width:50%;border:none;padding-left:40px;line-height:20px;">
+        Address : {{ reportDetails.address }}<br>
+        Phone : {{ reportDetails.phone }}
+      </td>
+
+      <td style="width:50%;border:none;text-align:right;padding-right:40px;line-height:20px;">
+        Month : {{ reportDetails.month }}<br>
+        Report Date : {{ reportDetails.reportDate }}<br>
+        Created By : {{ reportDetails.createdBy }}
+      </td>
+    </tr>
+  </table> -->
+
+      <!-- PAYROLL TABLE -->
+      <div style="width:100%;overflow-x:auto;">
+
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;font-family:Arial,sans-serif;">
+
+          <!-- COLUMN WIDTHS -->
+          <colgroup>
+            <!-- Employee Details (8) -->
+            <col style="width:2.5%">
+            <col style="width:4.5%">
+            <col style="width:6.5%">
+            <col style="width:13.5%">
+            <col style="width:7%">
+            <col style="width:5.5%">
+            <col style="width:5%">
+            <col style="width:4.5%">
+
+            <!-- Earnings (3) -->
+            <col style="width:4%">
+            <col style="width:4%">
+            <col style="width:5%">
+
+            <!-- Gross Salary (1) -->
+            <col style="width:5%">
+
+            <!-- Deductions (8) -->
+            <col style="width:3.5%">
+            <col style="width:3.5%">
+            <col style="width:3.5%">
+            <col style="width:3.5%">
+            <col style="width:3%">
+            <col style="width:3.5%">
+            <col style="width:3.5%">
+            <col style="width:5.5%">
+
+            <!-- Net Salary (1) -->
+            <col style="width:5.5%">
+          </colgroup>
+
+          <thead>
+
+            <!-- GROUP HEADER -->
+            <tr style="height:25px;text-align:center;">
+
+              @for (group of groupHeaders; track group.title) {
+              <th [attr.colspan]="group.colspan || null" [attr.rowspan]="group.rowspan || null"
+                [style.background-color]="group.color || '#FFFFFF'"
+                style="border:1px solid #333;padding:3px;font-weight:normal;">
+                {{ group.title }}
+              </th>
+              }
+
+            </tr>
+
+            <!-- COLUMN HEADER -->
+            <tr style="height:48px;text-align:center;">
+
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">S.No</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Emp_Code</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Branch</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Employee Name</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Father/Husb<br>Name</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">D.O.J</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Desig.</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Working<br>Days</th>
+
+              <!-- EARNINGS -->
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Basic</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">D.A</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Others<br>Allowances</th>
+
+              <!-- DEDUCTIONS HEADERS: WHITE -->
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">E.S.I</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">L.I.C</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">E.P.F</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">G.S.L.I</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">P.T</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">C.S.L.I</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Others</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Total<br>Deduction</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <!-- DYNAMIC EMPLOYEE ROWS -->
+            @for (emp of tableData; track emp.sno) {
+
+            <tr style="height:20px;text-align:center;">
+
+              <!-- EMPLOYEE DETAILS -->
+              <td style="border:1px solid #333;">{{ emp.SNo }}</td>
+              <td style="border:1px solid #333;">{{ emp.Emp_Code }}</td>
+              <td style="border:1px solid #333;">{{ emp.Branch }}</td>
+              <td style="border:1px solid #333;text-align:left;">{{ emp.EmployeeName }}</td>
+              <td style="border:1px solid #333;">{{ emp.FatherHusbName }}</td>
+              <td style="border:1px solid #333;">{{ (emp.DOJ | date) }}</td>
+              <td style="border:1px solid #333;">{{ emp.Desig }}</td>
+              <td style="border:1px solid #333;">{{ emp.WorkingDays }}</td>
+
+              <!-- EARNINGS -->
+              <td style="border:1px solid #333;">{{ emp.Basic }}</td>
+              <td style="border:1px solid #333;">{{ emp.DA }}</td>
+              <td style="border:1px solid #333;">{{ emp.OthersAllowances }}</td>
+
+              <!-- GROSS SALARY: PURPLE -->
+              <td style="border:1px solid #333;background-color: rgb(216, 205, 229);">
+                {{ emp.GrossSalary }}
+              </td>
+
+              <!-- DEDUCTIONS: WHITE -->
+              <td style="border:1px solid #333;">{{ emp.ESI }}</td>
+              <td style="border:1px solid #333;">{{ emp.LIC }}</td>
+              <td style="border:1px solid #333;">{{ emp.EPF }}</td>
+              <td style="border:1px solid #333;">{{ emp.GSLI }}</td>
+              <td style="border:1px solid #333;">{{ emp.PT }}</td>
+              <td style="border:1px solid #333;">{{ emp.CSLI }}</td>
+              <td style="border:1px solid #333;">{{ emp.Others }}</td>
+              <td style="border:1px solid #333;">{{ emp.TotalDeduction }}</td>
+
+              <!-- NET SALARY: PINK -->
+              <td style="border:1px solid #333;background-color: rgb(217, 169, 192);">
+                {{ emp.NetSalary }}
+              </td>
+
+            </tr>
+
+            }
+
+          </tbody>
+
+          <!-- TOTAL ROW -->
+          <tfoot style="display:table-row-group;">
+
+            <tr style="height:22px;text-align:center;">
+
+              <td colspan="5" style="border:none;"></td>
+
+              <td colspan="2" style="border:1px solid #333;text-align:center;">
+                Total
+              </td>
+
+              <td style="border:1px solid #333;"> </td>
+
+              <td style="border:1px solid #333;"> {{ footerData[0].Basic }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].DA }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].OthersAllowances }}  </td>
+
+              <!-- GROSS TOTAL COLUMN -->
+              <td style="border:1px solid #333; background-color: rgb(216, 205, 229);">
+               {{ footerData[0].GrossSalary }}  </td>
+
+              <!-- DEDUCTION TOTAL CELLS -->
+              <td style="border:1px solid #333;"> {{ footerData[0].ESI }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].LIC }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].EPF }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].GSLI }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].PT }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].CSLI }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].Others }}  </td>
+              <td style="border:1px solid #333;"> {{ footerData[0].TotalDeduction }}  </td>
+
+              <!-- NET TOTAL COLUMN -->
+              <td style="border:1px solid #333; background-color: rgb(217, 169, 192);">
+               {{ footerData[0].NetSalary }}  </td>
+
+            </tr>
+
+          </tfoot>
+
+        </table>
+
+      </div>
+
+      <!-- SIGNATURE SECTION -->
+      <table style="width:100%;margin-top:95px;border-collapse:collapse;font-size:14px;">
+        <tr>
+          <td style="width:20%;text-align:center;border:none;">
+            <u>Prepared By</u>
+          </td>
+
+          <td style="width:25%;text-align:center;border:none;">
+            <u>Checked By</u>
+          </td>
+
+          <td style="width:30%;text-align:center;border:none;">
+            <u>A.O</u>
+          </td>
+
+          <td style="width:25%;text-align:center;border:none;">
+            <u>SECRETARY</u>
+          </td>
+        </tr>
+      </table>
+
+
+    </div>
+
+
+
+    } @else {
 
     <table style="
         width: 100%;
