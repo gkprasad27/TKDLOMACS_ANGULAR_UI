@@ -66,6 +66,7 @@
     "accountTypeName": "Account Type",
     "openingBalance": "Opening Balance",
     "accountGroupId": "Account Group",
+    "accGrpName": "Account Group Name",
     "crOrDr": "Payment Type",
     "mailingName": "Mailing Name",
     "bankAccountNumber": "Bank Account Number",

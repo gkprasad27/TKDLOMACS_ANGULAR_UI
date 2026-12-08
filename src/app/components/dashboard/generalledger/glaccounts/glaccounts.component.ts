@@ -44,7 +44,7 @@ export class GlAccountsComponent  implements OnInit {
       this.modelFormData  =  this.formBuilder.group({
         ledgerId:0,
         ledgerCode: [null, [Validators.required, Validators.minLength(2), Validators.maxLength(20)]],
-        ledgerName: [null, [Validators.required, Validators.minLength(4), Validators.maxLength(50)]],
+        ledgerName: [null, [Validators.required, Validators.minLength(4)]],
         accountGroupId: [null, [Validators.required]],
         accountTypeId: [null],
         openingBalance: 0,
