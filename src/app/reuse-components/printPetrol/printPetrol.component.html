@@ -27,11 +27,11 @@
       {{ invoiceHdr.customerGstin }} 
     </div>
     <div class="sub-container1"
-      style="min-height: 20px; font-family: Verdana; font-size: 9px; position:fixed; top: 3.2%;left: 82%;">{{
+      style="min-height: 20px; font-family: Verdana; font-size: 9px; position:fixed; top: 4.2%;left: 82%;">{{
     invoiceHdr.stateCode }} </div>
     <div class="sub-container2"
-      style="position:fixed;top:5.2%; left:24%; min-height: 20px;font-size: 9px;font-family: Verdana;">
-      {{ (invoiceHdr.branchName)}} : {{(BranchPhone.phone)}} , {{(invoiceHdr.ledgerName=='CASH A/C')? 'Cash Bill' :
+      style="position:fixed;top:5.2%; left:42%; min-height: 20px;font-size: 9px;font-family: Verdana;">
+      {{(invoiceHdr.ledgerName=='CASH A/C')? 'Cash Bill' :
       'Credit Bill'}}
     </div>
     <div class="sub-container3" style="min-height: 20px;position:fixed; font-size: 9px; font-family: Verdana;">
