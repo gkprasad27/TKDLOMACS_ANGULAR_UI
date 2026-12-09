@@ -502,12 +502,12 @@ export class SalesInvoiceComponent implements OnInit {
               this.branchFormData.patchValue({
                 accountBalance: res.response['AccountBalance']
               });
-              // if (accountGroupId === 7576 && res.response['AccountBalance'] <= 0) {
-              //   this.isSaveDisabled = true;
-              //   this.alertService.openSnackBar(`Advance Party Account Balance Should not Be Less Than or Equal To Zero(${accountGroupId}) code`, Static.Close, SnackBar.error);
-              // } else {
-              //   this.isSaveDisabled = false;
-              // }
+              if (accountGroupId === 7576 && res.response['AccountBalance'] <= 0) {
+                this.isSaveDisabled = true;
+                this.alertService.openSnackBar(`Advance Party Account Balance Should not Be Less Than or Equal To Zero(${accountGroupId}) code`, Static.Close, SnackBar.error);
+              } else {
+                this.isSaveDisabled = false;
+              }
             }
           }
         }
