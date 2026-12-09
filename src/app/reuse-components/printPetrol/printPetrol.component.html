@@ -27,22 +27,22 @@
       {{ invoiceHdr.customerGstin }} 
     </div>
     <div class="sub-container1"
-      style="min-height: 20px; font-family: Verdana; font-size: 9px; position:fixed; top: 4.2%;left: 82%;">{{
+      style="min-height: 20px; font-family: Verdana; font-size: 9px; position:fixed; top: 4.5%;left: 83%;">{{
     invoiceHdr.stateCode }} </div>
     <div class="sub-container2"
-      style="position:fixed;top:5.2%; left:42%; min-height: 20px;font-size: 9px;font-family: Verdana;">
+      style="position:fixed;top:5.5%; left:42%; min-height: 20px;font-size: 9px;font-family: Verdana;">
       {{(invoiceHdr.ledgerName=='CASH A/C')? 'Cash Bill' :
       'Credit Bill'}}
     </div>
     <div class="sub-container3" style="min-height: 20px;position:fixed; font-size: 9px; font-family: Verdana;">
       <span class="sub-container3-span1" style="position:fixed; left: 23%; top:7.1%;"> {{ invoiceHdr.ledgerName }}
       </span>
-      <span class="sub-container3-span2" style="position:fixed; top:7.1%; left: 69%;">
+      <span class="sub-container3-span2" style="position:fixed; top:8%; left: 70%;">
         {{ invoiceHdr.invoiceNo }}
       </span>
     </div>
     <div class="sub-container4" style="position: fixed; min-height: 20px; font-size: 9px; font-family: Verdana;">
-      <span class="sub-container4-span1" style="position:fixed; top:9.3%; left: 27%;">
+      <span class="sub-container4-span1" style="position:fixed; top:10.5%; left: 28%;">
         {{ invoiceHdr.vehicleRegNo }}
       </span>
       <span class="sub-container4-span2" style="position:fixed; top:9.3%; left: 57%;">
@@ -64,7 +64,7 @@
                 style="padding-right: 20px; padding-left: 0px;  white-space: nowrap; max-width:175px;min-width:175px; font-size: 9px; font-family: Verdana;">
               {{detail.productName}} </td>
               <td
-                style="padding-left: 10px; font-size: 9px; font-family: Verdana; white-space: nowrap;max-width:33px;min-width:33px">
+                style="padding-left: 15px; font-size: 9px; font-family: Verdana; white-space: nowrap;max-width:33px;min-width:33px">
               {{detail.unitName}} </td>
               <td style="padding-left: 0px;font-size: 9px; font-family: Verdana; white-space: nowrap;max-width:32px;min-width:32px">
               {{detail.qty| number: '1.2-2'}} </td>
@@ -98,7 +98,7 @@
                 {{detail.igst}}% </td>
               }
               <td
-                style="padding-left: 15px; font-size: 9px; font-family: Verdana; white-space: nowrap;max-width:40px;min-width:40px;">
+                style="padding-left: 20px; font-size: 9px; font-family: Verdana; white-space: nowrap;max-width:40px;min-width:40px;">
                 {{
               (detail.grossAmount)*100/(100+(detail.cgst + detail.sgst))| number: '1.2-2'}} </td>
               @if (detail.cgst != '0' && detail.cgst != 0) {
@@ -145,12 +145,12 @@
         </tbody>
       </table>
     </div>
-    <div class="sub-container7" style="min-height: 20px;position: fixed;top: 32.5%;">
+    <div class="sub-container7" style="min-height: 20px;position: fixed;top: 33%;">
       <table>
         <tbody>
           <tr>
             <td class="form-style-control3"
-              style="padding-left: 205px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap;">
+              style="padding-left: 210px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap;">
               {{
             invoiceHdr.totalAmount| number: '1.2-2'}} </td>
             <!-- <td class="form-style-control3"
@@ -158,22 +158,22 @@
               {{
             invoiceHdr.tt| number: '1.2-2'}} 222 </td> -->
             <td class="form-style-control3"
-              style="padding-left: 10px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap;">
+              style="padding-left: 20px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap;">
               {{
             invoiceHdr.totalCgst| number: '1.2-2'}} </td>
             <td class="form-style-control3"
-              style="padding-left: 15px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap; ">
+              style="padding-left: 30px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap; ">
               {{
             invoiceHdr.totalSgst| number: '1.2-2'}} </td>
             <td class="form-style-control3"
-              style="padding-left: 10px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap; ">
+              style="padding-left: 25px;word-break: break-all;font-family: Verdana;font-size: 9px;white-space: nowrap; ">
               {{
             invoiceHdr.totalIgst| number: '1.2-2'}} </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="sub-container8" style="min-height: 20px;position:fixed; top:34.5%;">
+    <div class="sub-container8" style="min-height: 20px;position:fixed; top:35%;">
       <table>
         <tr>
           <td class="form-style-control4-id1"
@@ -181,13 +181,13 @@
             invoiceHdr.totaltaxAmount| number:
           '1.2-2'}} </td>
           <td class="form-style-control4-id2"
-            style="padding-left: 210px;font-family: Verdana;font-size: 9px;white-space: nowrap;"> <b>{{
+            style="padding-left: 220px;font-family: Verdana;font-size: 9px;white-space: nowrap;"> <b>{{
             invoiceHdr.grandTotal| number:
           '1.2-2'}}</b> </td>
         </tr>
       </table>
     </div>
-    <div class="sub-container9" style="min-height: 20px; position:fixed; top:36.2%;left:13%; ">
+    <div class="sub-container9" style="min-height: 20px; position:fixed; top:36.5%;left:13%; ">
       <table class="sub-container9-table" style="width:50%; font-size: 9px; font-family: Verdana; white-space:nowrap;">
         <tr>
           <td class="form-style-control5"> <b style="font-size: 9px;">{{ invoiceHdr.amountInWords}} </b> </td>
@@ -195,7 +195,7 @@
       </table>
     </div>
     <div class="sub-container10"
-      style="font-family: Verdana; position:fixed; top:38.5%; left: 23%; min-height: 20px; font-size: 9px;">
+      style="font-family: Verdana; position:fixed; top:39.5%; left: 23%; min-height: 20px; font-size: 9px;">
     {{(BranchPhone.sapCode)}} </div>
     <!-- <div class="sub-container10"
     style="font-family: Verdana; position:fixed; top:35.5%; left: 55%; min-height: 20px; font-size: 9px;">
