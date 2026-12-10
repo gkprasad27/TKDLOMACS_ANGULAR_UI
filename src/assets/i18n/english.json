@@ -1810,6 +1810,12 @@
     "ToDate": "To Date"
   },
   "TrialBalance": {
+    "accountGroupCode": "Account Group Code",
+    "accountGroupName": "Account Group Name",
+    "openingDebit": "Opening Debit",
+    "openingCredit": "Opening Credit",
+    "closingDebit": "Closing Debit",
+    "closingCredit": "Closing Credit",
     "title": "Trial Balance",
     "ledgerCode": "Ledger Code",
     "ledgername": "Ledger Name",

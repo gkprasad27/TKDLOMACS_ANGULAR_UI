@@ -34,7 +34,20 @@
           }
         </mat-form-field>
 
-        <mat-form-field class="col-3">
+        <div class="mat-mdc-form-field typeahead floating-dropdown col-3"
+          [class.filled]="modelFormData.get('accountGroupValue')?.value">
+          <label> {{ 'glaccounts.accountGroupId' | translate }} </label>
+          <input placeholder=" " formControlName="accountGroupValue" id="accountGroupValue"
+            shortcutkey="f2" autocomplete="off" [typeaheadOptionsLimit]="100000"
+            [typeahead]="accGrpList" typeaheadOptionField='id' class="form-control typeahead"
+            (typeaheadOnSelect)="setAccountGroup($event)" (focusout)="setAccountGroup($event)"
+            [typeaheadItemTemplate]="customItemTemplate" [typeaheadWaitMs]="200">
+          <ng-template #customItemTemplate let-model="item">
+            <span><strong>{{model.id}}</strong> - {{model.text}}</span>
+          </ng-template>
+        </div>
+
+        <!-- <mat-form-field class="col-3">
           <mat-label>{{'glaccounts.accountGroupId' | translate }}</mat-label>
           <mat-select formControlName="accountGroupId">
             @for (accGroup of accGrpList; track accGroup) {
@@ -43,7 +56,7 @@
               </mat-option>
             }
           </mat-select>
-        </mat-form-field>
+        </mat-form-field> -->
 
         <mat-form-field class="col-3">
           <mat-label>{{'glaccounts.accountTypeName' | translate }}</mat-label>

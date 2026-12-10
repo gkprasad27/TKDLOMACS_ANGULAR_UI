@@ -1,34 +1,35 @@
 import { Component, Inject, Optional, OnInit } from '@angular/core';
 import { AlertService } from '../../../../services/alert.service';
-import { MatDialogRef,  MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 import { UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
-import { StatusCodes } from '../../../../enums/common/common';
+import { SnackBar, StatusCodes } from '../../../../enums/common/common';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ApiConfigService } from '../../../../services/api-config.service';
 import { ApiService } from '../../../../services/api.service';
 
 import { CommonService } from 'src/app/services/common.service';
 import { SharedImportModule } from 'src/app/shared/shared-import';
-import { TranslateModule } from '@ngx-translate/core'; 
+import { TranslateModule } from '@ngx-translate/core';
+import { Static } from 'src/app/enums/common/static';
 
-@Component({ 
-    selector: 'app-glaccounts',
-    templateUrl: './glaccounts.component.html',
-    styleUrls: ['./glaccounts.component.scss'],
-    standalone: true,
-    imports: [SharedImportModule, TranslateModule]
+@Component({
+  selector: 'app-glaccounts',
+  templateUrl: './glaccounts.component.html',
+  styleUrls: ['./glaccounts.component.scss'],
+  standalone: true,
+  imports: [SharedImportModule, TranslateModule]
 })
 
-export class GlAccountsComponent  implements OnInit {
+export class GlAccountsComponent implements OnInit {
 
   modelFormData: FormGroup;
-  isSubmitted  =  false;
+  isSubmitted = false;
   formData: any;
-  accGrpList:any;
-  accTypeList:any;
-  paymentType:any;
-  pricingLevel:any;
+  accGrpList: any;
+  accTypeList: any;
+  paymentType: any;
+  pricingLevel: any;
 
   constructor(
     private alertService: AlertService,
@@ -37,48 +38,49 @@ export class GlAccountsComponent  implements OnInit {
     private spinner: NgxSpinnerService,
     private apiConfigService: ApiConfigService,
     private apiService: ApiService,
-    private commonService:CommonService,
+    private commonService: CommonService,
     // @Optional() is used to prevent error if no data is passed
-    @Optional() @Inject(MAT_DIALOG_DATA) public data: any ) {
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: any) {
 
-      this.modelFormData  =  this.formBuilder.group({
-        ledgerId:0,
-        ledgerCode: [null, [Validators.required, Validators.minLength(2), Validators.maxLength(20)]],
-        ledgerName: [null, [Validators.required, Validators.minLength(4)]],
-        accountGroupId: [null, [Validators.required]],
-        accountTypeId: [null],
-        openingBalance: 0,
-        GetPaymentTypelist: [null],
-        crOrDr: [null],
-        mailingName: [null],
-        bankAccountNumber: [null],
-        phone: [null],
-        email:[null],
-        mobile:[null],
-        cst:[null],
-        tin:[null],
-        pan:[null],
-        creditLimit:0,
-        creditPeriod:0,
-        pricinglevelId:[null],
-        address:[null],
-        narration:[null]
-      });
+    this.modelFormData = this.formBuilder.group({
+      ledgerId: 0,
+      ledgerCode: [null, [Validators.required, Validators.minLength(2), Validators.maxLength(20)]],
+      ledgerName: [null, [Validators.required, Validators.minLength(4)]],
+      accountGroupId: [null],
+      accountGroupValue: [null, [Validators.required]],
+      accountTypeId: [null],
+      openingBalance: 0,
+      GetPaymentTypelist: [null],
+      crOrDr: [null],
+      mailingName: [null],
+      bankAccountNumber: [null],
+      phone: [null],
+      email: [null],
+      mobile: [null],
+      cst: [null],
+      tin: [null],
+      pan: [null],
+      creditLimit: 0,
+      creditPeriod: 0,
+      pricinglevelId: [null],
+      address: [null],
+      narration: [null]
+    });
 
 
-      this.formData = {...data};
-      if (this.formData.item != null) {
-        this.modelFormData.patchValue(this.formData.item);
-        this.modelFormData.controls['ledgerCode'].disable();
-      }
+    this.formData = { ...data };
+    if (this.formData.item != null) {
+      this.modelFormData.patchValue(this.formData.item);
+      this.modelFormData.controls['ledgerCode'].disable();
+    }
 
   }
 
   ngOnInit() {
-this.getAccountGrouplist();
-this.getAccountTypelist();
-this.getPaymentTypelist();
-this.getPricingLevellist();
+    this.getAccountGrouplist();
+    this.getAccountTypelist();
+    this.getPaymentTypelist();
+    this.getPricingLevellist();
   }
 
   getAccountGrouplist() {
@@ -86,15 +88,21 @@ this.getPricingLevellist();
     this.apiService.apiGetRequest(getAccountGrouplist)
       .subscribe(
         response => {
-        const res = response;
-        if (res != null && res.status === StatusCodes.pass) {
-          if (res.response != null) {
-            console.log(res);
-            this.accGrpList = res.response['GetAccountGrouplist'];
+          const res = response;
+          if (res != null && res.status === StatusCodes.pass) {
+            if (res.response != null) {
+              console.log(res);
+              this.accGrpList = res.response['GetAccountGrouplist'];
+              const obj = this.accGrpList.find(o => o.id === this.formData.item?.accountGroupId);
+              if (this.formData.item != null) {
+                  this.modelFormData.patchValue({
+                    accountGroupValue: obj ? obj.id + ' - ' + obj.text : ''
+                  }, { emitEvent: false });
+                }
+            }
           }
-        }
-        this.spinner.hide();
-      });
+          this.spinner.hide();
+        });
   }
 
   getAccountTypelist() {
@@ -102,15 +110,15 @@ this.getPricingLevellist();
     this.apiService.apiGetRequest(getAccountTypelist)
       .subscribe(
         response => {
-        const res = response;
-        if (res != null && res.status === StatusCodes.pass) {
-          if (res.response != null) {
-            console.log(res);
-            this.accTypeList = res.response['GetAccountTypelist'];
+          const res = response;
+          if (res != null && res.status === StatusCodes.pass) {
+            if (res.response != null) {
+              console.log(res);
+              this.accTypeList = res.response['GetAccountTypelist'];
+            }
           }
-        }
-        this.spinner.hide();
-      });
+          this.spinner.hide();
+        });
   }
 
   getPaymentTypelist() {
@@ -118,15 +126,15 @@ this.getPricingLevellist();
     this.apiService.apiGetRequest(getPaymentTypelist)
       .subscribe(
         response => {
-        const res = response;
-        if (res != null && res.status === StatusCodes.pass) {
-          if (res.response != null) {
-            console.log(res);
-            this.paymentType = res.response['GetPaymentTypelist'];
+          const res = response;
+          if (res != null && res.status === StatusCodes.pass) {
+            if (res.response != null) {
+              console.log(res);
+              this.paymentType = res.response['GetPaymentTypelist'];
+            }
           }
-        }
-        this.spinner.hide();
-      });
+          this.spinner.hide();
+        });
   }
 
   getPricingLevellist() {
@@ -134,21 +142,41 @@ this.getPricingLevellist();
     this.apiService.apiGetRequest(getPricingLevellist)
       .subscribe(
         response => {
-        const res = response;
-        if (res != null && res.status === StatusCodes.pass) {
-          if (res.response != null) {
-            console.log(res);
-            this.pricingLevel = res.response['GetPricingLevellist'];
+          const res = response;
+          if (res != null && res.status === StatusCodes.pass) {
+            if (res.response != null) {
+              console.log(res);
+              this.pricingLevel = res.response['GetPricingLevellist'];
+            }
           }
-        }
-        this.spinner.hide();
-      });
+          this.spinner.hide();
+        });
   }
 
-  copyledgerName(){
+  copyledgerName() {
     this.modelFormData.patchValue({
-      mailingName:this.modelFormData.get('ledgerName').value
+      mailingName: this.modelFormData.get('ledgerName').value
     })
+  }
+
+
+  setAccountGroup(event) {
+    const value = (event?.value || event?.target?.value)?.split(' -')[0];
+    const lname = this.accGrpList.find(lCode => lCode.id == value);
+    this.modelFormData.patchValue({
+      accountGroupId: lname ? lname.id : null
+    });
+    if (!lname) {
+      this.modelFormData.patchValue({
+        accountGroupValue: ''
+      });
+      this.alertService.openSnackBar(`Please select Account Group`, Static.Close, SnackBar.error);
+      return;
+    } else {
+      this.modelFormData.patchValue({
+        accountGroupValue: lname.id + ' - ' + lname.text
+      });
+    }
   }
 
   get formControls() { return this.modelFormData.controls; }

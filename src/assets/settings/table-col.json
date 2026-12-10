@@ -1506,10 +1506,14 @@
     }
   },
   "TrialBalance": {
-    "sno": "S No",
     "ledgerCode": "Ledger Code",
     "ledgername": "Ledger Name",
-    "OrderKey": "Order Key",
+    "accountGroupCode": "Account Group Code",
+    "accountGroupName": "Account Group Name",
+    "openingDebit": "Opening Debit",
+    "openingCredit": "Opening Credit",
+    "closingDebit": "Closing Debit",
+    "closingCredit": "Closing Credit",
     "debits": "Debits",
     "credits": "Credits",
     "headers": {
