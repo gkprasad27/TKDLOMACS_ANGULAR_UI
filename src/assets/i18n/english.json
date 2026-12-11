@@ -1819,7 +1819,6 @@
     "title": "Trial Balance",
     "ledgerCode": "Ledger Code",
     "ledgername": "Ledger Name",
-    "sno": "S no",
     "OrderKey": "Order Key",
     "debits": "Periodic Debits",
     "credits": "Periodic Credits",
