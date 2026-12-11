@@ -360,6 +360,26 @@
         </table>
       </div>
       <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 25]" showFirstLastButtons></mat-paginator>
+
+
+    <div class="m-2 table-boarder" *ngIf="routeParam == 'TrialBalance' && footerData && footerData.length">
+      <div class="row">
+
+        @for(footer of getFooter | keyvalue: keepOrder; track footer) {
+        <div class="col-3" *ngIf="footer.key != 'colspan'">
+          <span style="margin-right: 30px; margin-bottom: 5px;">
+            @if(footerData[0][footer.key]) {
+            <strong style="min-width: 150px; display: inline-block;">{{ getTranslationKey(footer.key)
+              | translate }}</strong>
+            : } {{ footerData[0][footer.key] }}
+          </span>
+        </div>
+        }
+
+      </div>
+    </div>
+
+
     </div>
   </div>
 </mat-card>
