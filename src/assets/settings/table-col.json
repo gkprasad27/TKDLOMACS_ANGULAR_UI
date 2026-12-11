@@ -1512,10 +1512,10 @@
     "accountGroupName": "Account Group Name",
     "openingDebit": "Opening Debit",
     "openingCredit": "Opening Credit",
-    "closingDebit": "Closing Debit",
-    "closingCredit": "Closing Credit",
     "debits": "Debits",
     "credits": "Credits",
+    "closingDebit": "Closing Debit",
+    "closingCredit": "Closing Credit",
     "headers": {
       "CreatedBy": "Created By",
       "FromDate": "From Date",

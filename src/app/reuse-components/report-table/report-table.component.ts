@@ -81,6 +81,8 @@ export class ReportTableComponent implements OnInit, OnChanges {
   columnDefinitions = [];
   filterColData = [];
 
+  pageSize = 10;
+
   keys = [];
   index: any;
   user: User;
@@ -593,6 +595,9 @@ export class ReportTableComponent implements OnInit, OnChanges {
       this.defaultValues();
       this.dateForm.reset();
       this.routeParam = params.id;
+      if (this.routeParam == 'TrialBalance') {
+        this.pageSize = 25;
+      }
       setTimeout(() => {
         this.model();
       });
