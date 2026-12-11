@@ -1521,6 +1521,15 @@
       "FromDate": "From Date",
       "ReportDate": "Report Date",
       "ToDate": "To Date"
+    },
+    "footer": {
+      "colspan": 3,
+      "openingDebit": "Opening Debit",
+      "openingCredit": "Opening Credit",
+      "closingDebit": "Closing Debit",
+      "closingCredit": "Closing Credit",
+      "debits": "Debits",
+      "credits": "Credits"
     }
   },
   "BranchWiseMonthlySalesByLiters": {

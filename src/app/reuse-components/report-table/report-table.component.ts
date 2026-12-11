@@ -481,6 +481,21 @@ export class ReportTableComponent implements OnInit, OnChanges {
         width: '200px',
         whiteSpace: 'normal'
       }
+    },
+
+    TrialBalance: {
+      ledgerCode: {
+        width: '50px',
+        whiteSpace: 'normal'
+      },
+      ledgername: {
+        width: '250px',
+        whiteSpace: 'normal'
+      },
+      accountGroupName: {
+        width: '150px',
+        whiteSpace: 'normal'
+      }
     }
 
     // description: {
