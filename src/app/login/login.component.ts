@@ -1,19 +1,19 @@
 import { Component, OnInit } from '@angular/core';
 import { SharedImportModule } from 'src/app/shared/shared-import';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Static } from '../../enums/common/static';
-import { SnackBar, StatusCodes } from '../../enums/common/common';
+import { Static } from '../enums/common/static';
+import { SnackBar, StatusCodes } from '../enums/common/common';
 
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ApiConfigService } from '../../services/api-config.service';
-import { AuthService } from '../../services/auth.service';
-import { AlertService } from '../../services/alert.service';
-import { ApiService } from '../../services/api.service';
+import { ApiConfigService } from '../services/api-config.service';
+import { AuthService } from '../services/auth.service';
+import { AlertService } from '../services/alert.service';
+import { ApiService } from '../services/api.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { HttpClient } from '@angular/common/http';
 
-import { CommonService } from '../../services/common.service';
+import { CommonService } from '../services/common.service';
 
 @Component({
   selector: 'app-login',
