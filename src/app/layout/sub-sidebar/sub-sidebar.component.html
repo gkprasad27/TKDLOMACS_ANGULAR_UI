@@ -1,0 +1,68 @@
+<aside class="sub-sidebar-panel d-flex flex-column h-100">
+
+  <div class="sub-sidebar-heading d-flex align-items-center justify-content-between">
+    <span>SELF SERVICE</span>
+
+    <button mat-icon-button aria-label="Sub-menu options">
+      <mat-icon>tune</mat-icon>
+    </button>
+  </div>
+
+  <div class="px-2 pb-2">
+    <mat-form-field appearance="outline" class="w-100 sub-search">
+      <mat-icon matPrefix>search</mat-icon>
+
+      <input
+        matInput
+        placeholder="Search self service..."
+        [(ngModel)]="searchText">
+
+      @if (searchText) {
+        <button
+          matSuffix
+          mat-icon-button
+          (click)="searchText = ''">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+  </div>
+
+  <div class="sub-navigation flex-grow-1">
+
+    <div class="sub-menu-heading my-2">
+      <span>MY REQUESTS</span>
+    </div>
+
+    @for (item of filteredRequests; track item.route) {
+      <a
+        mat-list-item
+        class="sub-menu-item"
+        [class.active]="isActive(item)"
+        (click)="navigate(item)">
+
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+
+      </a>
+    }
+
+    <div class="sub-menu-heading approvals-heading my-2">
+      <span>APPROVALS</span>
+    </div>
+
+    @for (item of filteredApprovals; track item.route) {
+      <a
+        mat-list-item
+        class="sub-menu-item"
+        [class.active]="isActive(item)"
+        (click)="navigate(item)">
+
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+
+      </a>
+    }
+
+  </div>
+</aside>

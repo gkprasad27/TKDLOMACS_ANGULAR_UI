@@ -1,14 +1,459 @@
-@import '../../../reuse.scss';
-
-.boxshadow {
-  box-shadow: 0 15px 20px $background-shadow
-}
 
 :host {
-  display: flex;
-  justify-content: center;
-  margin: 100px 0px;
+  display: block;
+  min-height: 100vh;
 }
 
+/* ==========================================
+   MAIN LOGIN LAYOUT
+   ========================================== */
 
+.login-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--app-white);
+}
 
+/* ==========================================
+   LEFT BRAND PANEL
+   ========================================== */
+
+.login-brand-panel {
+  width: 50%;
+  min-height: 100vh;
+  padding: 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  background:
+    radial-gradient(
+      circle at 100% 10%,
+      rgba(245, 160, 25, .08),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #FAFBFF 0%,
+      #F5F6FF 100%
+    );
+}
+
+/* Logo */
+
+.brand-logo {
+  width: fit-content;
+}
+
+.brand-name {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #515360;
+  line-height: 1;
+}
+
+.brand-name span {
+  color: var(--app-primary);
+}
+
+.brand-tagline {
+  margin-top: 7px;
+  padding-top: 5px;
+  border-top: 1px solid #AEB1BA;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #515360;
+}
+
+/* Brand content */
+
+.brand-content {
+  max-width: 660px;
+  margin: 55px 0;
+}
+
+.brand-eyebrow {
+  margin-bottom: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--app-primary-hover);
+}
+
+.brand-content h1 {
+  margin-bottom: 20px;
+  font-size: 38px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -1px;
+  color: var(--app-heading);
+}
+
+.brand-content h1 span {
+  color: var(--app-primary);
+}
+
+.brand-description {
+  max-width: 470px;
+  margin-bottom: 38px;
+  color: var(--app-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   FEATURE CARDS
+   ========================================== */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.feature-card {
+  min-height: 65px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: var(--app-white);
+  border: 1px solid var(--app-border);
+  border-radius: 13px;
+  box-shadow: var(--app-shadow);
+}
+
+.feature-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF2D9;
+  border-radius: 9px;
+  color: var(--app-primary);
+}
+
+.feature-icon mat-icon {
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+}
+
+.feature-card strong {
+  display: block;
+  color: var(--app-heading);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.feature-card small {
+  display: block;
+  margin-top: 3px;
+  color: var(--app-muted);
+  font-size: 11px;
+}
+
+/* ==========================================
+   SECURITY INDICATORS
+   ========================================== */
+
+.security-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.security-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  background: var(--app-white);
+
+  color: var(--app-text);
+  font-size: 11px;
+}
+
+.security-badge mat-icon {
+  width: 13px;
+  height: 13px;
+  font-size: 13px;
+  color: var(--app-success);
+}
+
+/* ==========================================
+   RIGHT LOGIN PANEL
+   ========================================== */
+
+.login-form-panel {
+  position: relative;
+  width: 50%;
+  min-height: 100vh;
+  padding: 55px 45px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: var(--app-white);
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 427px;
+}
+
+/* Heading */
+
+.login-heading {
+  margin-bottom: 46px;
+}
+
+.login-heading h2 {
+  margin-bottom: 5px;
+  color: var(--app-heading);
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -.6px;
+}
+
+.login-heading p {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 14px;
+}
+
+/* ==========================================
+   LOGIN FORM
+   ========================================== */
+
+.login-field {
+  margin-bottom: 24px;
+}
+
+.login-field .app-label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.required-star {
+  color: var(--app-danger);
+  margin-right: 3px;
+}
+
+.login-input {
+  width: 100%;
+}
+
+/* Material prefix icons */
+
+.login-input .mat-icon {
+  color: var(--app-primary);
+}
+
+/* MDC Material compatibility */
+
+.login-form-wrapper .mat-mdc-form-field {
+  width: 100%;
+}
+
+.login-form-wrapper .mat-mdc-form-field-subscript-wrapper {
+  margin-bottom: 0;
+}
+
+.login-form-wrapper .mdc-text-field--outlined {
+  border-radius: 10px;
+}
+
+.login-form-wrapper .mat-mdc-text-field-wrapper {
+  background: var(--app-white);
+}
+
+.login-form-wrapper input {
+  font-size: 14px;
+}
+
+/* Language selector */
+
+.language-selection {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -12px;
+  margin-bottom: 8px;
+}
+
+.language-selection mat-form-field {
+  width: 130px;
+}
+
+/* ==========================================
+   LOGIN BUTTON
+   ========================================== */
+
+.login-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 2px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  background: var(--app-primary) !important;
+  color: var(--app-white) !important;
+
+  border: none !important;
+  border-radius: 10px !important;
+
+  font-size: 15px;
+  font-weight: 600 !important;
+
+  box-shadow: 0 6px 15px rgba(245, 160, 25, .22) !important;
+  transition: background .2s ease;
+}
+
+.login-submit:hover {
+  background: var(--app-primary-hover) !important;
+}
+
+.login-submit mat-icon {
+  font-size: 19px;
+}
+
+/* ==========================================
+   AGENTIC AI INFORMATION
+   ========================================== */
+
+.ai-information {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 15px;
+  margin-top: 29px;
+
+  background: var(--app-ai-background);
+  border: 1px solid var(--app-ai-border);
+  border-radius: 12px;
+
+  color: var(--app-ai-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-information > mat-icon {
+  min-width: 20px;
+  color: #A77BFF;
+}
+
+.ai-information strong {
+  font-weight: 700;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.login-footer {
+  position: absolute;
+  bottom: 25px;
+  left: 15px;
+  right: 15px;
+
+  text-align: center;
+  color: #C4C9D3;
+  font-size: 12px;
+}
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media (max-width: 991px) {
+
+  .login-brand-panel {
+    padding: 35px;
+  }
+
+  .login-form-panel {
+    padding: 35px 25px;
+  }
+
+  .brand-content h1 {
+    font-size: 30px;
+  }
+
+  .brand-description {
+    font-size: 14px;
+  }
+
+  .feature-card {
+    padding: 10px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 767px) {
+
+  .login-page {
+    flex-direction: column;
+  }
+
+  .login-brand-panel {
+    width: 100%;
+    min-height: auto;
+    padding: 30px 22px;
+  }
+
+  .brand-content {
+    margin: 45px 0 25px;
+  }
+
+  .brand-content h1 {
+    font-size: 29px;
+  }
+
+  .brand-description {
+    margin-bottom: 25px;
+  }
+
+  .security-indicators {
+    margin-top: 25px;
+  }
+
+  .login-form-panel {
+    width: 100%;
+    min-height: 650px;
+    padding: 45px 22px 85px;
+  }
+
+  .login-heading {
+    margin-bottom: 30px;
+  }
+
+  .login-footer {
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

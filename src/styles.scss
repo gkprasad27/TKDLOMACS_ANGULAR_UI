@@ -1,568 +1,159 @@
-@use "reuse";
 
-html,
-body {
-  height: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: sans-serif;
-  background-color: reuse.$background-color !important;
-}
-
-/* Importing Bootstrap SCSS file. */
-// @use "./node_modules/bootstrap/scss/bootstrap";
-
-/* Importing Datepicker SCSS file. */
-// @use "node_modules/ngx-bootstrap/datepicker/bs-datepicker";
-
-
-#main {
-  // // background-image: url("./assets/images/download.jpg");
-  // background-size: cover;
-  // height: 100vh;
-  // background-position: center;
-  // background: linear-gradient(to right, #7ec094, #7ec094, );
-
-}
-
-.mat-mdc-focus-indicator:hover {
-  background-color: aqua;
-}
-
-.mat-card {
-  padding: 0px !important;
-  overflow: hidden;
-}
-
-.background--color {
-  background-color: reuse.$color-blue !important;
-}
-
-.mat-icon {
-  height: auto !important;
-  width: auto !important;
-}
-
-
-.mat-option.mat-active {
-  background: lightblue !important
-}
-
-.mat-input-element:disabled {
-  color: rgba(0,0,0,.87);
-}
-
-button:focus {
-  outline: none !important;
-}
-
-.mat-form-field {
-  & .mat-select-value {
-  color: rgba(0,0,0,.87) !important;
-  }
-}
-
-.mat-raised-button {
-  box-shadow: none !important;
-  padding: 0 8px !important;
- & .mat-icon {
-    font-size: 18px;
-    height: 18px !important;
-    width: 18px !important;
-  }
-}
-
-.mdc-button--raised {
-  box-shadow: none !important;
-  padding: 0 8px !important;
-
-  & .mat-icon {
-
-    font-size: 18px;
-    height: 18px !important;
-    width: 18px !important;
-  }
-}
-
-.mat-form-field {
-  width: 100%;
-}
-
-.ng--valid {
-  & .mat-form-field-label {
-    color: reuse.$color-green !important;
-  }
-  & .mat-form-field-ripple {
-    background-color: reuse.$color-green !important;
-  }
-}
-
-.mat-mdc-form-field-error-wrapper {
-  padding: 0px !important;
-}
-
-.mat-mdc-form-field-error::before {
-  content: none !important;
-}
-
-mat-error {
-  color: reuse.$color-error !important;
-}
-
-
-.cursor--pointer {
-  cursor: pointer;
-}
-
-.style-success .mdc-snackbar__surface{
-  background: reuse.$color-green !important;
-}
-
-.style-error .mdc-snackbar__surface {
-  background: reuse.$color-red !important;
-}
-
-.style-warning .mdc-snackbar__surface{
-  background: reuse.$color-yellow !important;
-}
-
-.style-normal .mdc-snackbar__surface{
-  background: reuse.$color-gray !important;
-}
-
-.background-header-boarder {
-  border: 1px solid rgba(0, 0, 0, 0.125);
-  border-radius: 0.25rem;
-}
-
-.background-header-style {
-  padding: 0rem 1.25rem;
-  margin-bottom: 0;
-  background-color: rgba(0, 0, 0, 0.03);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.125);
-}
-
-.d--flex {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.button-color-bule {
-  background-color: reuse.$color-blue !important;
-}
-
-.button-color-red {
-  background-color: reuse.$color-red !important;
-
-}
-
-.button-color-green {
-  background-color: #3161a3 !important;
-  color: white !important;
-}
-
-.button-color-green:hover {
-  background-color: rgb(16, 78, 114) !important;
-}
-
-.button-color-bule:hover {
-  background-color: rgb(48, 125, 170) !important;
-}
-
-.button-color-red:hover {
-  background-color: rgb(23, 143, 173) !important;
-}
-
-
-
-
-
-
-.table {
-  overflow-x: scroll;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-
-  &>tbody {
-    & tr {
-      border-bottom: 1px solid #ddd;
-      height: 40px !important;
-      cursor: pointer;
-
-      & th {
-        background-color: reuse.$color-blue;
-        color: reuse.$color-white;
-        vertical-align: middle;
-        border: none !important;
-      }
-    }
-
-    & td {
-      font-size: 12px;
-      vertical-align: middle;
-      border: none !important;
-    }
-
-    & tr:nth-child(even) {
-      background-color: #f9f9f9;
-    }
+@import './reuse.scss';
 
-    & tr:nth-child(odd) {
-      background-color: reuse.$color-white;
-    }
+/* ==========================================
+   GLOBAL DESIGN TOKENS
+   ========================================== */
 
-    & tr:nth-child(even):hover {
-      background-color: #f9f6f6;
-    }
+:root {
+  --app-primary: #{$erp-primary};
+  --app-primary-hover: #{$erp-primary-hover};
+  --app-primary-light: #{$erp-primary-light};
 
-    & tr:nth-child(odd):hover {
-      background-color: #f9f6f6;
-    }
-  }
-}
-
-mat-option {
-  &>mat-pseudo-checkbox {
-    display: none !important;
-  }
-}
-
-.multiple-select {
-  mat-option {
-    &>mat-pseudo-checkbox {
-      display: block !important;
-    }
-  }
-}
-
-.cdk-overlay-pane-select-search.cdk-overlay-pane-select-search-with-offset {
-  margin: 50px 0px 0px 30px !important;
-}
-
-.popup-class {
-  & mat-form-field {
-    margin: 5px;
-    flex: 0 0 24%;
-  }
-
-  & mat-card-title {
-    min-height: 35px;
-    height: 45px;
-    z-index: 1000;
-    font-size: 20px;
-  }
-
-  & mat-card-content {
-    max-height: 400px;
-  }
-}
-
-.boader--color {
-  padding: .30rem 1.25rem;
-  margin-bottom: 0;
-  background-color:  reuse.$color-poptitle;
-  color:  reuse.$color-white;
-}
-
-.custom-dialog-container {
-  & .mat-dialog-container {
-    padding: 0px !important;
-  }
-
-}
-
-.typeAhead {
-  border: none;
-  outline: none;
-  text-align: center;
-}
-
-table {
-  & input:focus {
-    background: #f6ff0091;
-  }
-}
-
-
-/* Chrome, Safari, Edge, Opera */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-/* Firefox */
-input[type=number] {
-  -moz-appearance: textfield;
-}
-
-
-mat-form-field {
-
-  .mat-mdc-text-field-wrapper,
-  .mat-mdc-form-field-focus-overlay {
-    background: none !important;
-    padding: 0px !important;
-  }
-}
-
-mat-tab-header {
-  border-bottom: 1px solid rgba(0, 0, 0, .12);
-}
-
-.remove-boader-bottom {
-  .mdc-line-ripple::before {
-    border-bottom: 0px !important;
-  }
-}
-
-.typeahead:disabled {
-  background-color: white !important;
-}
-
-
-
-.error_text {
-  color: red;
-}
-
-.underscore {
-  text-decoration: underline;
-  color: blue;
-}
+  --app-heading: #{$erp-heading};
+  --app-text: #{$erp-text};
+  --app-muted: #{$erp-muted};
 
-*h6,
-.header-bg {
-  background-color: reuse.$color-blue !important;
-  color: rgb(252, 252, 252) !important;
-  padding: 12px 12px 12px 12px;
-  font-weight: bold;
-  border: none;
-}
-
-
-
-
-
-
-
-
-// verified
-
-.mat-mdc-form-field.typeahead {
-  input {
-    border: none;
-    border-bottom: 1px solid;
-    border-radius: 0px;
-    padding: 0px;
-    padding-bottom: 10px;
-  }
-
-  input:focus {
-    box-shadow: none !important;
-  }
-}
-
-
-
-.floating-dropdown {
-  position: relative !important;
-  margin: 22px 0 !important;
-}
-
-.floating-dropdown label {
-  position: absolute;
-  top: -5px;
-  color: gray;
-  background-color: white;
-  transition: all 0.2s ease;
-  pointer-events: none;
-  font-weight: 500 !important;
-  font-size: larger !important;
-}
-
-.floating-dropdown.filled label,
-.floating-dropdown:focus-within label {
-  top: -20px;
-  font-size: 12px !important;
-  color: rgb(0 0 0 / 60%);
-}
+  --app-background: #{$erp-background};
+  --app-surface: #{$erp-surface};
+  --app-border: #{$erp-border};
 
+  --app-success: #{$erp-success};
+  --app-danger: #{$erp-danger};
+  --app-warning: #{$erp-warning};
 
-#background {
-  background: linear-gradient(to right, #174154, #5eb47a, #a8c06f);
-  color: whitesmoke;
-  padding: 12px 12px 12px 12px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-}
-
-
-*#submit {
-  background-color: #35635b !important;
-  border-radius: 5px !important;
-  cursor: pointer !important;
-  transition: transform 0.3s !important;
-}
-
-*#submit:hover {
-  background-color: #48b0cf !important;
-  transform: perspective(1000px) rotateX(10deg) rotateY(10deg) scale(1.1) !important;
-}
-
-*#reset {
-  border-radius: 5px;
-  cursor: pointer;
-  transition: transform 0.3s;
-}
-
-*#reset:hover {
-  transform: perspective(1000px) rotateX(10deg) rotateY(10deg) scale(1.1);
-}
+  --app-ai-background: #{$erp-ai-background};
+  --app-ai-text: #{$erp-ai-text};
+  --app-ai-border: #{$erp-ai-border};
 
-*#save:hover {
-  transform: perspective(1000px) rotateX(10deg) rotateY(10deg) scale(1.1);
-}
-
-*#back:hover {
-  transform: perspective(1000px) rotateX(10deg) rotateY(10deg) scale(1.1);
-}
+  --app-radius-sm: #{$erp-radius-sm};
+  --app-radius-md: #{$erp-radius-md};
+  --app-radius-lg: #{$erp-radius-lg};
 
-*#for {
-  position: absolute;
-  right: 12px;
-  width: fit-content;
-  height: fit-content;
-  top: 12px;
-}
+  --app-shadow: #{$erp-shadow-sm};
+  --app-shadow-md: #{$erp-shadow-md};
+  --app-shadow-lg: #{$erp-shadow-lg};
 
-#upload {
-  border-style: none;
-  background-color: transparent;
+  --app-font-family: #{$erp-font-family};
 }
-
 
-.multiselect-dropdown-list {
-  ng-multiselect-dropdown {
-    .multiselect-dropdown {
-      .disabled > .dropdown-btn {
-        background-color: transparent !important;
-      }
-      .dropdown-btn {
-
-        height: 35px !important;
-        padding: 0px !important;
-        border: none !important;
-        border-bottom: 1px solid #adadad !important;
-        border-radius: 0px !important;
-
-        .selected-item {
-          border: none !important;
-          background: none !important;
-          color: rgba(0, 0, 0, .87) !important;
-          white-space: nowrap;
-          text-overflow: ellipsis;
-        }
-
-        .selected-item:hover {
-          box-shadow: none !important;
-        }
-
-        .dropdown-multiselect__caret {
-          transform: none !important;
-        }
-
-        .dropdown-multiselect__caret::before {
-          top: 30% !important;
-          border-color: rgb(0 0 0 / 54%) transparent !important;
-          border-width: 5px 5px 0 5px !important;
-        }
-      }
-    }
-  }
-}
+/* ==========================================
+   GLOBAL RESET
+   ========================================== */
 
-/* Make the dropdown button full width */
- .multiselect-dropdown .dropdown-btn {
-  width: 100% !important;
+* {
   box-sizing: border-box;
 }
 
-/* For the selected-item container when single selection */
- .multiselect-dropdown .dropdown-btn .selected-item-container {
-  width: 100% !important;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+html,
+body {
+  min-height: 100%;
+  margin: 0;
 }
 
-/* And the selected-item itself */
- .multiselect-dropdown .dropdown-btn .selected-item-container .selected-item {
-  display: inline-block;
-  max-width: 100% !important;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+body {
+  font-family: var(--app-font-family);
+  font-size: 14px;
+  color: var(--app-heading);
+  background: var(--app-background);
 }
 
-
-typeahead-container {
-  height: 200px !important;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
-.button-green {
-  background-color: #3ea33a !important;
+/* ==========================================
+   COMMON TYPOGRAPHY
+   ========================================== */
+
+.app-heading {
+  color: var(--app-heading);
+  font-size: 28px;
+  font-weight: 700;
 }
 
-
-// .typeahead:has(input:disabled) {
-//   opacity: 0.4;
-// }
-
-.flash-light {
-  -webkit-animation: _ngcontent-ng-c1539275210_glowing 1.5s infinite !important;
+.app-subheading {
+  color: var(--app-text);
+  font-size: 14px;
 }
 
-.mat-mdc-form-field.mat-form-field-disabled {
-  opacity: 1 !important;
+.app-label {
+  color: #414B5E;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.mat-mdc-form-field.mat-form-field-disabled .mdc-floating-label {
-  font-weight: 400 !important; /* medium instead of bold */
-  color: rgba(0, 0, 0, 0.75) !important;
+/* ==========================================
+   COMMON CARDS
+   ========================================== */
+
+.app-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow);
 }
 
-.mat-mdc-form-field.mat-form-field-disabled {
-  .mdc-text-field__input,
-  .mat-mdc-select {
-    font-weight: 400 !important;
-    color: rgba(0, 0, 0, 0.75) !important;
-    -webkit-text-fill-color: rgba(0, 0, 0, 0.75) !important;
+/* ==========================================
+   COMMON BUTTONS
+   ========================================== */
+
+.app-btn-primary {
+  background: var(--app-primary) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  min-height: 48px;
+  transition: background .2s ease;
+}
+
+.app-btn-primary:hover {
+  background: var(--app-primary-hover) !important;
+}
+
+/* ==========================================
+   COMMON STATUS BADGES
+   ========================================== */
+
+.app-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  background: var(--app-surface);
+  font-size: 12px;
+}
+
+/* ==========================================
+   COMMON PAGE CONTAINER
+   ========================================== */
+
+.app-page-container {
+  width: 100%;
+  padding: 24px;
+}
+
+.app-section {
+  padding: 24px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 767px) {
+  .app-page-container,
+  .app-section {
+    padding: 16px;
   }
-}
 
-.table-link, .table-link:hover {
-  color: rgb(187, 6, 6);
-}
-
-.typeAhead {
-    border: 1px solid rgb(118, 118, 118) !important;
-    border-radius: 3px !important;
-    padding: 3px !important;
-}
-
-input:focus, textarea:focus, select:focus {
-  background-color: #f6ff0091 !important; /* light blue */
-  outline: none !important; /* optional: removes default border glow */
-}
-
-input, textarea, select {
-  transition: background-color 0.3s ease;
-}
-
-mat-label {
-    font-weight: 500 !important;
-    font-size: larger !important;
+  .app-heading {
+    font-size: 23px;
+  }
 }

@@ -4,17 +4,15 @@ import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { RuntimeConfigService } from './services/runtime-config.service';
 
 import { SharedImportModule } from 'src/app/shared/shared-import';
-import { NavbarComponent } from './reuse-components/navbar/navbar.component';
 
 @Component({ 
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   standalone: true,
-  imports: [SharedImportModule, TranslateModule, NavbarComponent]
+  imports: [SharedImportModule, TranslateModule]
 })
 export class AppComponent implements AfterViewInit{
-  showNavbar : any;
 
   constructor(
     private commonService: CommonService,
@@ -22,10 +20,6 @@ export class AppComponent implements AfterViewInit{
 
     ) {
     this.commonService.getLangConfig();
-    commonService.showNavbar.subscribe(res => {
-      this.showNavbar = res;
-      console.log(this.showNavbar)
-    })
     this.runtimeConfigService.getTableColumns();
 
   }

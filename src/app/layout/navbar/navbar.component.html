@@ -1,0 +1,74 @@
+<header class="app-header d-flex align-items-center justify-content-between">
+
+  <div class="header-left d-flex align-items-center">
+
+    <button
+      mat-icon-button
+      class="header-menu-button"
+      (click)="onMenuToggle()"
+      aria-label="Toggle sidebar">
+
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div class="header-divider"></div>
+
+    <div class="breadcrumb d-flex align-items-center">
+      <span class="breadcrumb-root">TKDLOMACS</span>
+      <mat-icon>chevron_right</mat-icon>
+      <span class="breadcrumb-current">
+        {{ pageTitle }}
+      </span>
+    </div>
+
+  </div>
+
+  <div class="header-actions d-flex align-items-center">
+
+    <button mat-icon-button aria-label="Search">
+      <mat-icon>search</mat-icon>
+    </button>
+
+    <button mat-icon-button aria-label="AI Assistant">
+      <mat-icon class="ai-header-icon">bolt</mat-icon>
+    </button>
+
+    <button
+      mat-icon-button
+      class="notification-button"
+      aria-label="Notifications">
+
+      <mat-icon>notifications_none</mat-icon>
+      <span class="notification-count">3</span>
+    </button>
+
+    <div class="header-divider"></div>
+
+    @if (showExpandButton) {
+      <div class="header-avatar"></div>
+
+      <button
+        mat-button
+        [matMenuTriggerFor]="userMenu"
+        class="header-user-button">
+
+        USER
+        <mat-icon>keyboard_arrow_down</mat-icon>
+      </button>
+    }
+
+    <mat-menu #userMenu="matMenu">
+      @if (shiftButton) {
+        <button mat-menu-item (click)="shift()">
+          {{ shiftButton }}
+        </button>
+      }
+
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Logout
+      </button>
+    </mat-menu>
+
+  </div>
+</header>

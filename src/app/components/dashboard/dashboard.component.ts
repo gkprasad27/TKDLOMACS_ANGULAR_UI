@@ -8,15 +8,18 @@ import { CommonService } from '../../services/common.service';
 import { ApiConfigService } from '../../services/api-config.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NavbarComponent } from 'src/app/reuse-components';
 
 @Component({ 
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
   standalone: true,
-  imports: [SharedImportModule, TranslateModule, SidebarComponent]
+  imports: [SharedImportModule, TranslateModule, SidebarComponent, NavbarComponent]
 })
 export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
+
+  showNavbar : any;
 
   @ViewChild('appDrawer', { static: false }) appDrawer: ElementRef;
   navItems = [];
@@ -29,7 +32,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private router: Router,
     route: ActivatedRoute
   ) {
-    commonService.showNavbar.next(true);
+    this.commonService.showNavbar.subscribe(res => {
+      this.showNavbar = res;
+    })
   }
 
   ngOnInit() {

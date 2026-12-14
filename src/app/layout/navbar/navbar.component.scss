@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  height: 52px;
+  min-height: 52px;
+}
+
+.app-header {
+  height: 52px;
+  min-height: 52px;
+  padding: 0 15px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7ed;
+}
+
+.header-left {
+  height: 100%;
+}
+
+.header-menu-button {
+  width: 35px;
+  height: 35px;
+  color: #647084;
+}
+
+.header-divider {
+  width: 1px;
+  height: 25px;
+  margin: 0 13px;
+  background: #e5e7ed;
+}
+
+.breadcrumb {
+  font-size: 11px;
+
+  mat-icon {
+    width: 17px;
+    height: 17px;
+    color: #a3aaba;
+    font-size: 16px;
+  }
+}
+
+.breadcrumb-root {
+  color: #9aa3b4;
+}
+
+.breadcrumb-current {
+  color: #252b3b;
+  font-weight: 600;
+}
+
+.header-actions {
+  gap: 5px;
+
+  button {
+    color: #657084;
+  }
+}
+
+.ai-header-icon {
+  color: #9c55ff;
+}
+
+.notification-button {
+  position: relative;
+}
+
+.notification-count {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.header-avatar {
+  width: 27px;
+  height: 27px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #f5a019;
+}
+
+.header-user-button {
+  height: 42px;
+  margin-left: 5px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: #f5f6f9;
+  font-size: 9px;
+  font-weight: 600;
+
+  mat-icon {
+    font-size: 16px;
+  }
+}

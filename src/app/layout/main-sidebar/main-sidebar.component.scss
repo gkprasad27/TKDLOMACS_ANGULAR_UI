@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.main-sidebar-panel {
+  height: 100%;
+  background: #0e0d1a;
+  color: #fff;
+}
+
+.sidebar-logo {
+  height: 53px;
+  min-height: 53px;
+  padding: 0 17px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+
+  img {
+    max-width: 135px;
+    max-height: 36px;
+    object-fit: contain;
+  }
+}
+
+.main-sidebar-navigation {
+  padding: 16px 8px;
+  overflow-y: auto;
+}
+
+.sidebar-section-title {
+  padding: 8px 9px;
+  color: #626174;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.intelligence-title {
+  margin-top: 10px;
+}
+
+.main-menu-item {
+  display: flex !important;
+  align-items: center;
+  height: 35px !important;
+  min-height: 35px !important;
+  margin-bottom: 3px;
+  padding: 0 12px !important;
+  color: #a9a8b7;
+  border-radius: 8px;
+  font-size: 12px;
+  text-decoration: none;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 9px;
+    color: #a9a8b7;
+    font-size: 16px;
+  }
+
+  &:hover {
+    background: #211d27;
+    color: #fff;
+  }
+
+  &.active {
+    color: #f5a019;
+    background: #30231f;
+    border-left: 2px solid #f5a019;
+    font-weight: 600;
+
+    mat-icon {
+      color: #f5a019;
+    }
+  }
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.ai-assistant {
+  min-height: 43px;
+  margin: 8px;
+  padding: 7px 10px;
+  border: 1px solid #39245e;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #211337, #171127);
+
+  mat-icon {
+    margin-right: 9px;
+    color: #b99aff;
+    font-size: 17px;
+  }
+}
+
+.ai-title {
+  color: #d7c8ff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ai-subtitle {
+  color: #81749e;
+  font-size: 9px;
+}
+
+.sidebar-user {
+  min-height: 64px;
+  padding: 0 12px;
+  border-top: 1px solid #242231;
+
+  .user-avatar {
+    width: 29px;
+    height: 29px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: #f5a019;
+  }
+
+  .user-label {
+    color: #777586;
+    font-size: 9px;
+  }
+
+  button {
+    color: #777586;
+  }
+
+  mat-icon {
+    font-size: 16px;
+  }
+}

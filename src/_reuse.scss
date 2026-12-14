@@ -1,5 +1,11 @@
-$background-shadow : rgba(0,0,0,.3);
-$background-color : rgba(0, 0, 0, 0.06);
+
+/* ==========================================
+   EXISTING APPLICATION VARIABLES
+   ========================================== */
+
+$background-shadow: rgba(0, 0, 0, .3);
+$background-color: rgba(0, 0, 0, 0.06);
+
 $color-blue: #337ab7;
 $color-orange: #e28d00;
 $color-green: #42a948;
@@ -8,14 +14,63 @@ $color-red: #a94442;
 $color-yellow: yellow;
 $color-gray: #efefef;
 $color-white: white;
+
 $color-poptitle: rgb(43, 107, 177);
-$color-ddd : #ddd;
-$color-f9f9f9 : #f9f9f9;
-$color-color : rgba(0,0,0,.42);
+$color-ddd: #ddd;
+$color-f9f9f9: #f9f9f9;
+$color-color: rgba(0, 0, 0, .42);
 
 $bg-color: var(--start-color, #337ab7);
+
 $bg-color-image: linear-gradient(
-    90deg,
-    var(--start-color, #337ab7) 0%,
-    var(--end-color, #337ab7) 90%
-  );
+  90deg,
+  var(--start-color, #337ab7) 0%,
+  var(--end-color, #337ab7) 90%
+);
+
+
+/* ==========================================
+   ACTORYX ERP DESIGN SYSTEM
+   Based on supplied login screenshot
+   ========================================== */
+
+/* Font */
+$erp-font-family: 'Inter', 'Roboto', Arial, sans-serif;
+
+/* Brand */
+$erp-primary: #F5A019;
+$erp-primary-hover: #E6930B;
+$erp-primary-light: #FFF2D9;
+
+/* Text */
+$erp-heading: #151625;
+$erp-text: #747D90;
+$erp-muted: #9AA1B1;
+
+/* Background */
+$erp-background: #F8F9FD;
+$erp-surface: #FFFFFF;
+$erp-brand-background: #F5F6FF;
+
+/* Borders */
+$erp-border: #E1E4EB;
+
+/* Status */
+$erp-success: #10B981;
+$erp-danger: #EF4444;
+$erp-warning: #F59E0B;
+
+/* AI information */
+$erp-ai-background: #F7F3FF;
+$erp-ai-text: #6826D9;
+$erp-ai-border: #DFD4FF;
+
+/* Radius */
+$erp-radius-sm: 8px;
+$erp-radius-md: 12px;
+$erp-radius-lg: 16px;
+
+/* Shadows */
+$erp-shadow-sm: 0 2px 8px rgba(25, 35, 55, .05);
+$erp-shadow-md: 0 8px 20px rgba(25, 35, 55, .07);
+$erp-shadow-lg: 0 15px 30px rgba(25, 35, 55, .08);

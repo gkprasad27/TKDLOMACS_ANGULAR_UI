@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SharedImportModule } from 'src/app/shared/shared-import';
-import { TranslateModule } from '@ngx-translate/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Static } from '../../enums/common/static';
 import { SnackBar, StatusCodes } from '../../enums/common/common';
 
@@ -28,11 +27,15 @@ export class LoginComponent implements OnInit {
 
   loginForm: FormGroup;
   form: FormGroup;
+
   isSubmitted = false;
 
   showOtp = false;
+  hidePassword = true;
+
   otp: number;
   loginUrlData: any;
+
   ipAddress: string = '';
   IPAddressList: any[] = [];
 
@@ -48,11 +51,14 @@ export class LoginComponent implements OnInit {
     private commonService: CommonService,
     private http: HttpClient
   ) {
-    commonService.showNavbar.next(false);
+    this.commonService.showNavbar.next(false);
   }
 
-  // form model
-  ngOnInit() {
+  // ==========================================
+  // INITIALIZATION
+  // ==========================================
+
+  ngOnInit(): void {
     this.loginForm = this.formBuilder.group({
       username: ['', Validators.required],
       password: ['', Validators.required]
@@ -64,49 +70,93 @@ export class LoginComponent implements OnInit {
     this.getIPAddress();
   }
 
-  // Language Preference
-  setLang(lang) {
+  // ==========================================
+  // LANGUAGE PREFERENCE
+  // ==========================================
+
+  setLang(lang: string): void {
     localStorage.setItem(Static.DefaultLang, lang.toLowerCase());
     this.translate.use(lang.toLowerCase());
     this.translate.currentLang = lang;
   }
 
-  // OTP Verification
-  onotp() {
+  // ==========================================
+  // OTP VERIFICATION
+  // ==========================================
+
+  onotp(): void {
+
     this.isSubmitted = true;
     if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
     if (this.form.value.otp != this.otp) {
-      this.alertService.openSnackBar('Invalid Otp', Static.Close, SnackBar.error);
-    } else {
-      this.setRoute();
-    }
-  }
 
+      this.alertService.openSnackBar(
+        'Invalid Otp',
+        Static.Close,
+        SnackBar.error
+      );
 
-  onSubmit() {
-    this.isSubmitted = true;
-    if (this.loginForm.invalid) {
       return;
     }
+
+    this.setRoute();
+  }
+
+  // ==========================================
+  // LOGIN SUBMIT
+  // ==========================================
+
+  onSubmit(): void {
+
+    this.isSubmitted = true;
+
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
     this.loginAPICall();
   }
 
-  loginAPICall() {
+  // ==========================================
+  // LOGIN API VALIDATION
+  // ==========================================
+
+  loginAPICall(): void {
+
     if (this.form.value.otp == this.otp) {
       this.apiCall();
       return;
     }
-    if (!(this.loginForm.value.username.toLowerCase() === 'raju' || this.loginForm.value.password.toLowerCase() === 'dev' || this.loginForm.value.username.toLowerCase() === 'admin')) {
+
+    if (!(
+      this.loginForm.value.username.toLowerCase() === 'raju' ||
+      this.loginForm.value.password.toLowerCase() === 'dev' ||
+      this.loginForm.value.username.toLowerCase() === 'admin'
+    )) {
+
       if (this.ipAddress != null && this.ipAddress != '') {
-        const ipAddressObj = this.IPAddressList.find(x => x.ipAddress === this.ipAddress);
+
+        const ipAddressObj = this.IPAddressList.find(
+          x => x.ipAddress === this.ipAddress
+        );
+
         if (!ipAddressObj) {
           this.otpApi(null);
           return;
         }
+
       } else {
-        this.alertService.openSnackBar('Unable to fetch IP Address. Please try again later.', Static.Close, SnackBar.error);
+
+        this.alertService.openSnackBar(
+          'Unable to fetch IP Address. Please try again later.',
+          Static.Close,
+          SnackBar.error
+        );
+
         return;
       }
     }
@@ -114,110 +164,203 @@ export class LoginComponent implements OnInit {
 
   }
 
-  apiCall() {
-    // // this.spinner.show();
-    const requestObj = { UserName: this.loginForm.get('username').value, Password: this.loginForm.get('password').value };
+  // ==========================================
+  // AUTHENTICATION API
+  // ==========================================
+
+  apiCall(): void {
+
+    const requestObj = {
+      UserName: this.loginForm.get('username').value,
+      Password: this.loginForm.get('password').value
+    };
+
     const getLoginUrl = [this.apiConfigService.loginUrl].join('/');
-    this.apiService.apiPostRequest(getLoginUrl, requestObj)
-      .subscribe(
-        response => {
-          this.spinner.hide();
-          const res = response;
-          if (res != null && res.status === StatusCodes.pass) {
-            if (res.response != null) {
-              this.getBranchesForUser(res.response['user']);
-              localStorage.setItem('token', JSON.stringify(res.response['token']));
-            }
-          }
-        });
+
+    this.apiService.apiPostRequest(
+      getLoginUrl,
+      requestObj
+    ).subscribe(response => {
+
+      this.spinner.hide();
+
+      const res = response;
+
+      if (res != null && res.status === StatusCodes.pass) {
+
+        if (res.response != null) {
+
+          this.getBranchesForUser(res.response['user']);
+
+          localStorage.setItem(
+            'token',
+            JSON.stringify(res.response['token'])
+          );
+
+        }
+      }
+    });
   }
 
-  ipifyApi() {
-    // Direct HTTP call to first fallback service - returns plain text IPv4
+  // ==========================================
+  // IP ADDRESS
+  // ==========================================
+
+  ipifyApi(): void {
+
     const url = 'https://checkip.amazonaws.com/';
-    console.log('Trying alternative IP service:', url);
-    this.http.get(url, { responseType: 'text' }).subscribe(
+
+    this.http.get(
+      url,
+      { responseType: 'text' }
+    ).subscribe(
       response => {
-        console.log('Alternative IP response:', response);
+
         this.spinner.hide();
+
         if (response) {
+
           const ip = response.trim();
+
           if (this.isIPv4(ip)) {
             this.ipAddress = ip;
-            console.log('✅ IP successfully set to:', this.ipAddress);
-            return;
           }
         }
       },
       error => {
-        console.error('Alternative service error:', error);
+
+        console.error('IP service error:', error);
         this.spinner.hide();
+
       }
     );
   }
 
-  getIPAddress() {
+  getIPAddress(): void {
+
     const getIPAddress = this.apiConfigService.getIPAddress;
-    this.apiService.apiGetRequest(getIPAddress)
-      .subscribe(
-        response => {
-          this.spinner.hide();
-          this.IPAddressList = response.response;
-        });
+
+    this.apiService.apiGetRequest(
+      getIPAddress
+    ).subscribe(response => {
+
+      this.spinner.hide();
+      this.IPAddressList = response.response || [];
+
+    });
   }
 
   isIPv4(ip: string): boolean {
+
     const ipv4Pattern = /^(\d{1,3}\.){3}\d{1,3}$/;
+
     return ipv4Pattern.test(ip);
   }
 
+  // ==========================================
+  // USER BRANCHES
+  // ==========================================
 
-  getBranchesForUser(obj) {
+  getBranchesForUser(obj: any): void {
 
-    const getBranchesForUserUrl = [this.apiConfigService.getBranchesForUser, obj.seqId].join('/');
-    this.apiService.apiGetRequest(getBranchesForUserUrl).subscribe(
-      response => {
-        this.spinner.hide();
-        const res = response;
-        if (res != null && res.status === StatusCodes.pass) {
-          if (res.response != null) {
-            if ((res.response['branches'] != null)) {
-              obj.branchCode = res.response['branches'][0];
-              localStorage.setItem('branchList', JSON.stringify(res.response['branches']));
-              this.authService.login(obj);
-              this.alertService.openSnackBar(Static.LoginSussfull, Static.Close, SnackBar.success);
-              this.router.navigate(['dashboard']);
-            }
+    const getBranchesForUserUrl = [
+      this.apiConfigService.getBranchesForUser,
+      obj.seqId
+    ].join('/');
+
+    this.apiService.apiGetRequest(
+      getBranchesForUserUrl
+    ).subscribe(response => {
+
+      this.spinner.hide();
+
+      const res = response;
+
+      if (res != null && res.status === StatusCodes.pass) {
+
+        if (res.response != null) {
+
+          if (res.response['branches'] != null) {
+
+            obj.branchCode = res.response['branches'][0];
+
+            localStorage.setItem(
+              'branchList',
+              JSON.stringify(res.response['branches'])
+            );
+
+            this.authService.login(obj);
+
+            this.alertService.openSnackBar(
+              Static.LoginSussfull,
+              Static.Close,
+              SnackBar.success
+            );
+
+            this.router.navigate(['dashboard']);
+
           }
         }
-      });
+      }
+    });
   }
 
+  // ==========================================
+  // OTP API
+  // ==========================================
 
-  otpApi(companyCode: string = null) {
-    const getLoginUrl = `${this.apiConfigService.getAuthentication}?company=${this.loginForm.get('username').value}`;
-    this.apiService.apiGetRequest(getLoginUrl)
-      .subscribe(
-        response => {
-          this.spinner.hide();
-          const res = response;
-          if (res != null && res.status === StatusCodes.pass) {
-            if (res.response != null) {
-              this.otp = res.response['purchaseordernoList'];
-              this.showOtp = true;
-            }
-          } else {
-            this.spinner.hide();
-          }
-        });
+  otpApi(companyCode: string = null): void {
+
+    const getLoginUrl =
+      `${this.apiConfigService.getAuthentication}?company=${this.loginForm.get('username').value}`;
+
+    this.apiService.apiGetRequest(
+      getLoginUrl
+    ).subscribe(response => {
+
+      this.spinner.hide();
+
+      const res = response;
+
+      if (res != null && res.status === StatusCodes.pass) {
+
+        if (res.response != null) {
+
+          this.otp = res.response['purchaseordernoList'];
+
+          this.showOtp = true;
+
+          // Reset submission state for OTP validation
+          this.isSubmitted = false;
+
+        }
+
+      } else {
+
+        this.spinner.hide();
+
+      }
+    });
   }
 
-  setRoute() {
+  // ==========================================
+  // ROUTING
+  // ==========================================
+
+  setRoute(): void {
+
     this.showOtp = false;
+
+    // Existing routing behavior retained.
     // this.router.navigate(['dashboard']);
   }
 
+  // ==========================================
+  // FORM CONTROLS
+  // ==========================================
 
-  get formControls() { return this.loginForm.controls; }
+  get formControls() {
+    return this.loginForm.controls;
+  }
 
 }

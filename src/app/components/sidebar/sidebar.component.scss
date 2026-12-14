@@ -1,20 +1,45 @@
+
+:host {
+  display: block;
+}
+
 .menu-list-item {
-    height: 35px !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  color: #a5a5b3;
+  font-size: 12px;
+  transition: background-color 0.2s ease;
 }
+
 .menu-list-item:hover {
-    background-color: #3bc99e !important;
-}
-.active {
-    background-color: #3bc99e !important;
+  background: #252231 !important;
+  color: #fff;
 }
 
-::ng-deep .mat-mdc-list-item-unscoped-content {
-    justify-content: space-between;
-    display: flex;
-    
+.menu-list-item.active {
+  background: #30241f !important;
+  color: var(--app-primary) !important;
+  border-left: 3px solid var(--app-primary);
 }
 
-.font-style {
-    font-size: 12px;
-    font-weight: 500;
+.menu-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 17px;
+}
+
+.menu-title {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: normal;
+}
+
+.menu-expand-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.submenu {
+  padding-left: 4px;
 }

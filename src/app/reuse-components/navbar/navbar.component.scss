@@ -1,15 +1,77 @@
-mat-toolbar {
-  min-height: 50px;
-  height: 50px;
+
+:host {
+  display: block;
 }
 
-.background-color {
-  background-color: #0080ff !important
+.app-navbar {
+  height: 56px;
+  min-height: 56px;
+  background: var(--app-surface);
+  color: var(--app-heading);
+  border-bottom: 1px solid var(--app-border);
 }
 
-//  background-color: var(--start-color, #0080ff);
-// background-image: linear-gradient(
-//   90deg,
-//   var(--start-color, #33a0ff) 0%,
-//   var(--end-color, #0066ff) 90%
-// );
+.navbar-divider {
+  width: 1px;
+  height: 26px;
+  background: var(--app-border);
+}
+
+.breadcrumb-text {
+  font-size: 13px;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--app-muted);
+  }
+
+  strong {
+    color: var(--app-heading);
+    font-weight: 600;
+  }
+}
+
+.ai-icon {
+  color: #9b5cff;
+}
+
+.notification-button {
+  position: relative;
+}
+
+.notification-count {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--app-danger);
+  color: #fff;
+  font-size: 9px;
+  line-height: 15px;
+  text-align: center;
+}
+
+.user-menu-button {
+  font-size: 12px;
+  color: var(--app-heading);
+}
+
+.user-avatar {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--app-primary);
+}
+
+@media (max-width: 767px) {
+  .breadcrumb-text > span,
+  .navbar-divider,
+  .user-menu-button span:last-child {
+    display: none;
+  }
+}

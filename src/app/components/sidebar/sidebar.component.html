@@ -1,20 +1,36 @@
-<a mat-list-item [ngStyle]="{'padding-left': (depth * 12) + 'px'}" (click)="onItemSelected(item)"
-  [ngClass]="{'active': item.route ? router.isActive(item.route, true): false, 'expanded': expanded}"
-  class="menu-list-item ">
-  <span class="px-2 font-style"> {{item.displayName}} </span>
-  @if (item.children && item.children.length) {
-    <span >
-      <span ></span>
-      <mat-icon class="font-style">
-        {{ expanded ? 'expand_less' : 'expand_more' }}
-      </mat-icon>
-    </span>
+
+<a
+  mat-list-item
+  class="menu-list-item d-flex align-items-center rounded mb-1"
+  [ngStyle]="{'padding-left': (depth * 12 + 12) + 'px'}"
+  [ngClass]="{
+    'active': item.route && router.isActive(item.route, true),
+    'expanded': expanded
+  }"
+  (click)="onItemSelected(item)">
+
+  <mat-icon class="menu-icon mr-2">
+    {{ item.iconName || 'circle' }}
+  </mat-icon>
+
+  <span class="menu-title">
+    {{ item.displayName }}
+  </span>
+
+  @if (item.children?.length) {
+    <mat-icon class="menu-expand-icon ml-auto">
+      {{ expanded ? 'expand_less' : 'expand_more' }}
+    </mat-icon>
   }
+
 </a>
-@if (expanded) {
-  <div>
+
+@if (expanded && item.children?.length) {
+  <div class="submenu">
     @for (child of item.children; track child) {
-      <app-sidebar [item]="child" [depth]="depth+1">
+      <app-sidebar
+        [item]="child"
+        [depth]="depth + 1">
       </app-sidebar>
     }
   </div>
