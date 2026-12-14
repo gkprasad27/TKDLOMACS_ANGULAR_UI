@@ -1,12 +1,18 @@
+
 :host {
   display: block;
   height: 100%;
+  min-width: 0;
 }
 
 .main-sidebar-panel {
+  width: 205px;
+  min-width: 205px;
   height: 100%;
+  overflow-x: hidden;
   background: #0e0d1a;
   color: #fff;
+  transition: width 0.25s ease, min-width 0.25s ease;
 }
 
 .sidebar-logo {
@@ -21,11 +27,16 @@
     max-height: 36px;
     object-fit: contain;
   }
+
+  h4 {
+    white-space: nowrap;
+  }
 }
 
 .main-sidebar-navigation {
   padding: 16px 8px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .sidebar-section-title {
@@ -34,6 +45,7 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
+  white-space: nowrap;
 }
 
 .intelligence-title {
@@ -51,14 +63,17 @@
   border-radius: 8px;
   font-size: 12px;
   text-decoration: none;
+  white-space: nowrap;
 
   .mat-mdc-list-item-unscoped-content {
     display: flex;
     align-items: center;
+    width: 100%;
   }
 
   mat-icon {
     width: 20px;
+    min-width: 20px;
     height: 20px;
     margin-right: 9px;
     color: #a9a8b7;
@@ -93,8 +108,10 @@
   border: 1px solid #39245e;
   border-radius: 9px;
   background: linear-gradient(110deg, #211337, #171127);
+  white-space: nowrap;
 
   mat-icon {
+    min-width: 17px;
     margin-right: 9px;
     color: #b99aff;
     font-size: 17px;
@@ -116,9 +133,11 @@
   min-height: 64px;
   padding: 0 12px;
   border-top: 1px solid #242231;
+  white-space: nowrap;
 
   .user-avatar {
     width: 29px;
+    min-width: 29px;
     height: 29px;
     margin-right: 10px;
     border-radius: 50%;

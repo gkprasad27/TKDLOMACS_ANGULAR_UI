@@ -73,7 +73,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
       .subscribe(() => this.updatePageTitle());
 
     if (this.showExpandButton && this.loginUser) {
-      this.GetShiftId();
+    //  this.GetShiftId();
     }
   }
 
