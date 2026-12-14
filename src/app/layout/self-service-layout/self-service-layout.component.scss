@@ -16,3 +16,34 @@
   height: 100%;
   overflow: auto;
 }
+
+::ng-deep .sub-sidebar-collapsed app-sub-sidebar {
+  width: 64px;
+  min-width: 64px;
+
+  .sub-sidebar-heading {
+    padding: 0 0 0 8px;
+    span {
+      display: none;
+    }
+  }
+
+  .sub-menu-heading {
+    display: none;
+  }
+  .sub-menu-item {
+
+    .item-label {
+      display: none;
+    }
+    
+    justify-content: center;
+    padding: 0 !important;
+
+    mat-icon {
+      margin-right: 0;
+    }
+
+   
+  }
+}

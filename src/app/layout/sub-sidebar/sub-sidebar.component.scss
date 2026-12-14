@@ -1,7 +1,7 @@
 :host {
   display: block;
-  width: 191px;
-  min-width: 191px;
+  width: 230px;
+  min-width: 230px;
   height: 100%;
 }
 
@@ -14,20 +14,20 @@
 }
 
 .sub-sidebar-heading {
-  min-height: 43px;
-  padding: 0 12px;
+  padding: 0 0 0 12px;
   color: #9aa3b4;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.7px;
 
-  button {
-    width: 26px;
-    height: 26px;
-    color: #9aa3b4;
+  span {
+    font-size: 12px;
+    font-weight: 700;
+  }
 
+  button {
     mat-icon {
-      font-size: 14px;
+      font-size: 18px;
     }
   }
 }
@@ -74,7 +74,7 @@
   }
 }
 
-.sub-menu-item {
+::ng-deep .sub-menu-item {
   display: flex !important;
   align-items: center;
   height: 34px !important;
@@ -86,6 +86,10 @@
   font-size: 11px;
   text-decoration: none;
   cursor: pointer;
+
+  .mat-mdc-list-item-unscoped-content {
+    display: flex;
+  }
 
   mat-icon {
     width: 17px;

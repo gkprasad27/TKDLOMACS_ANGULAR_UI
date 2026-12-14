@@ -12,4 +12,11 @@ import { SubSidebarComponent } from '../sub-sidebar/sub-sidebar.component';
     SubSidebarComponent
   ]
 })
-export class SelfServiceLayoutComponent {}
+export class SelfServiceLayoutComponent {
+
+  subSidebarCollapsed = false;
+  onMenuToggle(): void {
+    // Handle the menu toggle event here if needed
+    this.subSidebarCollapsed = !this.subSidebarCollapsed;
+  }
+}

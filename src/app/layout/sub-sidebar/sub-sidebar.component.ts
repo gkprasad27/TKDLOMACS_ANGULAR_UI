@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -31,7 +31,11 @@ interface SubMenuItem {
 })
 export class SubSidebarComponent {
 
+  iconChange = false;
+
   searchText = '';
+
+  @Output() menuToggle = new EventEmitter<void>();
 
   readonly requests: SubMenuItem[] = [
     {
@@ -139,5 +143,10 @@ export class SubSidebarComponent {
     return this.router.url.toLowerCase().includes(
       item.route.toLowerCase()
     );
+  }
+
+  onMenuToggle(): void {
+    this.iconChange = !this.iconChange;
+    this.menuToggle.emit();
   }
 }
