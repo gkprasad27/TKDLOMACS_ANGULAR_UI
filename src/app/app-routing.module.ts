@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AuthGuard } from './auth.guard';
-import { LoginComponent, NotFoundComponent } from './components/index';
+import { NotFoundComponent } from './components/index';
 import { GeneralledgerComponent } from './components/dashboard/generalledger/index';
 import { InventoryComponent } from './components/dashboard/Inventory/index';
 import { EmployeeComponent, MastersComponent } from './components/dashboard/masters/index';
@@ -18,6 +18,7 @@ import { ReportsComponent } from './components/dashboard/reports/index';
 import { SelfServiceLayoutComponent } from './layout/self-service-layout/self-service-layout.component';
 import { LeaveRequestComponent } from './layout/leave-request/leave-request.component';
 import { DashboardComponent } from './layout/dashboard/dashboard.component';
+import { LoginComponent } from './login/login.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent, data: { title: 'Login' } },
