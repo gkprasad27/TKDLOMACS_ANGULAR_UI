@@ -40,7 +40,7 @@
   margin-top: 10px;
 }
 
-.main-menu-item {
+::ng-deep .main-menu-item {
   display: flex !important;
   align-items: center;
   height: 35px !important;
@@ -52,12 +52,16 @@
   font-size: 12px;
   text-decoration: none;
 
+  .mat-mdc-list-item-unscoped-content {
+    display: flex;
+  }
+
   mat-icon {
     width: 20px;
     height: 20px;
     margin-right: 9px;
     color: #a9a8b7;
-    font-size: 16px;
+    font-size: 20px;
   }
 
   &:hover {

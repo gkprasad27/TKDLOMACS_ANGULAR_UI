@@ -49,6 +49,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   employeeShift: string | null = null;
   pageTitle = 'Dashboard';
 
+  iconChange = false;
+
   private routerSubscription?: Subscription;
 
   constructor(
@@ -80,6 +82,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   onMenuToggle(): void {
+    this.iconChange = !this.iconChange;
     this.menuToggle.emit();
   }
 

@@ -16,21 +16,16 @@
   height: 100%;
 }
 
-.header-menu-button {
-  width: 35px;
-  height: 35px;
-  color: #647084;
-}
-
 .header-divider {
   width: 1px;
   height: 25px;
-  margin: 0 13px;
+  margin: 0 5px;
   background: #e5e7ed;
 }
 
 .breadcrumb {
-  font-size: 11px;
+  font-size: 15px;
+  background: white;
 
   mat-icon {
     width: 17px;
@@ -46,7 +41,7 @@
 
 .breadcrumb-current {
   color: #252b3b;
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .header-actions {
@@ -67,8 +62,8 @@
 
 .notification-count {
   position: absolute;
-  top: 0;
-  right: 1px;
+  top: 5px;
+  right: 5px;
   min-width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -87,16 +82,7 @@
   background: #f5a019;
 }
 
-.header-user-button {
-  height: 42px;
-  margin-left: 5px;
-  padding: 0 9px;
-  border-radius: 8px;
-  background: #f5f6f9;
-  font-size: 9px;
-  font-weight: 600;
 
-  mat-icon {
-    font-size: 16px;
-  }
+.flip-icon {
+  transform: scaleX(-1);
 }

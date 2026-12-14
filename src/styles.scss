@@ -1,61 +1,23 @@
+@import './reuse';
 
-@import './reuse.scss';
 
-/* ==========================================
-   GLOBAL DESIGN TOKENS
-   ========================================== */
-
-:root {
-  --app-primary: #{$erp-primary};
-  --app-primary-hover: #{$erp-primary-hover};
-  --app-primary-light: #{$erp-primary-light};
-
-  --app-heading: #{$erp-heading};
-  --app-text: #{$erp-text};
-  --app-muted: #{$erp-muted};
-
-  --app-background: #{$erp-background};
-  --app-surface: #{$erp-surface};
-  --app-border: #{$erp-border};
-
-  --app-success: #{$erp-success};
-  --app-danger: #{$erp-danger};
-  --app-warning: #{$erp-warning};
-
-  --app-ai-background: #{$erp-ai-background};
-  --app-ai-text: #{$erp-ai-text};
-  --app-ai-border: #{$erp-ai-border};
-
-  --app-radius-sm: #{$erp-radius-sm};
-  --app-radius-md: #{$erp-radius-md};
-  --app-radius-lg: #{$erp-radius-lg};
-
-  --app-shadow: #{$erp-shadow-sm};
-  --app-shadow-md: #{$erp-shadow-md};
-  --app-shadow-lg: #{$erp-shadow-lg};
-
-  --app-font-family: #{$erp-font-family};
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-family: $erp-font-family;
+  font-size: 13px;
+  color: $erp-text;
+  background-color: $erp-background;
 }
-
-/* ==========================================
-   GLOBAL RESET
-   ========================================== */
 
 * {
   box-sizing: border-box;
 }
 
-html,
 body {
-  min-height: 100%;
-  margin: 0;
-}
-
-body {
-  font-family: var(--app-font-family);
-  font-size: 14px;
-  color: var(--app-heading);
-  background: var(--app-background);
+  overflow: hidden;
 }
 
 button,
@@ -65,95 +27,1672 @@ textarea {
   font-family: inherit;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
 /* ==========================================
-   COMMON TYPOGRAPHY
+   2. GLOBAL CSS DESIGN TOKENS
    ========================================== */
 
+:root {
+  --erp-primary: #{$erp-primary};
+  --erp-primary-hover: #{$erp-primary-hover};
+  --erp-primary-light: #{$erp-primary-light};
+
+  --erp-heading: #{$erp-heading};
+  --erp-text: #{$erp-text};
+  --erp-muted: #{$erp-muted};
+
+  --erp-background: #{$erp-background};
+  --erp-surface: #{$erp-surface};
+  --erp-border: #{$erp-border};
+
+  --erp-success: #{$erp-success};
+  --erp-danger: #{$erp-danger};
+  --erp-warning: #{$erp-warning};
+
+  --erp-ai-background: #{$erp-ai-background};
+  --erp-ai-text: #{$erp-ai-text};
+  --erp-ai-border: #{$erp-ai-border};
+
+  --erp-radius-sm: #{$erp-radius-sm};
+  --erp-radius-md: #{$erp-radius-md};
+  --erp-radius-lg: #{$erp-radius-lg};
+
+  --erp-shadow-sm: #{$erp-shadow-sm};
+  --erp-shadow-md: #{$erp-shadow-md};
+  --erp-shadow-lg: #{$erp-shadow-lg};
+
+  --erp-sidebar-background: #0e0d1a;
+  --erp-sidebar-text: #a5a8b7;
+  --erp-sidebar-active: #29202a;
+
+  --erp-dashboard-background: #f1f3f8;
+}
+
+/* ==========================================
+   3. COMMON LAYOUT UTILITIES
+   ========================================== */
+
+.app-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  background-color: $erp-background;
+}
+
+.app-page-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-section {
+  margin-bottom: 20px;
+}
+
+.app-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-text-muted {
+  color: $erp-muted !important;
+}
+
+.app-text-primary {
+  color: $erp-primary !important;
+}
+
+.app-text-success {
+  color: $erp-success !important;
+}
+
+.app-text-danger {
+  color: $erp-danger !important;
+}
+
+/* ==========================================
+   4. COMMON TYPOGRAPHY
+   ========================================== */
+
+.app-title {
+  margin: 0;
+  color: $erp-heading;
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .app-heading {
-  color: var(--app-heading);
-  font-size: 28px;
+  margin: 0;
+  color: $erp-heading;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .app-subheading {
-  color: var(--app-text);
-  font-size: 14px;
+  color: $erp-muted;
+  font-size: 11px;
+  font-weight: 400;
 }
 
 .app-label {
-  color: #414B5E;
-  font-size: 13px;
+  color: $erp-text;
+  font-size: 11px;
   font-weight: 600;
 }
 
+.app-description {
+  color: $erp-muted;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* ==========================================
-   COMMON CARDS
+   5. COMMON CARDS
    ========================================== */
 
 .app-card {
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: var(--app-radius-md);
-  box-shadow: var(--app-shadow);
+  min-width: 0;
+  background-color: $erp-surface;
+  border: 1px solid $erp-border;
+  border-radius: $erp-radius-md;
+  box-shadow: $erp-shadow-sm;
+}
+
+.app-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 55px;
+  padding: 12px 16px;
+  border-bottom: 1px solid $erp-border;
+}
+
+.app-card-body {
+  padding: 16px;
+}
+
+.app-card-footer {
+  padding: 12px 16px;
+  border-top: 1px solid $erp-border;
 }
 
 /* ==========================================
-   COMMON BUTTONS
+   6. COMMON BUTTONS
    ========================================== */
 
 .app-btn-primary {
-  background: var(--app-primary) !important;
-  color: #fff !important;
-  border: none !important;
-  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-height: 34px;
+  padding: 0 14px !important;
+
+  color: $color-white !important;
+  background-color: $erp-primary !important;
+
+  border: 1px solid $erp-primary !important;
+  border-radius: $erp-radius-sm !important;
+
+  font-size: 11px !important;
   font-weight: 600 !important;
-  min-height: 48px;
-  transition: background .2s ease;
+
+  box-shadow: none !important;
+  transition: background-color .2s ease;
+
+  &:hover {
+    background-color: $erp-primary-hover !important;
+    border-color: $erp-primary-hover !important;
+  }
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
 }
 
-.app-btn-primary:hover {
-  background: var(--app-primary-hover) !important;
+.app-btn-secondary {
+  min-height: 34px;
+  padding: 0 12px !important;
+
+  color: $erp-text !important;
+  background-color: $erp-surface !important;
+
+  border: 1px solid $erp-border !important;
+  border-radius: $erp-radius-sm !important;
+
+  font-size: 11px !important;
+  box-shadow: none !important;
+}
+
+.app-icon-button {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+
+  color: $erp-text !important;
+  background-color: $erp-surface !important;
+
+  border: 1px solid $erp-border !important;
+  border-radius: $erp-radius-sm !important;
+
+  mat-icon {
+    font-size: 18px;
+  }
 }
 
 /* ==========================================
-   COMMON STATUS BADGES
+   7. COMMON BADGES
    ========================================== */
 
-.app-status {
+.app-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border: 1px solid var(--app-border);
+  justify-content: center;
+
+  padding: 3px 9px;
   border-radius: 20px;
-  background: var(--app-surface);
+
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-badge-success {
+  color: $erp-success;
+  background-color: rgba($erp-success, .08);
+  border: 1px solid rgba($erp-success, .2);
+}
+
+.app-badge-warning {
+  color: $erp-warning;
+  background-color: rgba($erp-warning, .08);
+  border: 1px solid rgba($erp-warning, .2);
+}
+
+.app-badge-danger {
+  color: $erp-danger;
+  background-color: rgba($erp-danger, .08);
+  border: 1px solid rgba($erp-danger, .2);
+}
+
+.app-badge-primary {
+  color: $erp-primary-hover;
+  background-color: $erp-primary-light;
+  border: 1px solid rgba($erp-primary, .2);
+}
+
+/* ==========================================
+   8. MAIN APPLICATION HEADER
+   ========================================== */
+
+.app-header {
+  position: relative;
+  z-index: 10;
+
+  width: 100%;
+  min-height: 52px;
+
+  color: $erp-heading;
+  background-color: $erp-surface;
+
+  border-bottom: 1px solid $erp-border;
+  box-shadow: 0 1px 3px rgba(25, 35, 55, .03);
+}
+
+.app-header .mat-toolbar {
+  min-height: 52px;
+  height: 52px;
+  padding: 0 16px;
+
+  color: $erp-heading;
+  background-color: $erp-surface;
+  font-size: 12px;
+}
+
+.app-header .mat-icon {
+  color: $erp-text;
+}
+
+.app-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-header-logo img {
+  max-height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.app-breadcrumb {
+  color: $erp-muted;
+  font-size: 11px;
+}
+
+.app-breadcrumb-active {
+  color: $erp-heading;
+  font-weight: 600;
+}
+
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  color: $color-white;
+  background-color: $erp-primary;
+
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   9. MAIN SIDEBAR
+   ========================================== */
+
+.app-main-sidebar {
+  width: 205px;
+  min-width: 205px;
+  height: 100%;
+
+  color: $color-white;
+  background-color: #0e0d1a;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 54px;
+  padding: 10px;
+
+  background-color: $erp-surface;
+  border-bottom: 1px solid $erp-border;
+}
+
+.app-sidebar-logo img {
+  max-width: 155px;
+  max-height: 38px;
+  object-fit: contain;
+}
+
+.app-sidebar-section-title {
+  padding: 14px 16px 8px;
+
+  color: #666879;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.app-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 34px;
+  margin: 2px 8px;
+  padding: 0 12px;
+
+  color: $erp-muted;
+  border-radius: 9px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all .2s ease;
+
+  &:hover {
+    color: $erp-primary;
+    background-color: rgba($erp-primary, .08);
+  }
+
+  &.active {
+    color: $erp-primary;
+    background-color: #29202a;
+    border-left: 2px solid $erp-primary;
+  }
+
+  mat-icon {
+    width: 17px;
+    height: 17px;
+    font-size: 16px;
+  }
+}
+
+.app-sidebar-bottom {
+  margin-top: auto;
+  padding: 8px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.app-ai-assistant {
+  padding: 10px;
+  color: $erp-ai-text;
+  background-color: $erp-ai-background;
+  border: 1px solid $erp-ai-border;
+  border-radius: $erp-radius-sm;
+  font-size: 11px;
+}
+
+/* ==========================================
+   10. DASHBOARD LAYOUT
+   ========================================== */
+
+.app-dashboard {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f1f3f8;
+}
+
+.app-dashboard-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-dashboard-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background-color: #f1f3f8;
+}
+
+/* ==========================================
+   11. SUB SIDEBAR
+   ========================================== */
+
+.app-sub-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  width: 192px;
+  min-width: 192px;
+  height: 100%;
+
+  padding: 14px 10px;
+
+  background-color: $erp-surface;
+  border: 1px solid #e9ebf1;
+  border-radius: $erp-radius-md;
+
+  box-shadow: $erp-shadow-sm;
+}
+
+.app-sub-sidebar-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 4px 12px;
+
+  color: $erp-muted;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.app-sub-sidebar-search {
+  margin-bottom: 12px;
+}
+
+.app-sub-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 32px;
+  padding: 0 9px;
+
+  color: $erp-text;
+  border-radius: 8px;
+
+  font-size: 11px;
+  cursor: pointer;
+
+  &:hover {
+    color: $erp-ai-text;
+    background-color: $erp-ai-background;
+  }
+
+  &.active {
+    color: $erp-ai-text;
+    background-color: $erp-ai-background;
+    border-left: 2px solid #8b45ff;
+    font-weight: 600;
+  }
+
+  mat-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 15px;
+  }
+}
+
+.app-sub-sidebar-group {
+  padding: 12px 4px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.app-sub-sidebar-group.requests {
+  color: #a56aff;
+}
+
+.app-sub-sidebar-group.approvals {
+  color: #42c99a;
+}
+
+/* ==========================================
+   12. COMMON TABLES
+   ========================================== */
+
+.app-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: $erp-surface;
+  border-radius: $erp-radius-md;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    height: 39px;
+    padding: 0 10px;
+
+    color: #465064;
+    background-color: #f8f9fb;
+
+    border-bottom: 1px solid $erp-border;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  td {
+    height: 42px;
+    padding: 8px 10px;
+
+    color: $erp-text;
+    border-bottom: 1px solid #edf0f4;
+
+    font-size: 11px;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* Angular Material table */
+
+.mat-mdc-table,
+.mat-table {
+  background-color: $erp-surface;
+}
+
+.mat-mdc-header-cell,
+.mat-header-cell {
+  color: #465064;
+  background-color: #f8f9fb;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mat-mdc-cell,
+.mat-cell {
+  color: $erp-text;
+  font-size: 11px;
+}
+
+/* ==========================================
+   13. EMPTY STATE
+   ========================================== */
+
+.app-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 205px;
+  padding: 20px;
+  text-align: center;
+}
+
+.app-empty-state-icon {
+  margin-bottom: 10px;
+  color: #c5dce4;
+  font-size: 32px;
+}
+
+.app-empty-state-title {
+  color: $erp-heading;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-empty-state-description {
+  margin-top: 5px;
+  color: $erp-muted;
+  font-size: 11px;
+}
+
+/* ==========================================
+   14. ANGULAR MATERIAL FORM FIELDS
+   ========================================== */
+
+.mat-mdc-form-field,
+.mat-form-field {
+  font-family: $erp-font-family;
+  font-size: 12px;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  min-height: 0;
+}
+
+.mat-mdc-text-field-wrapper {
+  background-color: $erp-surface;
+}
+
+.mat-mdc-form-field .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: $erp-border;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: $erp-primary !important;
+}
+
+.mat-mdc-input-element {
+  color: $erp-heading;
+  font-size: 12px;
+}
+
+.mat-mdc-form-field mat-label {
+  color: $erp-muted;
+}
+
+/* ==========================================
+   15. ANGULAR MATERIAL MENUS / DIALOGS
+   ========================================== */
+
+.mat-mdc-menu-panel {
+  border-radius: $erp-radius-sm !important;
+  box-shadow: $erp-shadow-md !important;
+}
+
+.mat-mdc-menu-item {
+  min-height: 38px !important;
+  font-size: 12px !important;
+}
+
+.mat-mdc-dialog-container {
+  border-radius: $erp-radius-md !important;
+}
+
+.mat-mdc-snack-bar-container {
   font-size: 12px;
 }
 
 /* ==========================================
-   COMMON PAGE CONTAINER
+   16. AI INFORMATION
    ========================================== */
 
-.app-page-container {
-  width: 100%;
-  padding: 24px;
+.app-ai-card {
+  padding: 12px;
+  color: $erp-ai-text;
+  background-color: $erp-ai-background;
+  border: 1px solid $erp-ai-border;
+  border-radius: $erp-radius-md;
 }
 
-.app-section {
-  padding: 24px;
+.app-ai-card-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.app-ai-card-description {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 /* ==========================================
-   RESPONSIVE
+   17. SCROLLBAR
    ========================================== */
 
-@media (max-width: 767px) {
-  .app-page-container,
-  .app-section {
-    padding: 16px;
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd0da transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #cbd0da;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* ==========================================
+   18. RESPONSIVE
+   ========================================== */
+
+@media (max-width: 991px) {
+  .app-main-sidebar {
+    width: 65px;
+    min-width: 65px;
   }
 
-  .app-heading {
-    font-size: 23px;
+  .app-sidebar-section-title {
+    display: none;
+  }
+
+  .app-sidebar-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .app-sidebar-item span {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-dashboard {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .app-page {
+    padding: 10px;
+  }
+
+  .app-sub-sidebar {
+    width: 160px;
+    min-width: 160px;
+  }
+
+  .app-header .mat-toolbar {
+    padding: 0 8px;
+  }
+
+  .app-card-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   1. GLOBAL BASE STYLES
+   ========================================== */
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-family: $erp-font-family;
+  font-size: 13px;
+  color: $erp-text;
+  background-color: $erp-background;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+/* ==========================================
+   2. GLOBAL CSS DESIGN TOKENS
+   ========================================== */
+
+:root {
+  --erp-primary: #{$erp-primary};
+  --erp-primary-hover: #{$erp-primary-hover};
+  --erp-primary-light: #{$erp-primary-light};
+
+  --erp-heading: #{$erp-heading};
+  --erp-text: #{$erp-text};
+  --erp-muted: #{$erp-muted};
+
+  --erp-background: #{$erp-background};
+  --erp-surface: #{$erp-surface};
+  --erp-border: #{$erp-border};
+
+  --erp-success: #{$erp-success};
+  --erp-danger: #{$erp-danger};
+  --erp-warning: #{$erp-warning};
+
+  --erp-ai-background: #{$erp-ai-background};
+  --erp-ai-text: #{$erp-ai-text};
+  --erp-ai-border: #{$erp-ai-border};
+
+  --erp-radius-sm: #{$erp-radius-sm};
+  --erp-radius-md: #{$erp-radius-md};
+  --erp-radius-lg: #{$erp-radius-lg};
+
+  --erp-shadow-sm: #{$erp-shadow-sm};
+  --erp-shadow-md: #{$erp-shadow-md};
+  --erp-shadow-lg: #{$erp-shadow-lg};
+
+  --erp-sidebar-background: #0e0d1a;
+  --erp-sidebar-text: #a5a8b7;
+  --erp-sidebar-active: #29202a;
+
+  --erp-dashboard-background: #f1f3f8;
+}
+
+/* ==========================================
+   3. COMMON LAYOUT UTILITIES
+   ========================================== */
+
+.app-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 20px;
+  background-color: $erp-background;
+}
+
+.app-page-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-section {
+  margin-bottom: 20px;
+}
+
+.app-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-text-muted {
+  color: $erp-muted !important;
+}
+
+.app-text-primary {
+  color: $erp-primary !important;
+}
+
+.app-text-success {
+  color: $erp-success !important;
+}
+
+.app-text-danger {
+  color: $erp-danger !important;
+}
+
+/* ==========================================
+   4. COMMON TYPOGRAPHY
+   ========================================== */
+
+.app-title {
+  margin: 0;
+  color: $erp-heading;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-heading {
+  margin: 0;
+  color: $erp-heading;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.app-subheading {
+  color: $erp-muted;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.app-label {
+  color: $erp-text;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-description {
+  color: $erp-muted;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   5. COMMON CARDS
+   ========================================== */
+
+.app-card {
+  min-width: 0;
+  background-color: $erp-surface;
+  border: 1px solid $erp-border;
+  border-radius: $erp-radius-md;
+  box-shadow: $erp-shadow-sm;
+}
+
+.app-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 55px;
+  padding: 12px 16px;
+  border-bottom: 1px solid $erp-border;
+}
+
+.app-card-body {
+  padding: 16px;
+}
+
+.app-card-footer {
+  padding: 12px 16px;
+  border-top: 1px solid $erp-border;
+}
+
+/* ==========================================
+   6. COMMON BUTTONS
+   ========================================== */
+
+.app-btn-primary {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-height: 34px;
+  padding: 0 14px !important;
+
+  color: $color-white !important;
+  background-color: $erp-primary !important;
+
+  border: 1px solid $erp-primary !important;
+  border-radius: $erp-radius-sm !important;
+
+  font-size: 11px !important;
+  font-weight: 600 !important;
+
+  box-shadow: none !important;
+  transition: background-color .2s ease;
+
+  &:hover {
+    background-color: $erp-primary-hover !important;
+    border-color: $erp-primary-hover !important;
+  }
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+.app-btn-secondary {
+  min-height: 34px;
+  padding: 0 12px !important;
+
+  color: $erp-text !important;
+  background-color: $erp-surface !important;
+
+  border: 1px solid $erp-border !important;
+  border-radius: $erp-radius-sm !important;
+
+  font-size: 11px !important;
+  box-shadow: none !important;
+}
+
+.app-icon-button {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+
+  color: $erp-text !important;
+  background-color: $erp-surface !important;
+
+  border: 1px solid $erp-border !important;
+  border-radius: $erp-radius-sm !important;
+
+  mat-icon {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================
+   7. COMMON BADGES
+   ========================================== */
+
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 3px 9px;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-badge-success {
+  color: $erp-success;
+  background-color: rgba($erp-success, .08);
+  border: 1px solid rgba($erp-success, .2);
+}
+
+.app-badge-warning {
+  color: $erp-warning;
+  background-color: rgba($erp-warning, .08);
+  border: 1px solid rgba($erp-warning, .2);
+}
+
+.app-badge-danger {
+  color: $erp-danger;
+  background-color: rgba($erp-danger, .08);
+  border: 1px solid rgba($erp-danger, .2);
+}
+
+.app-badge-primary {
+  color: $erp-primary-hover;
+  background-color: $erp-primary-light;
+  border: 1px solid rgba($erp-primary, .2);
+}
+
+/* ==========================================
+   8. MAIN APPLICATION HEADER
+   ========================================== */
+
+.app-header {
+  position: relative;
+  z-index: 10;
+
+  width: 100%;
+  min-height: 52px;
+
+  color: $erp-heading;
+  background-color: $erp-surface;
+
+  border-bottom: 1px solid $erp-border;
+  box-shadow: 0 1px 3px rgba(25, 35, 55, .03);
+}
+
+.app-header .mat-toolbar {
+  min-height: 52px;
+  height: 52px;
+  padding: 0 16px;
+
+  color: $erp-heading;
+  background-color: $erp-surface;
+  font-size: 12px;
+}
+
+.app-header .mat-icon {
+  color: $erp-text;
+}
+
+.app-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-header-logo img {
+  max-height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.app-breadcrumb {
+  color: $erp-muted;
+  font-size: 11px;
+}
+
+.app-breadcrumb-active {
+  color: $erp-heading;
+  font-weight: 600;
+}
+
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  color: $color-white;
+  background-color: $erp-primary;
+
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   9. MAIN SIDEBAR
+   ========================================== */
+
+.app-main-sidebar {
+  width: 205px;
+  min-width: 205px;
+  height: 100%;
+
+  color: $color-white;
+  background-color: #0e0d1a;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 54px;
+  padding: 10px;
+
+  background-color: $erp-surface;
+  border-bottom: 1px solid $erp-border;
+}
+
+.app-sidebar-logo img {
+  max-width: 155px;
+  max-height: 38px;
+  object-fit: contain;
+}
+
+.app-sidebar-section-title {
+  padding: 14px 16px 8px;
+
+  color: #666879;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.app-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 34px;
+  margin: 2px 8px;
+  padding: 0 12px;
+
+  color: $erp-muted;
+  border-radius: 9px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all .2s ease;
+
+  &:hover {
+    color: $erp-primary;
+    background-color: rgba($erp-primary, .08);
+  }
+
+  &.active {
+    color: $erp-primary;
+    background-color: #29202a;
+    border-left: 2px solid $erp-primary;
+  }
+
+  mat-icon {
+    width: 17px;
+    height: 17px;
+    font-size: 16px;
+  }
+}
+
+.app-sidebar-bottom {
+  margin-top: auto;
+  padding: 8px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.app-ai-assistant {
+  padding: 10px;
+  color: $erp-ai-text;
+  background-color: $erp-ai-background;
+  border: 1px solid $erp-ai-border;
+  border-radius: $erp-radius-sm;
+  font-size: 11px;
+}
+
+/* ==========================================
+   10. DASHBOARD LAYOUT
+   ========================================== */
+
+.app-dashboard {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f1f3f8;
+}
+
+.app-dashboard-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app-dashboard-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background-color: #f1f3f8;
+}
+
+/* ==========================================
+   11. SUB SIDEBAR
+   ========================================== */
+
+.app-sub-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  width: 192px;
+  min-width: 192px;
+  height: 100%;
+
+  padding: 14px 10px;
+
+  background-color: $erp-surface;
+  border: 1px solid #e9ebf1;
+  border-radius: $erp-radius-md;
+
+  box-shadow: $erp-shadow-sm;
+}
+
+.app-sub-sidebar-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 4px 12px;
+
+  color: $erp-muted;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.app-sub-sidebar-search {
+  margin-bottom: 12px;
+}
+
+.app-sub-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 32px;
+  padding: 0 9px;
+
+  color: $erp-text;
+  border-radius: 8px;
+
+  font-size: 11px;
+  cursor: pointer;
+
+  &:hover {
+    color: $erp-ai-text;
+    background-color: $erp-ai-background;
+  }
+
+  &.active {
+    color: $erp-ai-text;
+    background-color: $erp-ai-background;
+    border-left: 2px solid #8b45ff;
+    font-weight: 600;
+  }
+
+  mat-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 15px;
+  }
+}
+
+.app-sub-sidebar-group {
+  padding: 12px 4px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.app-sub-sidebar-group.requests {
+  color: #a56aff;
+}
+
+.app-sub-sidebar-group.approvals {
+  color: #42c99a;
+}
+
+/* ==========================================
+   12. COMMON TABLES
+   ========================================== */
+
+.app-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: $erp-surface;
+  border-radius: $erp-radius-md;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    height: 39px;
+    padding: 0 10px;
+
+    color: #465064;
+    background-color: #f8f9fb;
+
+    border-bottom: 1px solid $erp-border;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  td {
+    height: 42px;
+    padding: 8px 10px;
+
+    color: $erp-text;
+    border-bottom: 1px solid #edf0f4;
+
+    font-size: 11px;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* Angular Material table */
+
+.mat-mdc-table,
+.mat-table {
+  background-color: $erp-surface;
+}
+
+.mat-mdc-header-cell,
+.mat-header-cell {
+  color: #465064;
+  background-color: #f8f9fb;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mat-mdc-cell,
+.mat-cell {
+  color: $erp-text;
+  font-size: 11px;
+}
+
+/* ==========================================
+   13. EMPTY STATE
+   ========================================== */
+
+.app-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 205px;
+  padding: 20px;
+  text-align: center;
+}
+
+.app-empty-state-icon {
+  margin-bottom: 10px;
+  color: #c5dce4;
+  font-size: 32px;
+}
+
+.app-empty-state-title {
+  color: $erp-heading;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-empty-state-description {
+  margin-top: 5px;
+  color: $erp-muted;
+  font-size: 11px;
+}
+
+/* ==========================================
+   14. ANGULAR MATERIAL FORM FIELDS
+   ========================================== */
+
+.mat-mdc-form-field,
+.mat-form-field {
+  font-family: $erp-font-family;
+  font-size: 12px;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  min-height: 0;
+}
+
+.mat-mdc-text-field-wrapper {
+  background-color: $erp-surface;
+}
+
+.mat-mdc-form-field .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: $erp-border;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: $erp-primary !important;
+}
+
+.mat-mdc-input-element {
+  color: $erp-heading;
+  font-size: 12px;
+}
+
+.mat-mdc-form-field mat-label {
+  color: $erp-muted;
+}
+
+/* ==========================================
+   15. ANGULAR MATERIAL MENUS / DIALOGS
+   ========================================== */
+
+.mat-mdc-menu-panel {
+  border-radius: $erp-radius-sm !important;
+  box-shadow: $erp-shadow-md !important;
+}
+
+.mat-mdc-menu-item {
+  min-height: 38px !important;
+  font-size: 12px !important;
+}
+
+.mat-mdc-dialog-container {
+  border-radius: $erp-radius-md !important;
+}
+
+.mat-mdc-snack-bar-container {
+  font-size: 12px;
+}
+
+/* ==========================================
+   16. AI INFORMATION
+   ========================================== */
+
+.app-ai-card {
+  padding: 12px;
+  color: $erp-ai-text;
+  background-color: $erp-ai-background;
+  border: 1px solid $erp-ai-border;
+  border-radius: $erp-radius-md;
+}
+
+.app-ai-card-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.app-ai-card-description {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   17. SCROLLBAR
+   ========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd0da transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #cbd0da;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* ==========================================
+   18. RESPONSIVE
+   ========================================== */
+
+@media (max-width: 991px) {
+  .app-main-sidebar {
+    width: 65px;
+    min-width: 65px;
+  }
+
+  .app-sidebar-section-title {
+    display: none;
+  }
+
+  .app-sidebar-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .app-sidebar-item span {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-dashboard {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .app-page {
+    padding: 10px;
+  }
+
+  .app-sub-sidebar {
+    width: 160px;
+    min-width: 160px;
+  }
+
+  .app-header .mat-toolbar {
+    padding: 0 8px;
+  }
+
+  .app-card-header {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 }

@@ -8,14 +8,14 @@
       (click)="onMenuToggle()"
       aria-label="Toggle sidebar">
 
-      <mat-icon>menu</mat-icon>
+      <mat-icon [class.flip-icon]="iconChange"> menu_open </mat-icon>
     </button>
 
     <div class="header-divider"></div>
 
-    <div class="breadcrumb d-flex align-items-center">
+    <div class="breadcrumb py-0 m-0 d-flex align-items-center">
       <span class="breadcrumb-root">TKDLOMACS</span>
-      <mat-icon>chevron_right</mat-icon>
+      <mat-icon class="d-flex align-items-center">chevron_right</mat-icon>
       <span class="breadcrumb-current">
         {{ pageTitle }}
       </span>
@@ -45,15 +45,15 @@
     <div class="header-divider"></div>
 
     @if (showExpandButton) {
-      <div class="header-avatar"></div>
+      <!-- <div class="header-avatar"></div> -->
 
       <button
         mat-button
         [matMenuTriggerFor]="userMenu"
-        class="header-user-button">
+        class="header-user-button p-0">
 
         USER
-        <mat-icon>keyboard_arrow_down</mat-icon>
+        <mat-icon>account_circle</mat-icon>
       </button>
     }
 
