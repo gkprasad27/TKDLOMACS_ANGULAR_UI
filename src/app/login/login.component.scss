@@ -1,3 +1,4 @@
+@import 'src/_reuse.scss';
 
 :host {
   display: block;
@@ -12,7 +13,7 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background: var(--app-white);
+  background: $erp-white;
 }
 
 /* ==========================================
@@ -55,7 +56,7 @@
 }
 
 .brand-name span {
-  color: var(--app-primary);
+  color: $erp-primary;
 }
 
 .brand-tagline {
@@ -81,7 +82,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: var(--app-primary-hover);
+  color: $erp-primary-hover;
 }
 
 .brand-content h1 {
@@ -90,17 +91,17 @@
   line-height: 1.2;
   font-weight: 750;
   letter-spacing: -1px;
-  color: var(--app-heading);
+  color: $erp-heading;
 }
 
 .brand-content h1 span {
-  color: var(--app-primary);
+  color: $erp-primary;
 }
 
 .brand-description {
   max-width: 470px;
   margin-bottom: 38px;
-  color: var(--app-text);
+  color: $erp-text;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -122,10 +123,10 @@
   align-items: center;
   gap: 12px;
 
-  background: var(--app-white);
-  border: 1px solid var(--app-border);
+  background: $erp-white;
+  border: 1px solid $erp-border;
   border-radius: 13px;
-  box-shadow: var(--app-shadow);
+//  box-shadow: $erp-shadow;
 }
 
 .feature-icon {
@@ -137,7 +138,7 @@
   justify-content: center;
   background: #FFF2D9;
   border-radius: 9px;
-  color: var(--app-primary);
+  color: $erp-primary;
 }
 
 .feature-icon mat-icon {
@@ -148,7 +149,7 @@
 
 .feature-card strong {
   display: block;
-  color: var(--app-heading);
+  color: $erp-heading;
   font-size: 13px;
   font-weight: 700;
 }
@@ -156,7 +157,7 @@
 .feature-card small {
   display: block;
   margin-top: 3px;
-  color: var(--app-muted);
+  color: $erp-muted;
   font-size: 11px;
 }
 
@@ -176,11 +177,11 @@
   gap: 5px;
   padding: 5px 11px;
 
-  border: 1px solid var(--app-border);
+  border: 1px solid $erp-border;
   border-radius: 20px;
-  background: var(--app-white);
+  background: $erp-white;
 
-  color: var(--app-text);
+  color: $erp-text;
   font-size: 11px;
 }
 
@@ -188,7 +189,7 @@
   width: 13px;
   height: 13px;
   font-size: 13px;
-  color: var(--app-success);
+  color: $erp-success;
 }
 
 /* ==========================================
@@ -206,7 +207,7 @@
   justify-content: center;
   align-items: center;
 
-  background: var(--app-white);
+  background: $erp-white;
 }
 
 .login-form-wrapper {
@@ -222,7 +223,7 @@
 
 .login-heading h2 {
   margin-bottom: 5px;
-  color: var(--app-heading);
+  color: $erp-heading;
   font-size: 28px;
   font-weight: 750;
   letter-spacing: -.6px;
@@ -230,7 +231,7 @@
 
 .login-heading p {
   margin: 0;
-  color: var(--app-text);
+  color: $erp-text;
   font-size: 14px;
 }
 
@@ -248,7 +249,7 @@
 }
 
 .required-star {
-  color: var(--app-danger);
+  color: $erp-danger;
   margin-right: 3px;
 }
 
@@ -259,7 +260,7 @@
 /* Material prefix icons */
 
 .login-input .mat-icon {
-  color: var(--app-primary);
+  color: $erp-primary;
 }
 
 /* MDC Material compatibility */
@@ -277,7 +278,7 @@
 }
 
 .login-form-wrapper .mat-mdc-text-field-wrapper {
-  background: var(--app-white);
+  background: $erp-white;
 }
 
 .login-form-wrapper input {
@@ -311,8 +312,8 @@
   justify-content: center;
   gap: 7px;
 
-  background: var(--app-primary) !important;
-  color: var(--app-white) !important;
+  background: $erp-primary !important;
+  color: $erp-white !important;
 
   border: none !important;
   border-radius: 10px !important;
@@ -325,7 +326,7 @@
 }
 
 .login-submit:hover {
-  background: var(--app-primary-hover) !important;
+  background: $erp-primary-hover !important;
 }
 
 .login-submit mat-icon {
@@ -344,11 +345,11 @@
   padding: 15px;
   margin-top: 29px;
 
-  background: var(--app-ai-background);
-  border: 1px solid var(--app-ai-border);
+  background: $erp-ai-background;
+  border: 1px solid $erp-ai-border;
   border-radius: 12px;
 
-  color: var(--app-ai-text);
+  color: $erp-ai-text;
   font-size: 13px;
   line-height: 1.6;
 }
