@@ -44,9 +44,6 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.apiService.apiGetRequest(getMenuUrl)
       .subscribe(
         menu => {
-         
-          console.log(menu);
-          this.spinner.hide();
           this.navItems = menu["response"];
           this.spinner.hide();
         });
