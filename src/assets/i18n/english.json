@@ -2705,11 +2705,12 @@
     "TotalNetSalary": "TotalNetSalary"
   },
   "payrolestatement": {
-    "title": "Pay Role Statement",
+    "title": "PayRoll",
     "Basic": "Basic",
     "Branch": "Branch",
     "CSLI": "CSLI",
     "DA": "DA",
+    "Arrears": "Arrears",
     "DOJ": "DOJ",
     "Desig": "Designation",
     "EPF": "EPF",

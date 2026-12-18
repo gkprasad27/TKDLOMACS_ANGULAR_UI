@@ -119,8 +119,8 @@
           </mat-form-field>
           <mat-form-field class="col-2">
             <mat-label [translate]="'employee.releavingDate'"></mat-label>
-            <input matInput [matDatepickerFilter]="commonService.disableFuture" [matDatepicker]="picker3"
-              [nonEditable]="picker3" formControlName="releavingDate" appFocusOnEnter tabIndex="15">
+            <input matInput [matDatepickerFilter]="commonService.disableFuture" [matDatepicker]="picker3" (dateChange)="releavingDateChange()" 
+              [nonEditable]="picker3" formControlName="releavingDate" appFocusOnEnter tabIndex="15" >
             <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
             <mat-datepicker #picker3></mat-datepicker>
           </mat-form-field>

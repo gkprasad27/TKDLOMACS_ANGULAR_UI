@@ -36,11 +36,11 @@ import { NonEditableDatepicker } from 'src/app/directives/format-datepicker';
 })
 export class EmployeeComponent implements OnInit {
 
-maxDob: Date = new Date(
-  new Date().getFullYear() - 18,
-  new Date().getMonth(),
-  new Date().getDate()
-);
+  maxDob: Date = new Date(
+    new Date().getFullYear() - 18,
+    new Date().getMonth(),
+    new Date().getDate()
+  );
 
   modelFormData: FormGroup;
   modelFormData1: FormGroup;
@@ -208,7 +208,7 @@ maxDob: Date = new Date(
         designationId: this.formData.item.designationId ? +this.formData.item.designationId : 0,
         companyCode: this.formData.item.companyCode ? +this.formData.item.companyCode : 0,
         employeeCode: this.formData.item.employeeCode ? +this.formData.item.employeeCode : 0,
-        branchCode: this.formData.item.branchCode ? +this.formData.item.branchCode : 0, 
+        branchCode: this.formData.item.branchCode ? +this.formData.item.branchCode : 0,
       });
       this.modelFormData.controls['employeeCode'].disable();
       // this.modelFormData.controls['employeeId'].disable();
@@ -318,7 +318,7 @@ maxDob: Date = new Date(
               state: addressList.response['AddressList'].state ? +addressList.response['AddressList'].state : '',
             });
             if (this.modelFormData1.value.country) {
-          //    this.onCountryChange();
+              //    this.onCountryChange();
             }
             if (this.modelFormData1.value.pCountry) {
               // this.onPCountryChange();
@@ -426,6 +426,11 @@ maxDob: Date = new Date(
     });
   }
 
+  releavingDateChange() {
+    this.modelFormData.get('narration')?.setValidators([Validators.required]);
+    this.modelFormData.get('narration')?.updateValueAndValidity();
+  }
+
   saveForm() {
     if (this.modelFormData2.invalid) {
       return;
@@ -495,6 +500,9 @@ maxDob: Date = new Date(
         { id: 'Delete', type: 'delete' }
       ]
     });
+
+    this.modelFormData.get('narration')?.removeValidators(Validators.required);
+    this.modelFormData.get('narration')?.updateValueAndValidity();
   }
 
   saveForm1() {
