@@ -1,0 +1,41 @@
+
+<div class="delete-confirm-dialog">
+
+  <div class="delete-message-section">
+    <div class="delete-icon">
+      <mat-icon>delete_outline</mat-icon>
+    </div>
+
+    <div class="delete-title">
+      Delete Role?
+    </div>
+
+    <div class="delete-message">
+      Are you sure you want to delete the role?
+    </div>
+
+    <div class="delete-warning">
+      This action cannot be undone.
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="form-element dialog-actions">
+    <button
+      mat-raised-button
+      class="button-color-red"
+      (click)="closeDialog()">
+      {{ 'COMMON.CANCEL' | translate }}
+    </button>
+
+    <button
+      mat-raised-button
+      type="submit"
+      class="button-color-bule"
+      (click)="doAction()">
+      {{ 'COMMON.OK' | translate }}
+    </button>
+  </div>
+
+</div>

@@ -6,7 +6,7 @@ import { MatDialog } from '@angular/material/dialog';
 
 import { NgxSpinnerService } from 'ngx-spinner';
 import { StatusCodes } from '../enums/common/common';
-import { DeleteItemComponent } from '../reuse-components/delete-item/delete-item.component';
+import { DeleteItemComponent } from '../shared/delete-item/delete-item.component';
 import { AlertService } from '../services/alert.service';
 import { SnackBar } from '../enums/common/common';
 
@@ -16,7 +16,6 @@ import { CommonService } from 'src/app/services/common.service';
 import { ApiService } from '../services/api.service';
 import { MasterService } from './master.service';
 import { SubSidebarComponent } from '../layout/sub-sidebar/sub-sidebar.component';
-import { SharedDataService } from '../services/shared-data.service';
 import { TableComponent } from '../shared/table/table.component';
 
 @Component({

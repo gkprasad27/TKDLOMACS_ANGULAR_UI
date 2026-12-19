@@ -1,0 +1,197 @@
+
+@import 'src/_reuse.scss';
+
+:host {
+  display: block;
+  width: 100%;
+  font-family: $erp-font-family;
+}
+
+.delete-confirm-dialog {
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+/* MAIN CONTENT */
+
+.delete-message-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 34px 30px 30px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, #FFF5F5 0%, #FFFFFF 65%);
+}
+
+/* DELETE ICON */
+
+.delete-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 22px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #FFF0F0, #FDE2E2);
+  border: 1px solid #F8D6D6;
+  box-shadow:
+    0 6px 16px rgba(220, 38, 38, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #DC2626;
+
+  mat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 36px;
+    line-height: 36px;
+  }
+}
+
+/* TITLE */
+
+.delete-title {
+  margin-bottom: 12px;
+  color: #202738;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+/* MESSAGE */
+
+.delete-message {
+  max-width: 340px;
+  color: #566176;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+/* WARNING */
+
+.delete-warning {
+  margin-top: 11px;
+  color: #D14343;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* DIVIDER */
+
+mat-divider {
+  border-color: #EAECF1;
+}
+
+/* ACTION FOOTER */
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 26px !important;
+  margin: 0;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+/* COMMON BUTTON STYLES */
+
+:host ::ng-deep .dialog-actions button {
+  min-width: 116px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 9px;
+  font-family: $erp-font-family;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  box-shadow: none !important;
+  transition: all 0.2s ease;
+}
+
+/* CANCEL BUTTON */
+
+:host ::ng-deep .dialog-actions .button-color-red {
+  color: #485368 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DCE1E9 !important;
+
+  &:hover {
+    color: #252D3D !important;
+    background: #F5F6F9 !important;
+    border-color: #C5CBD6 !important;
+  }
+}
+
+/* CONFIRM BUTTON */
+
+:host ::ng-deep .dialog-actions .button-color-bule {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #EF4444, #DC2626) !important;
+  border: 1px solid #DC2626 !important;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.18) !important;
+
+  &:hover {
+    background: linear-gradient(135deg, #DC2626, #B91C1C) !important;
+    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25) !important;
+    transform: translateY(-1px);
+  }
+}
+
+/* ACTIVE STATE */
+
+:host ::ng-deep .dialog-actions button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* FOCUS ACCESSIBILITY */
+
+:host ::ng-deep .dialog-actions button:focus-visible {
+  outline: 3px solid rgba(245, 160, 25, 0.3);
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .delete-message-section {
+    padding: 28px 18px 24px;
+  }
+
+  .delete-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+
+    mat-icon {
+      font-size: 32px;
+    }
+  }
+
+  .delete-title {
+    font-size: 21px;
+  }
+
+  .delete-message {
+    font-size: 14px;
+  }
+
+  .dialog-actions {
+    padding: 16px !important;
+    gap: 9px;
+  }
+
+  :host ::ng-deep .dialog-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+  }
+}
