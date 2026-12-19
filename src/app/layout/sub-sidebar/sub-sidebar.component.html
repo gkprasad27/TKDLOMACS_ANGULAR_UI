@@ -1,7 +1,7 @@
 <aside class="sub-sidebar-panel d-flex flex-column h-100">
 
   <div class="sub-sidebar-heading d-flex align-items-center justify-content-between">
-    <span>SELF SERVICE</span>
+    <span>{{ screenName }}</span>
 
     <button mat-icon-button aria-label="Sub-menu options" (click)="onMenuToggle()">
       <mat-icon [class.flip-icon]="iconChange">menu_open</mat-icon>
@@ -24,20 +24,20 @@
 
   <div class="sub-navigation flex-grow-1" [class.collapsed]="iconChange">
 
-    <div class="sub-menu-heading my-2">
+    <!-- <div class="sub-menu-heading my-2">
       <span>MY REQUESTS</span>
-    </div>
+    </div> -->
 
-    @for (item of filteredRequests; track item.route) {
+    @for (item of subMenuItems; track item.route) {
     <a mat-list-item class="sub-menu-item" [class.active]="isActive(item)" (click)="navigate(item)">
 
-      <mat-icon>{{ item.icon }}</mat-icon>
-      <span class="item-label">{{ item.label }}</span>
+      <mat-icon> {{ getIcon(item) }} </mat-icon>
+      <span class="item-label">{{ item.displayName }}</span>
 
     </a>
     }
 
-    <div class="sub-menu-heading approvals-heading my-2">
+    <!-- <div class="sub-menu-heading approvals-heading my-2">
       <span>APPROVALS</span>
     </div>
 
@@ -48,7 +48,7 @@
       <span class="item-label">{{ item.label }}</span>
 
     </a>
-    }
+    } -->
 
   </div>
 </aside>

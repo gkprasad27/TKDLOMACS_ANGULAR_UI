@@ -7,7 +7,7 @@ import {
   OnDestroy
 } from '@angular/core';
 
-import { Router, NavigationEnd, RouterModule } from '@angular/router';
+import { Router, NavigationEnd, RouterModule, ActivatedRoute } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
 import { CommonService } from '../../services/common.service';
@@ -24,6 +24,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { SharedDataService } from 'src/app/services/shared-data.service';
 
 @Component({
   selector: 'app-navbar',
@@ -40,14 +41,16 @@ import { MatMenuModule } from '@angular/material/menu';
 })
 export class NavbarComponent implements OnInit, OnDestroy {
 
-  @Input() showExpandButton = true;
-
   @Output() menuToggle = new EventEmitter<void>();
+
+  headerTitle = '';
+  pageTitle = '';
+  pageRoute = '';
+  subMenuItems: any[] = [];
 
   loginUser: any;
   shiftButton = '';
   employeeShift: string | null = null;
-  pageTitle = 'Dashboard';
 
   iconChange = false;
 
@@ -60,8 +63,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
     private apiService: ApiService,
     private apiConfigService: ApiConfigService,
     private spinner: NgxSpinnerService,
-    private alertService: AlertService
-  ) {}
+    private alertService: AlertService,
+    private sharedData: SharedDataService
+  ) { }
 
   ngOnInit(): void {
     this.loginUser = JSON.parse(localStorage.getItem('user') || 'null');
@@ -72,35 +76,54 @@ export class NavbarComponent implements OnInit, OnDestroy {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => this.updatePageTitle());
 
-    if (this.showExpandButton && this.loginUser) {
-    //  this.GetShiftId();
+    this.sharedData.data$.subscribe(data => {
+      if (data && data.length > 0) {
+        this.subMenuItems = data;
+        this.updateSubMenuItems();
+      }
+    });
+
+    this.getShiftId();
+
+  }
+
+  findObjectByKey(list: any[], targetKey: string): any {
+    for (const item of list) {
+      // 1. Check if the current object matches
+      if (item.route === targetKey) {
+        return item;
+      }
+
+      // 2. If it has nested children, search inside them
+      if (item.children && item.children.length > 0) {
+        const found = this.findObjectByKey(item.children, targetKey);
+        if (found) {
+          return { ...found, parent: item }; // Return the found object along with its parent
+        }
+      }
     }
+    return undefined;
   }
 
-  ngOnDestroy(): void {
-    this.routerSubscription?.unsubscribe();
-  }
-
-  onMenuToggle(): void {
-    this.iconChange = !this.iconChange;
-    this.menuToggle.emit();
+  private updateSubMenuItems(): void {
+    if (!this.pageRoute || !this.subMenuItems || this.subMenuItems.length === 0) {
+      this.headerTitle = 'Dashboard';
+      this.pageTitle = '';
+      return;
+    }
+    const obj = this.findObjectByKey(this.subMenuItems, this.pageRoute);
+    this.headerTitle = obj ? obj.parent.displayName : '';
+    this.pageTitle = obj ? obj.displayName : '';
   }
 
   private updatePageTitle(): void {
     const root = this.router.routerState.snapshot.root;
     const params = this.getAllParams(root);
-
+    console.log('Params:', params);
     if (params['id']) {
-      this.commonService.routeParam = params['id'];
-    } else {
-      this.commonService.routeParam = this.router.routerState.snapshot.url
-        .split('?')[0]
-        .split('/')
-        .filter(Boolean)
-        .pop() || 'Dashboard';
+      this.pageRoute = params['id'];
+      this.updateSubMenuItems();
     }
-
-    this.pageTitle = this.commonService.routeParam;
   }
 
   private getAllParams(route: any): any {
@@ -116,10 +139,20 @@ export class NavbarComponent implements OnInit, OnDestroy {
       };
     }
 
-    return params;
+    return { ...params };
   }
 
-  GetShiftId(): void {
+  onMenuToggle(): void {
+    this.iconChange = !this.iconChange;
+    this.menuToggle.emit();
+  }
+
+  ngOnDestroy(): void {
+    this.routerSubscription?.unsubscribe();
+  }
+
+
+  getShiftId(): void {
     if (!this.loginUser) {
       return;
     }
@@ -185,14 +218,14 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
     const url = this.shiftButton === 'ShiftIN'
       ? [
-          this.apiConfigService.shiftStart,
-          this.loginUser.seqId,
-          this.loginUser.branchCode
-        ].join('/')
+        this.apiConfigService.shiftStart,
+        this.loginUser.seqId,
+        this.loginUser.branchCode
+      ].join('/')
       : [
-          this.apiConfigService.shiftTerminate,
-          this.employeeShift
-        ].join('/');
+        this.apiConfigService.shiftTerminate,
+        this.employeeShift
+      ].join('/');
 
     this.apiService.apiGetRequest(url).subscribe(response => {
       const res = response;

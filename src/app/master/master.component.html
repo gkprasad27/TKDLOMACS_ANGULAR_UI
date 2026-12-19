@@ -1,0 +1,11 @@
+<div class="self-service-layout d-flex" [class.sub-sidebar-collapsed]="subSidebarCollapsed">
+
+  <app-sub-sidebar (menuToggle)="onMenuToggle()"></app-sub-sidebar>
+
+  <section class="self-service-content flex-grow-1">
+
+      <app-table [tableData]="tableData" (addOrUpdateEvent)="addOrUpdateEvent($event)"></app-table>
+
+  </section>
+
+</div>

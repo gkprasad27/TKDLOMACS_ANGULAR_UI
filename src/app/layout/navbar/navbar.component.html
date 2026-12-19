@@ -2,11 +2,7 @@
 
   <div class="header-left d-flex align-items-center">
 
-    <button
-      mat-icon-button
-      class="header-menu-button"
-      (click)="onMenuToggle()"
-      aria-label="Toggle sidebar">
+    <button mat-icon-button class="header-menu-button" (click)="onMenuToggle()" aria-label="Toggle sidebar">
 
       <mat-icon [class.flip-icon]="iconChange"> menu_open </mat-icon>
     </button>
@@ -14,11 +10,13 @@
     <div class="header-divider"></div>
 
     <div class="breadcrumb py-0 m-0 d-flex align-items-center">
-      <span class="breadcrumb-root">TKDLOMACS</span>
+      <span class="breadcrumb-root"> {{ headerTitle }} </span>
+      @if (pageTitle) {
       <mat-icon class="d-flex align-items-center">chevron_right</mat-icon>
       <span class="breadcrumb-current">
         {{ pageTitle }}
       </span>
+      }
     </div>
 
   </div>
@@ -33,10 +31,7 @@
       <mat-icon class="ai-header-icon">bolt</mat-icon>
     </button>
 
-    <button
-      mat-icon-button
-      class="notification-button"
-      aria-label="Notifications">
+    <button mat-icon-button class="notification-button" aria-label="Notifications">
 
       <mat-icon>notifications_none</mat-icon>
       <span class="notification-count">3</span>
@@ -44,24 +39,19 @@
 
     <div class="header-divider"></div>
 
-    @if (showExpandButton) {
-      <!-- <div class="header-avatar"></div> -->
+    <!-- <div class="header-avatar"></div> -->
 
-      <button
-        mat-button
-        [matMenuTriggerFor]="userMenu"
-        class="header-user-button p-0">
+    <button mat-button [matMenuTriggerFor]="userMenu" class="header-user-button p-0">
+      USER
+      <mat-icon>account_circle</mat-icon>
+    </button>
 
-        USER
-        <mat-icon>account_circle</mat-icon>
-      </button>
-    }
-
-    <mat-menu #userMenu="matMenu">
+    <mat-menu #userMenu="matMenu" panelClass="user-menu-panel">
       @if (shiftButton) {
-        <button mat-menu-item (click)="shift()">
-          {{ shiftButton }}
-        </button>
+      <button mat-menu-item (click)="shift()">
+        <mat-icon>{{ shiftButton === 'ShiftIN' ? 'how_to_reg' : 'exit_to_app' }}</mat-icon>
+        {{ shiftButton }}
+      </button>
       }
 
       <button mat-menu-item (click)="logout()">

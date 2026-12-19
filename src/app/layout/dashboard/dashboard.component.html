@@ -1,11 +1,10 @@
 <div class="app-layout d-flex" [class.sidebar-collapsed]="sidebarCollapsed">
 
-  <app-main-sidebar class="main-sidebar"></app-main-sidebar>
+  <app-main-sidebar class="main-sidebar" [navItems]="navItems"></app-main-sidebar>
 
   <div class="app-main flex-grow-1">
 
     <app-navbar
-      [showExpandButton]="true"
       (menuToggle)="toggleSidebar()">
     </app-navbar>
 

@@ -1,45 +1,38 @@
-<aside
-  class="main-sidebar-panel d-flex flex-column">
+<aside class="main-sidebar-panel d-flex flex-column">
 
-  <div [routerLink]="['/dashboard']"  class="sidebar-logo d-flex align-items-center justify-content-between">
+  <div [routerLink]="['/dashboard']" class="sidebar-logo d-flex align-items-center justify-content-between">
     <img src="assets/images/logo.png" alt="TKDLOMACS" class="img-fluid">
     <h4 class="text-dark m-0 sidebar-label">TKDLOMACS</h4>
   </div>
 
   <div class="main-sidebar-navigation flex-grow-1">
 
-    <div class="sidebar-section-title sidebar-label">
-      WORKSPACE
-    </div>
-
-    <a mat-list-item routerLink="/dashboard"
-       routerLinkActive="active"
-       [routerLinkActiveOptions]="{ exact: true }"
-       class="main-menu-item"
-       matTooltip="Dashboard"
-       matTooltipPosition="right">
+    <a mat-list-item (click)="onItemSelected({ route: 'dashboard' })" class="main-menu-item" [ngClass]="{'active': route == 'dashboard' }" >
       <mat-icon>dashboard</mat-icon>
       <span class="sidebar-label">Dashboard</span>
     </a>
+
+    @for (nav of navItems; track nav) {
+      <a mat-list-item (click)="onItemSelected(nav)" class="main-menu-item" 
+      [ngClass]="{'active': route == nav.route }">
+        <mat-icon>{{ getIcon(nav) }}</mat-icon>
+        <span class="sidebar-label">{{ nav.displayName }}</span>
+      </a>
+    }
+
 
     <div class="sidebar-section-title intelligence-title sidebar-label">
       INTELLIGENCE
     </div>
 
-    <a mat-list-item routerLink="/dashboard/kpi"
-       routerLinkActive="active"
-       class="main-menu-item"
-       matTooltip="KPI"
-       matTooltipPosition="right">
+    <a mat-list-item routerLink="/dashboard/kpi" routerLinkActive="active" class="main-menu-item" matTooltip="KPI"
+      matTooltipPosition="right">
       <mat-icon>analytics</mat-icon>
       <span class="sidebar-label">KPI</span>
     </a>
 
-    <a mat-list-item routerLink="/dashboard/selfservice/Leaverequest"
-       routerLinkActive="active"
-       class="main-menu-item"
-       matTooltip="Self Service"
-       matTooltipPosition="right">
+    <a mat-list-item routerLink="/dashboard/selfservice/Leaverequest" routerLinkActive="active" class="main-menu-item"
+      matTooltip="Self Service" matTooltipPosition="right">
       <mat-icon>description</mat-icon>
       <span class="sidebar-label">Self Service</span>
     </a>

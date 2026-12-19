@@ -86,3 +86,36 @@
 .flip-icon {
   transform: scaleX(-1);
 }
+
+/* ==========================================
+   USER MENU DROPDOWN
+   ========================================== */
+
+.cdk-overlay-container {
+    min-width: 155px !important;
+    border-radius: 12px !important;
+    border: 1px solid #F0F1F4 !important;
+    box-shadow: 0 8px 24px rgba(20, 25, 40, .12) !important;
+
+    .mat-mdc-menu-content {
+      padding: 5px 0 !important;
+    }
+
+    .mat-mdc-menu-item {
+      min-height: 38px !important;
+      font-size: 13px !important;
+      color: #454957 !important;
+
+      .mat-icon {
+        color: #666B78 !important;
+      }
+
+      &:last-child {
+        color: #E05252 !important;
+
+        .mat-icon {
+          color: #E05252 !important;
+        }
+      }
+    }
+}

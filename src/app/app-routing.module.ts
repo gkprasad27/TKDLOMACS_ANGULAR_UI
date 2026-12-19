@@ -19,13 +19,17 @@ import { SelfServiceLayoutComponent } from './layout/self-service-layout/self-se
 import { LeaveRequestComponent } from './layout/leave-request/leave-request.component';
 import { DashboardComponent } from './layout/dashboard/dashboard.component';
 import { LoginComponent } from './login/login.component';
+import { MasterComponent } from './master/master.component';
 
 const routes: Routes = [
   { path: 'login', component: LoginComponent, data: { title: 'Login' } },
   {
     path: 'dashboard',
     component: DashboardComponent,
+    data: { title: 'Dashboard' },
     children: [
+      { path: 'master/:id', component: MasterComponent, data: { title: 'Master', route: 'master' } },
+      // { path: 'master/:id/:id1', component: EmployeeComponent, data: { title: 'Master' } },
       {
         path: 'selfservice',
         component: SelfServiceLayoutComponent,
