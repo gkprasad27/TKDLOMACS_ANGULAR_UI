@@ -362,22 +362,22 @@
       <mat-paginator [pageSize]="pageSize" [pageSizeOptions]="[10, 15, 25]" showFirstLastButtons></mat-paginator>
 
 
-    <div class="m-2 table-boarder" *ngIf="routeParam == 'TrialBalance' && footerData && footerData.length">
-      <div class="row">
+      <div class="m-2 table-boarder" *ngIf="routeParam == 'TrialBalance' && footerData && footerData.length">
+        <div class="row">
 
-        @for(footer of getFooter | keyvalue: keepOrder; track footer) {
-        <div class="col-3" *ngIf="footer.key != 'colspan'">
-          <span style="margin-right: 30px; margin-bottom: 5px;">
-            @if(footerData[0][footer.key]) {
-            <strong style="min-width: 150px; display: inline-block;">{{ getTranslationKey(footer.key)
-              | translate }}</strong>
-            : } {{ footerData[0][footer.key] }}
-          </span>
+          @for(footer of getFooter | keyvalue: keepOrder; track footer) {
+          <div class="col-3" *ngIf="footer.key != 'colspan'">
+            <span style="margin-right: 30px; margin-bottom: 5px;">
+              @if(footerData[0][footer.key]) {
+              <strong style="min-width: 150px; display: inline-block;">{{ getTranslationKey(footer.key)
+                | translate }}</strong>
+              : } {{ footerData[0][footer.key] }}
+            </span>
+          </div>
+          }
+
         </div>
-        }
-
       </div>
-    </div>
 
 
     </div>
@@ -1066,7 +1066,8 @@
       <!-- PAYROLL TABLE -->
       <div style="width:100%;overflow-x:auto;">
 
-        <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;font-family:Arial,sans-serif;">
+        <table
+          style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;font-family:Arial,sans-serif;">
 
           <!-- COLUMN WIDTHS -->
           <colgroup>
@@ -1074,13 +1075,14 @@
             <col style="width:2.5%">
             <col style="width:4.5%">
             <col style="width:6.5%">
-            <col style="width:13.5%">
+            <col style="width:10.5%">
             <col style="width:7%">
             <col style="width:5.5%">
             <col style="width:5%">
             <col style="width:4.5%">
 
-            <!-- Earnings (3) -->
+            <!-- Earnings (4) -->
+            <col style="width:4%">
             <col style="width:4%">
             <col style="width:4%">
             <col style="width:5%">
@@ -1120,6 +1122,7 @@
             <!-- COLUMN HEADER -->
             <tr style="height:48px;text-align:center;">
 
+              <!-- EMPLOYEE DETAILS -->
               <th style="border:1px solid #333;padding:3px;font-weight:normal;">S.No</th>
               <th style="border:1px solid #333;padding:3px;font-weight:normal;">Emp_Code</th>
               <th style="border:1px solid #333;padding:3px;font-weight:normal;">Branch</th>
@@ -1132,6 +1135,7 @@
               <!-- EARNINGS -->
               <th style="border:1px solid #333;padding:3px;font-weight:normal;">Basic</th>
               <th style="border:1px solid #333;padding:3px;font-weight:normal;">D.A</th>
+              <th style="border:1px solid #333;padding:3px;font-weight:normal;">Arrears</th>
               <th style="border:1px solid #333;padding:3px;font-weight:normal;">Others<br>Allowances</th>
 
               <!-- DEDUCTIONS HEADERS: WHITE -->
@@ -1161,21 +1165,22 @@
               <td style="border:1px solid #333;">{{ emp.Branch }}</td>
               <td style="border:1px solid #333;text-align:left;">{{ emp.EmployeeName }}</td>
               <td style="border:1px solid #333;">{{ emp.FatherHusbName }}</td>
-              <td style="border:1px solid #333;">{{ (emp.DOJ | date) }}</td>
+              <td style="border:1px solid #333;">{{ emp.DOJ }}</td>
               <td style="border:1px solid #333;">{{ emp.Desig }}</td>
               <td style="border:1px solid #333;">{{ emp.WorkingDays }}</td>
 
               <!-- EARNINGS -->
               <td style="border:1px solid #333;">{{ emp.Basic }}</td>
               <td style="border:1px solid #333;">{{ emp.DA }}</td>
+              <td style="border:1px solid #333;">{{ emp.Arrears }}</td>
               <td style="border:1px solid #333;">{{ emp.OthersAllowances }}</td>
 
-              <!-- GROSS SALARY: PURPLE -->
-              <td style="border:1px solid #333;background-color: rgb(216, 205, 229);">
+              <!-- GROSS SALARY -->
+              <td style="border:1px solid #333;background-color:rgb(216,205,229);">
                 {{ emp.GrossSalary }}
               </td>
 
-              <!-- DEDUCTIONS: WHITE -->
+              <!-- DEDUCTIONS -->
               <td style="border:1px solid #333;">{{ emp.ESI }}</td>
               <td style="border:1px solid #333;">{{ emp.LIC }}</td>
               <td style="border:1px solid #333;">{{ emp.EPF }}</td>
@@ -1185,8 +1190,8 @@
               <td style="border:1px solid #333;">{{ emp.Others }}</td>
               <td style="border:1px solid #333;">{{ emp.TotalDeduction }}</td>
 
-              <!-- NET SALARY: PINK -->
-              <td style="border:1px solid #333;background-color: rgb(217, 169, 192);">
+              <!-- NET SALARY -->
+              <td style="border:1px solid #333;background-color:rgb(217,169,192);">
                 {{ emp.NetSalary }}
               </td>
 
@@ -1207,29 +1212,33 @@
                 Total
               </td>
 
-              <td style="border:1px solid #333;"> </td>
+              <td style="border:1px solid #333;"></td>
 
-              <td style="border:1px solid #333;"> {{ footerData[0].Basic }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].DA }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].OthersAllowances }}  </td>
+              <!-- EARNINGS TOTAL -->
+              <td style="border:1px solid #333;">{{ footerData[0].Basic }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].DA }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].Arrears }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].OthersAllowances }}</td>
 
-              <!-- GROSS TOTAL COLUMN -->
-              <td style="border:1px solid #333; background-color: rgb(216, 205, 229);">
-               {{ footerData[0].GrossSalary }}  </td>
+              <!-- GROSS TOTAL -->
+              <td style="border:1px solid #333;background-color:rgb(216,205,229);">
+                {{ footerData[0].GrossSalary }}
+              </td>
 
-              <!-- DEDUCTION TOTAL CELLS -->
-              <td style="border:1px solid #333;"> {{ footerData[0].ESI }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].LIC }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].EPF }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].GSLI }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].PT }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].CSLI }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].Others }}  </td>
-              <td style="border:1px solid #333;"> {{ footerData[0].TotalDeduction }}  </td>
+              <!-- DEDUCTION TOTALS -->
+              <td style="border:1px solid #333;">{{ footerData[0].ESI }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].LIC }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].EPF }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].GSLI }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].PT }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].CSLI }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].Others }}</td>
+              <td style="border:1px solid #333;">{{ footerData[0].TotalDeduction }}</td>
 
-              <!-- NET TOTAL COLUMN -->
-              <td style="border:1px solid #333; background-color: rgb(217, 169, 192);">
-               {{ footerData[0].NetSalary }}  </td>
+              <!-- NET TOTAL -->
+              <td style="border:1px solid #333;background-color:rgb(217,169,192);">
+                {{ footerData[0].NetSalary }}
+              </td>
 
             </tr>
 

@@ -127,7 +127,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
 
   groupHeaders = [
     { title: 'Employee Details', colspan: 8 },
-    { title: 'Earnings', colspan: 3 },
+    { title: 'Earnings', colspan: 4 },
     { title: 'Gross Salary', rowspan: 2, color: '#D8CDE5' },
     { title: 'Deductions', colspan: 8, color: '#f6f0f0' },
     { title: 'Net Salary', rowspan: 2, color: '#D9A9C0' }
@@ -487,15 +487,15 @@ export class ReportTableComponent implements OnInit, OnChanges {
 
     TrialBalance: {
       ledgerCode: {
-        width: '50px',
+        width: '40px',
         whiteSpace: 'normal'
       },
       ledgername: {
-        width: '250px',
+        width: '200px',
         whiteSpace: 'normal'
       },
       accountGroupName: {
-        width: '150px',
+        width: '100px',
         whiteSpace: 'normal'
       }
     }
