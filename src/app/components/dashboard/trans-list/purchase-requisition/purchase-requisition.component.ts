@@ -131,10 +131,12 @@ export class PurchaseRequisitionComponent implements OnInit {
     });
 
     this.activatedRoute.params.subscribe(params => {
+      console.log(params)
       if (params.id1 != 'New') {
         this.routeUrl = params.id1;
         if (params.value != null) {
           this.getprreqDeatilList(params.value);
+          this.branchFormData.disable()
         }
       } else {
         this.addTableRow();
@@ -163,7 +165,7 @@ export class PurchaseRequisitionComponent implements OnInit {
   setBranchCode() {
     //sebranch
     const bname = this.getBranchesListArray.filter(fromBranchCode => {
-      if (fromBranchCode.id == this.branchFormData.get('branch').value) {
+      if ((+fromBranchCode.id) == (+this.branchFormData.get('branch').value)) {
         return fromBranchCode;
       }
     });
@@ -186,6 +188,10 @@ export class PurchaseRequisitionComponent implements OnInit {
             this.dataSource = new MatTableDataSource(res.response['PrreqDeatilList']);
           }
           this.branchFormData.patchValue(res?.response?.PrreqMasterData);
+          this.branchFormData.patchValue({
+            branch: +res?.response?.PrreqMasterData?.branch
+          })
+          this.setBranchCode();
         }
       });
   }
@@ -427,8 +433,9 @@ export class PurchaseRequisitionComponent implements OnInit {
   }
 
   registerpurreq() {
+    const formData = this.modelFormData.getRawValue();
     const registerStackreceiptsUrl = [this.apiConfigService.registerPurchaserequisitionDetails].join('/');
-    const requestObj = { PurreqHdr: this.branchFormData.value, PurreqDetail: this.dataSource.data };
+    const requestObj = { PurreqHdr: formData, PurreqDetail: this.dataSource.data };
     this.apiService.apiPostRequest(registerStackreceiptsUrl, requestObj).subscribe(
       response => {
         const res = response;
