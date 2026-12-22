@@ -2052,6 +2052,9 @@ export class ReportTableComponent implements OnInit, OnChanges {
     if (this.tableData != null) {
       if (this.tableData.length > 0) {
         this.tableData = this.tableData.map((row, index) => {
+          if (this.routeParam == 'TrialBalance') {
+           return { ...row }
+          }
           return { sno: index + 1, ...row };
         });
         this.dataSource = new MatTableDataSource(this.tableData);
