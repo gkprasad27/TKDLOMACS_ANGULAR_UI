@@ -486,8 +486,8 @@
 
     <div style="
     width: 100%;
-    height: 165mm;
-    max-height: 165mm;
+    height: 135mm;
+    max-height: 135mm;
     box-sizing: border-box;
     padding: 3mm 5mm;
     margin: 0;
@@ -498,7 +498,7 @@
   [style.page-break-after]="(i + 1) % 2 === 0 ? 'always' : 'auto'"
   [style.break-after]="(i + 1) % 2 === 0 ? 'page' : 'auto'">
 
-      <div style="
+      <!-- <div style="
         text-align: center;
         padding-bottom: 6px;
         border-bottom: 1px solid #d9d9d9;
@@ -522,9 +522,9 @@
 
         </div>
 
-      </div>
+      </div> -->
 
-      <div style="
+      <!-- <div style="
         margin-bottom: 5px;
         font-size: 13px;
       ">
@@ -579,14 +579,23 @@
         </div>
 
 
-      </div>
+      </div> -->
 
 
       <div style="
         margin-bottom: 5px;
-        border-top: 3px solid black;
         padding-top: 3px;
       ">
+
+        <div style="
+        text-align: center;
+          font-size: 15px;
+          font-weight: bold;
+        ">
+
+          K.D.L.O.M.A.C.S,MUSEUM ROAD, GOVERNORPET,VIJAYAWADA 520 002
+
+        </div>
 
         <div style="
         text-align: center;
@@ -595,38 +604,38 @@
           margin-bottom: 5px;
         ">
 
-          K.D.L.O.M.A.C.S,MUSEUM ROAD, GOVERNORPET,VIJAYAWADA 520 002 WAGESLIP (FORM XI)
+          WAGESLIP (FORM XI)
 
         </div>
 
         <div style="font-size: 15px;
           margin-bottom: 3px;">
           <ol style="margin: 5px; padding: 0px 10px;">
-            <li style="padding-bottom: 5px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Employee
+            <li style="padding-bottom: 4px;">
+              <div style="display: flex;"> <span style="width: 230px; min-width: 230px; font-weight: bold;"> Employee
                   Code </span> <span> {{ row?.header?.Emp_Code }} </span>
               </div>
             </li>
-            <li style="padding-bottom: 5px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Name of the
+            <li style="padding-bottom: 4px;">
+              <div style="display: flex;"> <span style="width: 230px; min-width: 230px; font-weight: bold;"> Name of the
                   Employee </span> <span> {{ row?.header?.Emp_Name }} </span>
               </div>
             </li>
-            <li style="padding-bottom: 5px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Designation
+            <li style="padding-bottom: 4px;">
+              <div style="display: flex;"> <span style="width: 230px; min-width: 230px; font-weight: bold;"> Designation
                 </span> <span> {{ row?.header?.Designation_Name }}, {{ row?.header?.Branch_Name }} </span> </div>
             </li>
-            <li style="padding-bottom: 5px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> No. of days
+            <li style="padding-bottom: 4px;">
+              <div style="display: flex;"> <span style="width: 230px; min-width: 230px; font-weight: bold;"> No. of days
                   worked </span> <span> {{ row?.header?.Days_Worked }} </span>
               </div>
             </li>
-            <li style="padding-bottom: 5px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Overtime
+            <li style="padding-bottom: 4px;">
+              <div style="display: flex;"> <span style="width: 230px; min-width: 230px; font-weight: bold;"> Overtime
                   wages earned </span> <span> {{ row?.header?.Overtime_Wages_Earned }} </span> </div>
             </li>
-            <li style="padding-bottom: 5px;">
-              <div style="display: flex;"> <span style="width: 300px; min-width: 300px; font-weight: bold;"> Gross wages
+            <li style="padding-bottom: 4px;">
+              <div style="display: flex;"> <span style="width: 230px; min-width: 230px; font-weight: bold;"> Gross wages
                   earned </span> <span> {{ row?.footer?.Gross_Earnings }} </span> </div>
             </li>
           </ol>
@@ -635,84 +644,84 @@
         <div style="display: flex;">
           <div style="width: 50%; ">
 
-            <div style="font-weight: bold;padding-bottom: 5px;"> 6. Details of Earnings </div>
+            <div style="font-weight: bold;padding-bottom: 4px;"> 6. Details of Earnings </div>
             <div> a] Nature of Earnings </div>
 
             <ol style="padding: 0px 18px; margin-bottom: 0px; margin: 5px;">
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[0]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[0]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[1]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[1]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[2]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[2]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[3]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[3]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[4]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[4]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px; list-style: none; min-height: 20px;">
-                <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+              <li style="padding-bottom: 4px; list-style: none; min-height: 20px;">
+                <!-- <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                   (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Name : '' }}
                 </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Amount : '' }} </span>
               </div> -->
               </li>
-              <li style="padding-bottom: 5px; list-style: none; min-height: 20px;">
-                <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+              <li style="padding-bottom: 4px; list-style: none; min-height: 20px;">
+                <!-- <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                   (tableData && tableData.length) ? tableData[5].Component_Name : '' }}
                 </span> <span> {{ (tableData && tableData.length) ? tableData[5].Component_Amount : '' }} </span>
               </div> -->
               </li>
-              <!-- <li style="padding-bottom: 5px; list-style: none; min-height: 20px;"> -->
-              <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+              <!-- <li style="padding-bottom: 3px; list-style: none; min-height: 20px;"> -->
+              <!-- <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                   (tableData && tableData.length) ? tableData[5].Component_Name : '' }}
                 </span> <span> {{ (tableData && tableData.length) ? tableData[5].Component_Amount : '' }} </span>
               </div> -->
               <!-- </li> -->
             </ol>
 
-            <div style="display: flex;padding-bottom: 5px;"> <span style="width: 230px; min-width: 230px; "> a] Total
+            <div style="display: flex;padding-bottom: 4px;"> <span style="width: 230px; min-width: 230px; "> a] Total
                 Earnings
               </span> <span> {{ row?.footer?.Gross_Earnings }} </span>
             </div>
 
-            <div style="display: flex;padding-bottom: 5px;"> <span
+            <div style="display: flex;padding-bottom: 4px;"> <span
                 style="width: 230px; min-width: 230px; font-weight: bold; "> 8. Net wage
                 payable
               </span> <span> {{ row?.footer?.Net_Salary }} </span>
             </div>
 
-            <div style="display: flex;padding-bottom: 5px;"> <span
+            <div style="display: flex;padding-bottom: 4px;"> <span
                 style="width: 230px; min-width: 230px; font-weight: bold; "> 9. Date of
                 Issue of Wage Slip
               </span> <span> {{ row?.header?.Report_Date | date: 'dd-MMM-yy' }} </span>
             </div>
 
-            <div style="display: flex;padding-bottom: 5px;"> <span
-                style="width: 300px; min-width: 300px; font-weight: bold; "> 10. Signature
+            <div style="display: flex;padding-bottom: 4px;"> <span
+                style="width: 280px; min-width: 280px; font-weight: bold; "> 10. Signature
                 of the pay in-charge
               </span> <span> </span>
             </div>
@@ -720,68 +729,68 @@
           </div>
           <div style="width: 50%; ">
 
-            <div style="font-weight: bold;padding-bottom: 5px;"> 7. Details of Deductions </div>
+            <div style="font-weight: bold;padding-bottom: 4px;"> 7. Details of Deductions </div>
             <div> a] Nature of Deductions </div>
 
             <ol style="padding: 0px 18px; margin-bottom: 0px; margin: 5px;">
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[5]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[5]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[6]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[6]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[7]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[7]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[8]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[8]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[9]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[9]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[10]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[10]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <li style="padding-bottom: 5px;">
+              <li style="padding-bottom: 4px;">
                 <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                     (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[11]?.Component_Name : '' }}
                   </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ?
                     row?.payslipList[11]?.Component_Amount : '' }} </span>
                 </div>
               </li>
-              <!-- <li style="padding-bottom: 5px; list-style: none; min-height: 20px;"> -->
-              <!-- <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> {{
+              <!-- <li style="padding-bottom: 4px; list-style: none; min-height: 20px;"> -->
+              <!-- <div style="display: flex;"> <span style="width: 230px; min-width: 230px; "> {{
                   (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[12]?.Component_Name : '' }}
                 </span> <span> {{ (row?.payslipList && row?.payslipList?.length) ? row?.payslipList[12]?.Component_Amount : '' }} </span>
               </div> -->
               <!-- </li> -->
             </ol>
 
-            <div style="display: flex;padding-bottom: 5px;"> <span style="width: 230px; min-width: 230px; "> b] Total
+            <div style="display: flex;padding-bottom: 4px;"> <span style="width: 230px; min-width: 230px; "> b] Total
                 Deductions
               </span> <span> {{ row?.footer?.Total_Deductions }} </span>
             </div>
@@ -789,16 +798,16 @@
           </div>
         </div>
 
-        <div style="display: flex; margin: 0px 24px;">
+        <div style="display: flex;">
           <div style="width: 50%;">
-            <div style="display: flex;"> <span style="width: 300px; min-width: 300px; "> Received wage slip for the
+            <div style="display: flex;"> <span style="width: 280px; min-width: 280px; "> Received wage slip for the
                 month of
               </span> <span> {{ getMonthName(row?.header?.Sal_Month) }} </span>
             </div>
           </div>
           <div style="width: 50%;">
             <div style="display: flex;"> <span
-                style="width: 300px; min-width: 300px; text-align: center; font-weight: bold;"> Signature of the
+                style="width: 280px; min-width: 280px; text-align: center; font-weight: bold;"> Signature of the
                 employee
               </span> <span> </span>
             </div>
