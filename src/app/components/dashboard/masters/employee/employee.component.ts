@@ -122,6 +122,9 @@ export class EmployeeComponent implements OnInit {
       esiNumber: [''],
       branchCode: [''],
 
+      father: [''],
+      uan: ['']
+
     });
 
     this.modelFormData1 = this.formBuilder.group({

@@ -472,6 +472,8 @@
     "qualification": "Qualification",
     "address": "Address",
     "city": "City",
+    "father": "Father",
+    "uan": "UAN",
     "state": "State",
     "zip": "Zip",
     "location": "Location",
