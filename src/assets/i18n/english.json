@@ -2738,6 +2738,19 @@
       "CreatedBy": "Created By"
   },
   "LedgerWiseOpeningBalanceReport": {
-    "title": "Ledger Wise Opening Balance"
+    "title": "Ledger Wise Opening Balance",
+    "S.No.": "S. No.",
+    "Amount": "Amount",
+    "Ledger Code": "Ledger Code",
+    "Ledger Name": "Ledger Name",
+    "Narration": "Narration",
+    "Opening Balance Date": "Opening Balance Date",
+    "Payment Type Name": "Payment Type Name",
+    "Voucher No": "Voucher No",
+    "footer": {
+      "Grand Total": "Grand Total",
+      "Total Credit": "Total Credit",
+      "Total Debit": "Total Debit"
+    }
   }
 }
