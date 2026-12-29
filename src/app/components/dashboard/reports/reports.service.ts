@@ -182,6 +182,10 @@ export class ReportsService {
         this.dynamicData.url = this.apiConfigService.getPayrollStatementReport;
         this.dynamicData.listName = 'SalaryDetails';
         return this.dynamicData;
+      case 'LedgerWiseOpeningBalanceReport':
+        this.dynamicData.url = this.apiConfigService.getLedgerWiseOpeningBalanceReport;
+        this.dynamicData.listName = 'SalaryDetails';
+        return this.dynamicData;
       default:
     }
   }

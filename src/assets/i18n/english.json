@@ -2736,5 +2736,8 @@
       "ReportDate": "Date",
       "Phone": "Phone",
       "CreatedBy": "Created By"
+  },
+  "LedgerWiseOpeningBalanceReport": {
+    "title": "Ledger Wise Opening Balance"
   }
 }

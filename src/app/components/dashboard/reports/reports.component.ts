@@ -57,6 +57,10 @@ export class ReportsComponent implements OnInit {
         }
       }
 
+      if (params.id == 'LedgerWiseOpeningBalanceReport') {
+        this.generateTableEvent('')
+      }
+
     });
   }
 
