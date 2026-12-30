@@ -182,7 +182,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
     'TotalCredits', 'TotalReceipts', 'TotalPayments', 'Receipts', 'Payments', 'Closing', 'Density', 'InvoiceSales', 'Mtr.Diff', 'Opening', 'TotalSales', 'Variation', 'Consumption', 'Testing',
     'OpeningQty', 'InwardQty', 'OutwardQty', 'ClosingQty', 'PQty', 'nPAmount', 'pAmount', 'TotalPurchase', 'NPTotalQty', 'Credit', 'BalanceDue', 'TotalQty',
     'GrossAmount', 'CNG', 'GrossAmount', 'Sales', 'BookStock', 'PhyStock', 'Excess', 'Short', 'StockTransfer',
-    "TotalInvoiceSales", 'TotalTesting', 'TotalTotalSales', 'TotalVariation', 
+    "TotalInvoiceSales", 'TotalTesting', 'TotalTotalSales', 'TotalVariation',
     "TotalInvoiceValue", "TaxableValue", "0TaxAmt", "0IGST", "0CGST", "0SGST", "5TaxAmt", "5IGST", "5CGST", "5SGST", "12TaxAmt", "12IGST", "12CGST", "12SGST", "18TaxAmt", "18IGST", "18CGST", "18SGST", "28TaxAmt", "28IGST", "28CGST", "28SGST",
     "OpeningBalance", "ClosingBalance"
   ];
@@ -498,6 +498,21 @@ export class ReportTableComponent implements OnInit, OnChanges {
         width: '100px',
         whiteSpace: 'normal'
       }
+    },
+
+    LedgerWiseOpeningBalanceReport: {
+      "S.No.": {
+        width: '30px',
+        whiteSpace: 'normal'
+      },
+      "Ledger Name": {
+        width: '200px',
+        whiteSpace: 'normal'
+      },
+      "Voucher No": {
+        width: '120px',
+        whiteSpace: 'normal'
+      }
     }
 
     // description: {
@@ -698,7 +713,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
   getDisplayedColumns(): string[] {
     if (this.tableData != null) {
 
-      if(!this.getBody) {
+      if (!this.getBody) {
         return;
       }
 
@@ -926,7 +941,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
       }
       if (obj && this.dateForm.get('selectedBranch')?.value) {
         delete obj.InvoiceDate;
-         delete obj.LedgerCode;
+        delete obj.LedgerCode;
         delete obj.ProductName;
         delete obj['liters'];
         delete obj['Rate'];
@@ -983,7 +998,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
           this.spinner.hide();
         }, error => {
           this.spinner.hide();
-      });
+        });
   }
 
   GenerateReport() {
@@ -1069,13 +1084,13 @@ export class ReportTableComponent implements OnInit, OnChanges {
     this.params = this.params.append('SupplierGroup', this.dateForm.get('selectedSupplierGroup')?.value);
     this.params = this.params.append('voucherCode', this.dateForm.get('voucherCode')?.value ?? null);
     this.params = this.params.append('empCode', this.dateForm.get('empCode')?.value ?? null);
-    
-    if(this.routeParam == 'ptstatement' || this.routeParam == 'glsireport' || this.routeParam == 'esireport' || this.routeParam == 'epfstatement' || this.routeParam == 'salarybankstatement'|| this.routeParam == 'payrolestatement') {
-    this.params = this.params.append('Month', this.dateForm.get('month')?.value ?? null);
-    this.params = this.params.append('Year', this.dateForm.get('year')?.value ?? null);
-    } else  {
-    this.params = this.params.append('salMonth', this.dateForm.get('month')?.value ?? null);
-    this.params = this.params.append('salYear', this.dateForm.get('year')?.value ?? null);
+
+    if (this.routeParam == 'ptstatement' || this.routeParam == 'glsireport' || this.routeParam == 'esireport' || this.routeParam == 'epfstatement' || this.routeParam == 'salarybankstatement' || this.routeParam == 'payrolestatement') {
+      this.params = this.params.append('Month', this.dateForm.get('month')?.value ?? null);
+      this.params = this.params.append('Year', this.dateForm.get('year')?.value ?? null);
+    } else {
+      this.params = this.params.append('salMonth', this.dateForm.get('month')?.value ?? null);
+      this.params = this.params.append('salYear', this.dateForm.get('year')?.value ?? null);
     }
 
     if (this.dateForm.value.selectedCriteria == "shiftId") {
@@ -1124,8 +1139,8 @@ export class ReportTableComponent implements OnInit, OnChanges {
 
     // ================= TITLE =================
 
-    
-    
+
+
     let mainTitleRow = worksheet.addRow([
       'The Krishna District Lorry Owners Mutually Aided Cooperative Stores Ltd.'
     ]);
@@ -1618,7 +1633,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
         newFooterRows[index].push('');
         newFooterRows[index].push(footerItem['TotalVal']);
       });
-      
+
       newFooterRows.forEach(d => {
 
         let row = worksheet.addRow(d);
@@ -1655,7 +1670,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
         newFooterRows[index].push('');
         newFooterRows[index].push(footerItem['GrandTotal']);
       });
-      
+
       newFooterRows.forEach(d => {
 
         let row = worksheet.addRow(d);
@@ -1679,6 +1694,65 @@ export class ReportTableComponent implements OnInit, OnChanges {
     }
 
 
+    if (this.routeParam === 'LedgerWiseOpeningBalanceReport') {
+
+      let newFooterRows: any[] = [];
+      newFooterRows[0] = [];
+      newFooterRows[1] = [];
+      newFooterRows[2] = [];
+
+      // Totals label
+      newFooterRows[0].push('');
+      newFooterRows[0].push('');
+      newFooterRows[0].push('');
+      newFooterRows[0].push('');
+      newFooterRows[0].push('');
+      newFooterRows[0].push('');
+      newFooterRows[0].push('');
+      newFooterRows[0].push('Total Credit:');
+      newFooterRows[0].push(this.footerData[0]['Total Credit']);
+
+      newFooterRows[1].push('');
+      newFooterRows[1].push('');
+      newFooterRows[1].push('');
+      newFooterRows[1].push('');
+      newFooterRows[1].push('');
+      newFooterRows[1].push('');
+      newFooterRows[1].push('');
+      newFooterRows[1].push('Total Debit:');
+      newFooterRows[1].push(this.footerData[0]['Total Debit']);
+
+      newFooterRows[2].push('');
+      newFooterRows[2].push('');
+      newFooterRows[2].push('');
+      newFooterRows[2].push('');
+      newFooterRows[2].push('');
+      newFooterRows[2].push('');
+      newFooterRows[2].push('');
+      newFooterRows[2].push('Grand Total:');
+      newFooterRows[2].push(this.footerData[0]['Grand Total']);
+
+      newFooterRows.forEach(d => {
+
+        let row = worksheet.addRow(d);
+
+        row.eachCell((cell) => {
+
+          cell.font = {
+            bold: true
+          };
+
+          cell.border = {
+            top: { style: 'thin' },
+            left: { style: 'thin' },
+            bottom: { style: 'thin' },
+            right: { style: 'thin' }
+          };
+        });
+      });
+
+
+    }
 
     // ================= EXPORT =================
 
@@ -1751,7 +1825,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
 
     if (this.isDateColumn(columnName)) {
       try {
-        if(this.routeParam == 'payslip' && columnName == 'Report_Date') {
+        if (this.routeParam == 'payslip' && columnName == 'Report_Date') {
           const date = new Date(value);
 
           const formattedDate = date.toLocaleDateString('en-GB', {
@@ -1765,7 +1839,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
         // Check if value is a valid date
         // const date = new Date(value);
         // if (!isNaN(date.getTime())) {
-          return value;
+        return value;
         // }
       } catch (e) {
         console.error('Error formatting date:', e);
@@ -1781,9 +1855,9 @@ export class ReportTableComponent implements OnInit, OnChanges {
   }
 
   getMonthName(value) {
-       const obj = this.gstMonths.find((m: any) => m.id === +value);
-       console.log(value, obj)
-      return obj.name
+    const obj = this.gstMonths.find((m: any) => m.id === +value);
+    console.log(value, obj)
+    return obj.name
   }
 
   /**
@@ -1884,12 +1958,12 @@ export class ReportTableComponent implements OnInit, OnChanges {
         }
 
         // if (this.routeParam === 'AccountLedger' || this.routeParam === 'SalesGST' || this.routeParam === 'IntimateSale' || this.routeParam === 'DailySales') {
-          var w = window.open('', '_blank');
-          w.document.body.innerHTML = elementHtml;
-          this.showPrintableReport = false;
-          this.spinner.hide();
-          w.print();
-          // return;
+        var w = window.open('', '_blank');
+        w.document.body.innerHTML = elementHtml;
+        this.showPrintableReport = false;
+        this.spinner.hide();
+        w.print();
+        // return;
         // }
 
         // const options = {
@@ -2053,7 +2127,7 @@ export class ReportTableComponent implements OnInit, OnChanges {
       if (this.tableData.length > 0) {
         this.tableData = this.tableData.map((row, index) => {
           if (this.routeParam == 'TrialBalance') {
-           return { ...row }
+            return { ...row }
           }
           return { sno: index + 1, ...row };
         });

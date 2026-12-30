@@ -2164,6 +2164,7 @@
     "headers": {
       "Branch_Name": "Branch",
       "Sal_Month": "Month",
+      "Sal_Year": "Year",
       "Address": "Address",
       "Report_Date": "Date",
       "Company_Phone": "Phone",
@@ -2318,17 +2319,28 @@
   },
   "LedgerWiseOpeningBalanceReport": {
     "S.No.": "S. No.",
-    "Amount": "Amount",
+    "Voucher No": "Voucher No",
+    "Opening Balance Date": "Opening Balance Date",
     "Ledger Code": "Ledger Code",
     "Ledger Name": "Ledger Name",
-    "Narration": "Narration",
-    "Opening Balance Date": "Opening Balance Date",
-    "Payment Type Name": "Payment Type Name",
-    "Voucher No": "Voucher No",
-    "footer": {
-      "Grand Total": "Grand Total",
-      "Total Credit": "Total Credit",
-      "Total Debit": "Total Debit"
-    }
+    "Payment Type Name": "Payment Type",
+    "Amount": "Amount",
+    "Narration": "Narration"
+  },
+  "purchaseorder": {
+    "requisitionNo": "Requisition No",
+    "productId": "Product Id",
+    "productCode": "ProductCode",
+    "productName": "Product Name",
+    "qty": "Qty",
+    "last30DaysQty": "last30DaysQty",
+    "requisitionDetailId": "Requisition Detail Id",
+    "availableQtyInBranch": "Available Qty In Branch",
+    "availableQtyInGodown": "Available Qty In Godown",
+    "approvedQty": "Approved Qty",
+    "purchaseRequisitionId": "Purchase Requisition Id",
+    "status": "Status",
+    "delete": "Delete",
+    "action": "Action"
   }
 }
