@@ -12,7 +12,6 @@ import { AppDateAdapter, APP_DATE_FORMATS, NonEditableDatepicker } from '../../.
 import { TableComponent } from '../../../../reuse-components/table/table.component';
 import { DatePipe } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
-import { PoHistoryComponent } from './po-history/po-history.component';
 // import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -28,7 +27,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
-import { VendorMaterialListComponent } from './vendor-material-list/vendor-material-list.component';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 @Component({
@@ -58,101 +56,7 @@ export class PurchaseOrderComponent implements OnInit {
   getStateListArray = [];
 
   taxPercentage: any;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  // sendDynTableData: any;
-
-  // header props
-  companyList = [];
-  plantList = [];
-  deptList = [];
-  branchList = [];
-  costcenterList = [];
-  projectNameList = [];
-  wbsList = [];
-  termsofDeliveryList = [{ id: "FOR", text: "FOR" },
-  { id: "FOB", text: "FOB" }, { id: "CIF", text: "CIF" }, { id: "FAS", text: "FAS" }];
-
-  // details props
   tableData = [];
-  dynTableProps: any;
-  routeEdit = '';
-  routeUrl = '';
-  materialList: any;
-  pcgroupList: any;
-  functionaldeptList: any;
-  fcList: any;
-  citemList: any;
-  locList: any;
-  roleList: any;
-  qnoList: any;
-  ptypeList: any;
-  ptermsList: any;
-  filesend: any;
-  bpaList: any;
-  imgShow: any;
-  taxCodeList = [];
-  mpatternList = [];
-  materialCodeList = [];
-  ssmastersList = [];
-  data: any;
-
-  // dropdownSettings: IDropdownSettings = {
-  //   singleSelection: true,
-  //   idField: 'saleOrderNo',
-  //   textField: 'saleOrderNo',
-  //   enableCheckAll: true,
-  //   // selectAllText: 'Select All',
-  //   // unSelectAllText: 'UnSelect All',
-  //   // itemsShowLimit: 3,
-  //   allowSearchFilter: true
-  // };
-
-  // dropdownSettings1: IDropdownSettings = {
-  //   singleSelection: true,
-  //   idField: 'description',
-  //   textField: 'description',
-  //   enableCheckAll: true,
-  //   // selectAllText: 'Select All',
-  //   // unSelectAllText: 'UnSelect All',
-  //   // itemsShowLimit: 3,
-  //   allowSearchFilter: true
-  // };
-
-
-  // dropdownSettings2: IDropdownSettings = {
-  //   singleSelection: true,
-  //   idField: 'id',
-  //   textField: 'text',
-  //   enableCheckAll: true,
-  //   // selectAllText: 'Select All',
-  //   // unSelectAllText: 'UnSelect All',
-  //   // itemsShowLimit: 3,
-  //   allowSearchFilter: true
-  // };
-
-  // dropdownSettings3: IDropdownSettings = {
-  //   singleSelection: true,
-  //   idField: 'materialCode',
-  //   textField: 'materialName',
-  //   enableCheckAll: true,
-  //   // selectAllText: 'Select All',
-  //   // unSelectAllText: 'UnSelect All',
-  //   // itemsShowLimit: 3,
-  //   allowSearchFilter: true
-  // };
 
 
   constructor(
