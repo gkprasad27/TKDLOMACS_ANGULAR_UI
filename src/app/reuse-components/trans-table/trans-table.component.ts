@@ -121,8 +121,14 @@ export class TransTableComponent implements OnInit {
       newObj.fromDate = this.commonService.formatDate(this.headerForm.value.fromDate);
       newObj.toDate = this.commonService.formatDate(this.headerForm.value.toDate);
     }
-    const getInvoiceListUrl = [this.transListService.getDynComponents(this.routeParam).tableUrl, obj.branchCode].join('/');
-    this.apiService.apiPostRequest(getInvoiceListUrl, newObj).subscribe(
+    newObj.branchCode = obj.branchCode;
+    let url = '';
+    if(this.routeParam == 'purchaseorder') {
+      url = [this.transListService.getDynComponents(this.routeParam).tableUrl].join('/');
+    } else {
+      url = [this.transListService.getDynComponents(this.routeParam).tableUrl, obj.branchCode].join('/');
+    }
+    this.apiService.apiPostRequest(url, newObj).subscribe(
       response => {
         this.spinner.hide();
         const res = response;

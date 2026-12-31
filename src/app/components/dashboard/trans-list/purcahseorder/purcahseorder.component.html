@@ -1,0 +1,192 @@
+<mat-card>
+
+  <mat-card-content>
+
+
+    <form [formGroup]="formData" autocomplete="off">
+
+      <h6>
+        Purchase Order Master
+      </h6>
+
+      <div class="row p-1">
+
+        @if (!routeEdit) {
+        <mat-form-field class="col-3">
+          <mat-label>{{'purchaseorder.intentNumber' | translate }}</mat-label>
+          <input type="text" formControlName="saleOrderNo" matInput [matAutocomplete]="auto">
+          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="purchaseRequisitionChange()">
+            <mat-option *ngFor="let ptlist of purchaseequisitionDetailslist" [value]="ptlist.requisitionNo">
+              {{ptlist.requisitionNo}}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+        }
+        @if (routeEdit) {
+        <mat-form-field class="col-3">
+          <mat-label>{{'purchaseorder.quotationNumber' | translate }}</mat-label>
+          <input matInput type="text" readonly formControlName="saleOrderId" appFocusOnEnter tabIndex="5">
+        </mat-form-field>
+        }
+
+        <mat-form-field class="col-3">
+          <mat-label [translate]="'purchaseorder.purchaseOrderDate'"></mat-label>
+          <input matInput [matDatepickerFilter]="commonService.disableFuture" [matDatepicker]="picker3"
+            [nonEditable]="picker3" formControlName="purchaseOrderDate" appFocusOnEnter tabIndex="7">
+          <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+          <mat-datepicker #picker3></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="col-3">
+          <mat-label>{{'purchaseorder.supplierCode' | translate }}</mat-label>
+          <input type="text" formControlName="supplierName" matInput (input)="onSupplierInput($event)">
+        </mat-form-field>
+
+        <mat-form-field class="col-3">
+          <mat-label [translate]="'purchaseorder.deliveryDate'"></mat-label>
+          <input matInput [matDatepicker]="picker2" [nonEditable]="picker2" formControlName="deliveryDate"
+            appFocusOnEnter tabIndex="9">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="col-3">
+          <mat-label>{{ 'purchaseorder.stateCode' | translate }}</mat-label>
+          <mat-select formControlName="stateCode" (selectionChange)="getSelectedState()">
+            @for (state of getStateListArray; track state) {
+            <mat-option [value]="state.id">
+              {{state.id}} - {{state.text}}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="col-3">
+          <mat-label [translate]="'purchaseorder.dispatchMode'"></mat-label>
+          <input matInput type="text" formControlName="dispatchMode" appFocusOnEnter tabIndex="12">
+        </mat-form-field>
+
+        <mat-form-field class="col-3">
+          <mat-label [translate]="'purchaseorder.termsOfDelivery'"></mat-label>
+          <input matInput type="text" formControlName="termsOfDelivery" appFocusOnEnter tabIndex="13">
+        </mat-form-field>
+
+        <mat-form-field class="col-3">
+          <mat-label [translate]="'purchaseorder.termsOfPayment'"></mat-label>
+          <input matInput type="text" formControlName="termsOfPayment" appFocusOnEnter tabIndex="14">
+        </mat-form-field>
+
+        <mat-form-field class="col-3">
+          <mat-label [translate]="'purchaseorder.advance'"></mat-label>
+          <input matInput type="number" formControlName="advance" appFocusOnEnter tabIndex="23">
+        </mat-form-field>
+
+      </div>
+
+    </form>
+
+
+    <div class="p-2 card">
+
+      <h6>
+        Purchase Order Details
+      </h6>
+
+      <form [formGroup]="formData1" autocomplete="off">
+
+        <div class="row p-1">
+
+          <mat-form-field class="col-3">
+            <mat-label>{{'purchaseorder.productCode' | translate }}</mat-label>
+            <input type="text" formControlName="productCode" matInput [matAutocomplete]="auto"
+              (input)="getProductByProductCode($event.target.value)">
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="addNewData($event)">
+              <mat-option *ngFor="let ptlist of getProductByProductCodeArray" [value]="ptlist.text">
+                {{ptlist.text}}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+
+          <mat-form-field class="col-3">
+            <mat-label [translate]="'purchaseorder.approvedQty'"></mat-label>
+            <input matInput type="number" formControlName="approvedQty" appFocusOnEnter tabIndex="17">
+          </mat-form-field>
+
+          <mat-form-field class="col-3">
+            <mat-label [translate]="'purchaseorder.rate'"></mat-label>
+            <input matInput type="number" formControlName="rate" appFocusOnEnter tabIndex="18">
+          </mat-form-field>
+
+          <div id="for" class="d-flex justify-content-end mb-3">
+
+            <button mat-raised-button id="submit" type="submit" class="button-color-bule mx-1 text-white"
+              (click)="saveForm()"><i class="fa-solid fa-arrows-rotate"></i>
+              {{ ((formData1.value.index !== null && formData1.value.index !== undefined && formData1.value.index !== 0)
+              ? 'COMMON.UPDATE' : 'COMMON.SAVE') | translate }}
+            </button>
+            <button mat-raised-button id="reset" class="button-color-red text-white mx-1" (click)="resetForm();"><i
+                class="fa-solid fa-arrow-rotate-right"></i>
+              {{ 'COMMON.RESET' | translate }}
+            </button>
+
+          </div>
+
+
+        </div>
+
+      </form>
+    </div>
+
+    <div>
+      <app-table class="table-css" [tableData]="tableData" [showButtons]="false"
+        (editOrDeleteEvent)="editOrDeleteEvent($event)">
+      </app-table>
+    </div>
+
+  </mat-card-content>
+
+  <mat-card-content class="d-flex justify-content-end py-1">
+
+    <div class="d-flex">
+      <div class="px-1"> <span class="px-1"> <b>{{ 'purchaseorder.igst' | translate }} </b></span> :
+        <b class="text-danger">{{ formData.value.totalIgst }} </b>
+      </div>
+      <div class="px-1"> <span class="px-1"> <b> {{'purchaseorder.cgst' | translate }} </b></span> :
+        <b class="text-danger"> {{ formData.value.totalCgst}} </b>
+      </div>
+      <div class="px-1"> <span class="px-1"> <b> {{'purchaseorder.sgst' | translate }} </b></span> :
+        <b class="text-danger"> {{ formData.value.totalSgst}} </b>
+      </div>
+      <div class="px-1"> <span class="px-1"> <b> {{'purchaseorder.amount' | translate }} </b></span> :
+        <b class="text-danger"> {{ formData.value.amount}} </b>
+      </div>
+      <div class="px-1"> <span class="px-1"> <b> {{'purchaseorder.totalTax' | translate }} </b></span> :
+        <b class="text-danger"> {{ formData.value.totalTax}} </b>
+      </div>
+      <div class="px-1"> <span class="px-1"> <b> {{'purchaseorder.totalAmount' | translate }} </b></span> :
+        <b class="text-danger"> {{ formData.value.totalAmount}} </b>
+      </div>
+    </div>
+
+    <div id="button">
+
+      <button id="save" mat-raised-button type="submit"
+        class="button-color-bule mx-3 text-white" (click)="save()"><i class="fa-solid fa-floppy-disk"></i>
+        {{ 'COMMON.SAVE' | translate }}
+      </button>
+      <button id="back" mat-raised-button class="button-color-red text-white mx-3" (click)="back();">
+        {{ 'COMMON.BACK' | translate }}
+      </button>
+      <button id="reset" [hidden]="routeEdit != ''" mat-raised-button class="button-color-red text-white mx-3"
+        (click)="reset();"><i class="fa-solid fa-arrow-rotate-right"></i>
+        {{ 'COMMON.RESET' | translate }}
+      </button>
+      <!-- <button [hidden]="routeEdit == ''" mat-raised-button class="button-color-red text-white mx-3"
+  (click)="return();">
+  {{ 'COMMON.RETURN' | translate }}
+</button> -->
+    </div>
+
+  </mat-card-content>
+
+</mat-card>

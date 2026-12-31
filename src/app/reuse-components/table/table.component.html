@@ -145,7 +145,7 @@
         }
         <tr mat-header-row *matHeaderRowDef="getDisplayedColumns()"></tr>
         <tr mat-row *matRowDef="let row; columns: getDisplayedColumns(); let i = index" (click)="setIndex(row, i); onEditClick(row);"
-          (dblclick)="openDialog('Edit', row)" [style.background]="
+          (dblclick)="openDialog('Edit', row)" [ngClass]="{ 'highlight' : row?.highlight }" [style.background]="
         highlightedRows.indexOf(row) != -1 ? 'lightblue' : ''
       "></tr>
       </table>

@@ -146,9 +146,15 @@ export class ApiConfigService {
   GetProductListsforpreq = `${environment.baseUrl}Transactions/PurchaseRequisitionMaster/GetProductLists`;
   registerPurchaserequisitionDetails = `${environment.baseUrl}Transactions/PurchaseRequisitionMaster/RegisterPurchaserequisition`;
   getPurchaserequisitionDetailsListLoad = `${environment.baseUrl}Transactions/PurchaseRequisitionMaster/GetPurchaseequisitionDetails`;
+  getPurchaseRequisitionList = `${environment.baseUrl}Transactions/PurchaseRequisitionMaster/GetPurchaseRequisitionList`;
   getpurchaserequisitionList = `${environment.baseUrl}Transactions/PurchaseRequisitionMaster/GetPurchaseequisitionDetails`;
   registerPurchaserequisitionaaprovalDetails = `${environment.baseUrl}Transactions/PurchaseRequisitionApproval/RegisterPurchaseRequisitionApproval`;
   //getpurchaserequisitionList = `${environment.baseUrl}Transactions/PurchaseRequisitionMaster/GetPurchaseRequisitionList`;
+
+  
+  getPurchaseOrder = `${environment.baseUrl}Purchase/purchases/GetPurchaseOrder`;
+  getPrreqDeatilList = `${environment.baseUrl}Transactions/PurchaseRequisitionMaster/GetPrreqDeatilList`;
+  addPurchaseOrder = `${environment.baseUrl}Purchase/purchases/AddPurchaseOrder`;
 
   //Stockissues
   getbranchesnosList = `${environment.baseUrl}Transactions/Stockissues/GetbranchesnosList`;

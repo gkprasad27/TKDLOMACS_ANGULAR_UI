@@ -1055,12 +1055,9 @@
   "purchaseorder": {
     "title": "Purchase Order",
     "intentNumber": "Intent Number",
-
-
-
     "requisitionNo": "Requisition No",
     "productId": "Product Id",
-    "productCode": "ProductCode",
+    "productCode": "Product Code",
     "productName": "Product Name",
     "qty": "Qty",
     "last30DaysQty": "last30DaysQty",
