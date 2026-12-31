@@ -58,7 +58,8 @@ export class PurchaseOrderComponent implements OnInit {
   taxPercentage: any;
   tableData = [];
 
-
+  routeEdit = '';
+  
   constructor(
     public commonService: CommonService,
     private formBuilder: FormBuilder,
@@ -72,9 +73,9 @@ export class PurchaseOrderComponent implements OnInit {
     public dialog: MatDialog
   ) {
     this.loginUser = JSON.parse(localStorage.getItem('user'));
-    // if (!this.commonService.checkNullOrUndefined(this.route.snapshot.params.value)) {
-    //   this.routeEdit = this.route.snapshot.params.value;
-    // }
+    if (!this.commonService.checkNullOrUndefined(this.route.snapshot.params.value)) {
+      this.routeEdit = this.route.snapshot.params.value;
+    }
     // if (!this.commonService.checkNullOrUndefined(this.route.snapshot.params.id)) {
     //   this.routeUrl = this.route.snapshot.params.id;
     // }

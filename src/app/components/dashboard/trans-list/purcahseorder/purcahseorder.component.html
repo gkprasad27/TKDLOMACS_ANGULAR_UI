@@ -177,14 +177,10 @@
       <button id="back" mat-raised-button class="button-color-red text-white mx-3" (click)="back();">
         {{ 'COMMON.BACK' | translate }}
       </button>
-      <button id="reset" [hidden]="routeEdit != ''" mat-raised-button class="button-color-red text-white mx-3"
+      <button id="reset"  mat-raised-button class="button-color-red text-white mx-3"
         (click)="reset();"><i class="fa-solid fa-arrow-rotate-right"></i>
         {{ 'COMMON.RESET' | translate }}
       </button>
-      <!-- <button [hidden]="routeEdit == ''" mat-raised-button class="button-color-red text-white mx-3"
-  (click)="return();">
-  {{ 'COMMON.RETURN' | translate }}
-</button> -->
     </div>
 
   </mat-card-content>
