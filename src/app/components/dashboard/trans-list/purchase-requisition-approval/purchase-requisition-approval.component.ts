@@ -156,29 +156,17 @@ export class PurchaseRequisitionApprovalComponent implements OnInit {
 
   //Save Code
   save() {
-    // if (this.routeUrl != '') {
-    //   return;
-    // }
-    let tableData = [];
-    // let content = '';
-    // let availStock = tableData.filter(stock => {
-    //   if ((stock?.approvedQty == null || stock?.approvedQty <= 0)) {
-    //     content = 'Please enter valid Quantity';
-    //     return stock;
-    //   }
-    //   if (stock.availStock == 0 || ((stock.qty == null) && (stock.rate == null))) {
-    //     content = 'Availablilty Stock is 0';
-    //     return stock;
-    //   }
-    // });
-    // if (availStock.length) {
-    //   this.alertService.openSnackBar(`This Product(${availStock[0].productCode}) ${content}`, Static.Close, SnackBar.error);
-    //   return;
-    // }
-    // if (this.dataSource.data.length == 0) {
-    //   this.alertService.openSnackBar(`Product is not added`, Static.Close, SnackBar.error);
-    //   return;
-    // }
+    let content = '';
+    let availStock = this.dataSource.data.filter(stock => {
+      if ((stock?.approvedQty == null || stock?.approvedQty <= 0)) {
+        content = 'Please enter valid Approved Quantity';
+        return stock;
+      }
+    });
+    if (availStock.length) {
+      this.alertService.openSnackBar(`${content}`, Static.Close, SnackBar.error);
+      return;
+    }
     var index = this.dataSource.data.indexOf(1);
     this.dataSource.data.splice(index, 1);
     this.registerpurreq();
