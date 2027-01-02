@@ -1158,10 +1158,12 @@
     "availbleQtyinBranch": "Available Qty in Branch",
     "availbleQtyinGowdown": "Available Qty in Gowdown",
     "last30Daysqty": "Last 30 Days Qty",
+    "branchName": "Branch Name",
     "branch": "Branch"
   },
   "purchaserequisitionapproval": {
     "title": "Purchase Indent Approval",
+    "id": "Requisition Id",
     "requisitionNo": "Requisition No",
     "create": "Create New PurchaseRequisitionApproval",
     "requisitionId": "Requisition Id",
@@ -1173,7 +1175,8 @@
     "qty": "Qty",
     "availbleQtyinBranch": "Available Qty in Branch",
     "availbleQtyinGowdown": "Available Qty in Gowdown",
-    "approvedQty": "Approved Qty"
+    "approvedQty": "Approved Qty",
+    "branchName": "Branch Name"
   },
   "purchaseInvoice": {
     "title": "Purchase Invoice",

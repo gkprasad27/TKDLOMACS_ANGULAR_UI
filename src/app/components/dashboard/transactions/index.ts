@@ -11,11 +11,6 @@ export { JournalVoucherComponent} from './journalvoucher/journalvoucher.componen
 
 export { CreateJournalvoucherComponent } from './journalvoucher/create-journalvoucher/create-journalvoucher.component';
 
-export { CreatePurchaseRequisitionComponent } from './purchaserequisition/create-purchaserequisition/create-purchaserequisition.component';
-export { PurchaserequisitionComponent } from './purchaserequisition/purchaserequisition.component';
-
-export { CreatePurchaseRequisitionapprovalComponent } from './purchaserequisitionapproval/create-purchaserequisitionapproval/create-purchaserequisitionapproval.component';
-export { PurchaserequisitionapprovalComponent } from './purchaserequisitionapproval/purchaserequisitionapproval.component';
 
 export { CreateStockissuesComponent } from './stockissues/create-stockissues/create-stockissues.component';
 export { StockissuesComponent } from './stockissues/stockissues.component';

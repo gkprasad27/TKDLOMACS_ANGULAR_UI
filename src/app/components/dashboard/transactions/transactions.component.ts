@@ -12,8 +12,6 @@ import { BankPaymentComponent } from './bankpayment/bankpayment.component';
 import { BankReceiptComponent } from './bankreceipt/bankreceipt.component';
 import { JournalVoucherComponent } from './journalvoucher/journalvoucher.component';
 import { StockissuesComponent } from './stockissues/stockissues.component';
-import { PurchaserequisitionComponent } from './purchaserequisition/purchaserequisition.component';
-import { PurchaserequisitionapprovalComponent } from './purchaserequisitionapproval/purchaserequisitionapproval.component';
 import { StockreceiptsComponent } from './stockreceipt/stockreceipt.component';
 import { StockshortComponent } from './stockshort/stockshort.component';
 import { OilconversionComponent } from './oilconversion/oilconversion.component';
@@ -42,8 +40,6 @@ import { TableComponent } from '../../../reuse-components/table/table.component'
     BankReceiptComponent,
     JournalVoucherComponent,
     StockissuesComponent,
-    PurchaserequisitionComponent,
-    PurchaserequisitionapprovalComponent,
     StockreceiptsComponent,
     StockshortComponent,
     OilconversionComponent,

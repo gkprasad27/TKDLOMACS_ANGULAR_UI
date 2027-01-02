@@ -14,6 +14,7 @@ import { StockTransferComponent } from './stock-transfer/stock-transfer.componen
 import { PurchaseReturnComponent } from './purchase-return/purchase-return.component';
 import { PurchaseRequisitionComponent } from './purchase-requisition/purchase-requisition.component';
 import { PurchaseOrderComponent } from './purcahseorder/purcahseorder.component';
+import { PurchaseRequisitionApprovalComponent } from './purchase-requisition-approval/purchase-requisition-approval.component';
 // import { BillOfMaterialComponent } from './bom/bom.component'
 // import { GoodsissueComponent } from './goodsissue/goodsissue.component'
 // import { GoodsissueApprovalComponent} from './goodsissueapproval/goodsissueapproval.component'
@@ -292,6 +293,13 @@ export class TransListService {
         this.dynamicComp.component = PurchaseRequisitionComponent;
         this.dynamicComp.tableUrl = this.apiConfigService.getPurchaseRequisitionList;
         this.dynamicComp.list = 'PurchaseRequisitionList';
+        this.dynamicComp.editKey = 'id';
+        return this.dynamicComp;
+      }
+      case 'purchaserequisitionapproval': {
+        this.dynamicComp.component = PurchaseRequisitionApprovalComponent;
+        this.dynamicComp.tableUrl = this.apiConfigService.getPurchaserequisitionDetailsListLoad;
+        this.dynamicComp.list = 'PurchaseequisitionDetailslist';
         this.dynamicComp.editKey = 'id';
         return this.dynamicComp;
       }

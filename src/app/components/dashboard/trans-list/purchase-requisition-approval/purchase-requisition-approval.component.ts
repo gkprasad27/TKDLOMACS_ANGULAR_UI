@@ -1,33 +1,32 @@
 import { Component, OnInit, ViewChild, NgZone } from '@angular/core';
+import { UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CommonService } from '../../../../services/common.service';
+import { ApiConfigService } from '../../../../services/api-config.service';
+
+import { ApiService } from '../../../../services/api.service';
+
+import { MatPaginator } from '@angular/material/paginator';
+import { MatTableDataSource } from '@angular/material/table';
+import { SnackBar, StatusCodes } from '../../../../enums/common/common';
+import { AlertService } from '../../../../services/alert.service';
+import { Static } from '../../../../enums/common/static';
+import { FormControl } from '@angular/forms';
+import { Observable } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { SharedImportModule } from 'src/app/shared/shared-import';
 import { TranslateModule } from '@ngx-translate/core';
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
-import { UntypedFormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CommonService } from '../../../../../services/common.service';
-import { ApiConfigService } from '../../../../../services/api-config.service';
-
-import { ApiService } from '../../../../../services/api.service';
-
-import { MatPaginator } from '@angular/material/paginator';
-import { MatTableDataSource } from '@angular/material/table';
-import { SnackBar, StatusCodes } from '../../../../../enums/common/common';
-import { AlertService } from '../../../../../services/alert.service';
-import { Static } from '../../../../../enums/common/static';
-import { FormControl } from '@angular/forms';
-import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
-import { ActivatedRoute, Router } from '@angular/router';
-import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
-  selector: 'app-create-purchaserequisition',
-  templateUrl: './create-purchaserequisition.component.html',
-  styleUrls: ['./create-purchaserequisition.component.scss'],
+  selector: 'app-purchase-requisition-approval',
+  templateUrl: './purchase-requisition-approval.component.html',
+  styleUrls: ['./purchase-requisition-approval.component.scss'],
   standalone: true,
   imports: [SharedImportModule, TranslateModule, TextFieldModule, TypeaheadModule]
 })
-export class CreatePurchaseRequisitionComponent implements OnInit {
+export class PurchaseRequisitionApprovalComponent implements OnInit {
 
   branchFormData: FormGroup;
   GetBranchesListArray = [];
@@ -39,9 +38,8 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
   branchesList = [];
   getmemberNamesArray = [];
 
-  //displayedColumns: string[] = ['productCode', 'productName', 'hsnNo', 'unitName', 'qty', 'availbleQtyinBranch','rate', 'grossAmount', 'availStock','batchNo', 'delete'
+  //displayedColumns: string[] = ['productCode', 'productName', 'hsnNo', 'unitName', 'qty', 'availbleQtyinBranch', 'availbleQtyinGowdown', 'approvedQty', 'rate', 'grossAmount', 'availStock', 'batchNo', 'delete'
   //];
-
   displayedColumns: string[] = ['productCode', 'productName', 'qty', 'availbleQtyinBranch', 'availbleQtyinGowdown', 'approvedQty', 'delete'
   ];
 
@@ -69,29 +67,30 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
     private commonService: CommonService,
     private apiConfigService: ApiConfigService,
     private apiService: ApiService,
-    private alertService: AlertService,
     private router: Router,
 
+    private alertService: AlertService,
     private activatedRoute: ActivatedRoute,
     private spinner: NgxSpinnerService,
   ) {
     this.branchFormData = this.formBuilder.group({
-        //receiptNo: [null],
-        company: [null],
-        branch: [null],
-        requisitionNo: [null],
-        requisitionDate: [(new Date()).toISOString()],
-        id: '0',
-      });
+      //receiptNo: [null],
+      company: [null],
+      branch: [null],
+      requisitionNo: [null],
+      requisitionDate: [(new Date()).toISOString()],
+      id: '0',
+    });
     const user = JSON.parse(localStorage.getItem('user'));
     if (user != null) {
-      this.branchFormData.patchValue({
-        userId: user.userId,
-        userName: user.userName,
-        shiftId: user.shiftId
-      })
+      this.branchFormData.patchValue
+        ({
+          userId: user.userId,
+          userName: user.userName,
+          shiftId: user.shiftId
+        })
     }
-    
+
     const allowedRoles = ['1', '86', '87', '88', '89', '90', '97', '100'];
 
     if (!allowedRoles.includes(String(user?.role))) {
@@ -106,7 +105,6 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
 
   loadData() {
     const user = JSON.parse(localStorage.getItem('user'));
-
     this.activatedRoute.params.subscribe(params => {
       if (params.id1 != null) {
         this.routeUrl = params.id1;
@@ -202,6 +200,7 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
 
   //issueno code;
   genaratereceiptNo(branch?) {
+    //;
     //setbranch
     let genarateVoucherNoUrl;
     if (branch != null) {
@@ -239,6 +238,7 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
     const tableObj =
     {
       productCode: '', productName: '', qty: '', availbleQtyinBranch: '', availbleQtyinGowdown: '', approvedQty: '', delete: '', text: 'obj'
+      // productCode: '', productName: '', hsnNo: '', unit: '', qty: '', availbleQtyinBranch: '', availbleQtyinGowdown: '', approvedQty:'', rate: '', grossAmount: '', availStock: '', availStockinbranch: '', batchNo: '', delete: '', text: 'obj'
     };
 
     if (this.dataSource != null) {
@@ -257,8 +257,8 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
       productName: [null, [Validators.required]],
       qty: [null],
       availbleQtyinBranch: [null],
-      AvailbleQtyinGowdown: [null],
-      ApprovedQty: [null],
+      availbleQtyinGowdown: [null],
+      approvedQty: [null],
       availStock: [null],
       delete: [null],
     });
@@ -320,6 +320,7 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
 
   //Autocomplete code
   getProductByProductName(value) {
+    ;
     if (value != null && value !== '') {
       const getProductByProductNameUrl = [this.apiConfigService.getProductByProductName].join('/');
       this.apiService.apiPostRequest(getProductByProductNameUrl, { productName: value }).subscribe(
@@ -342,7 +343,7 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
 
   getdata(productCode, index, id) {
     this.setFocus = id + index;
-    //;set branch
+    //set branch
     const branch = this.branchFormData.get('branch')?.value;
 
     if (branch != null && branch !== '' &&
@@ -388,6 +389,7 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
   }
 
   setProductName(name) {
+    ;
     this.tableFormData.patchValue
       ({
         productName: name.value
@@ -398,6 +400,7 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
 
   //Calaculating code
   //calculateAmount(row, index) {
+  //  ;
   //  let amount = 0;
   //  for (let a = 0; a < this.dataSource.data.length; a++) {
   //    if (this.dataSource.data[a].qty) {
@@ -447,18 +450,20 @@ export class CreatePurchaseRequisitionComponent implements OnInit {
     }
     var index = this.dataSource.data.indexOf(1);
     this.dataSource.data.splice(index, 1);
+
+
     this.registerpurreq();
   }
 
   registerpurreq() {
-    const registerStackreceiptsUrl = [this.apiConfigService.registerPurchaserequisitionDetails].join('/');
+    const registerStackreceiptsUrl = [this.apiConfigService.registerPurchaserequisitionaaprovalDetails].join('/');
     const requestObj = { PurreqHdr: this.branchFormData.value, PurreqDetail: this.dataSource.data };
     this.apiService.apiPostRequest(registerStackreceiptsUrl, requestObj).subscribe(
       response => {
         const res = response;
         if (res != null && res.status === StatusCodes.pass) {
           if (res.response != null) {
-            this.alertService.openSnackBar('PurchaseRequisition Created Successfully..', Static.Close, SnackBar.success);
+            this.alertService.openSnackBar('PurchaseRequisitionapproval Created Successfully..', Static.Close, SnackBar.success);
             // this.branchFormData.reset();
           }
         }

@@ -918,8 +918,13 @@
     "id": "Requisition Id",
     "requisitionNo": "Requisition No",
     "requisitionDate": "Date",
-    "company": "Company",
-    "branch": "Branch"
+    "branchName": "Branch Name"
+  },
+  "purchaserequisitionapproval": {
+    "id": "Requisition Id",
+    "requisitionNo": "Requisition No",
+    "requisitionDate": "Date",
+    "branchName": "Branch Name"
   },
   "vehiclerequisition": {
     "title": "VehicleRequisition",
