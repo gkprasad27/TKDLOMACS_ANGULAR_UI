@@ -915,16 +915,16 @@
     "shiftId": "Shift Id"
   },
   "purchaserequisition": {
-    "id": "Requisition Id",
     "requisitionNo": "Requisition No",
     "requisitionDate": "Date",
-    "branchName": "Branch Name"
+    "branchName": "Branch Name",
+    "status": "Status"
   },
   "purchaserequisitionapproval": {
-    "id": "Requisition Id",
     "requisitionNo": "Requisition No",
     "requisitionDate": "Date",
-    "branchName": "Branch Name"
+    "branchName": "Branch Name",
+    "status": "Status"
   },
   "vehiclerequisition": {
     "title": "VehicleRequisition",

@@ -1159,6 +1159,7 @@
     "availbleQtyinGowdown": "Available Qty in Gowdown",
     "last30Daysqty": "Last 30 Days Qty",
     "branchName": "Branch Name",
+    "status": "Status",
     "branch": "Branch"
   },
   "purchaserequisitionapproval": {
@@ -1176,6 +1177,7 @@
     "availbleQtyinBranch": "Available Qty in Branch",
     "availbleQtyinGowdown": "Available Qty in Gowdown",
     "approvedQty": "Approved Qty",
+    "status": "Status",
     "branchName": "Branch Name"
   },
   "purchaseInvoice": {

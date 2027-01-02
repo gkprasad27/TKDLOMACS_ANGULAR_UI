@@ -6,17 +6,6 @@
 
         <div class="row">
 
-          <!-- <mat-form-field class="col-2">
-            <mat-label>{{'purchaserequisition.company' | translate }}</mat-label>
-            <mat-select formControlName="company">
-              @for (comp of compiniesList; track comp) {
-              <mat-option [value]="comp.id">
-                {{comp.text}}
-              </mat-option>
-              }
-            </mat-select>
-          </mat-form-field> -->
-
           <mat-form-field class="col-2">
             <mat-label>{{ 'purchaserequisition.fromBranchName' | translate }}</mat-label>
             <mat-select formControlName="branch" (selectionChange)="genaratereceiptNo();setBranchCode();">
@@ -31,15 +20,15 @@
 
           <mat-form-field class="col-2">
             <mat-label>{{ 'purchaserequisition.receiptNo' | translate }}</mat-label>
-            <input matInput formControlName="requisitionNo">
+            <input matInput readonly formControlName="requisitionNo">
           </mat-form-field>
 
           <mat-form-field class="col-2">
             <mat-label>{{ 'purchaserequisition.receiptDate' | translate }}</mat-label>
             <input matInput [matDatepicker]="picker" formControlName="requisitionDate" appFocusOnEnter tabIndex="4"
               (click)="picker.open()" readonly>
-            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
+            <mat-datepicker-toggle matSuffix [for]="picker" [disabled]="true"></mat-datepicker-toggle>
+            <mat-datepicker #picker [disabled]="true"></mat-datepicker>
           </mat-form-field>
 
         </div>
@@ -60,10 +49,14 @@
             <th mat-header-cell *matHeaderCellDef> {{ 'purchaserequisition.productCode' | translate }} </th>
             <td mat-cell *matCellDef="let element;">
 
-              <input class="typeAhead" [(ngModel)]="element.productCode" type="search"
-                [disabled]="element.text != 'obj'" (typeaheadOnSelect)="getdata($event)"
-                (input)="getProductByProductCode($event.target.value)" [typeahead]="getProductByProductCodeArray"
-                typeaheadOptionField='id'>
+              <mat-form-field appearance="outline" class="product_code" >
+                <input type="text" [disabled]="element.text != 'obj'"  matInput [(ngModel)]="element.productCode" [matAutocomplete]="auto" (input)="getProductByProductCode($event.target.value)" >
+                <mat-autocomplete #auto="matAutocomplete" (optionSelected)="getdata($event)">
+                  <mat-option *ngFor="let ptlist of getProductByProductCodeArray" [value]="ptlist.id">
+                    {{ptlist.id}}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
 
             </td>
           </ng-container>
@@ -71,10 +64,7 @@
           <ng-container matColumnDef="productName">
             <th mat-header-cell *matHeaderCellDef> {{ 'purchaserequisition.productName' | translate }} </th>
             <td mat-cell *matCellDef="let element;">
-              <input class="typeAhead" [(ngModel)]="element.productName" type="search"
-                [disabled]="element.text != 'obj'" (typeaheadOnSelect)="setProductName($event)"
-                (input)="getProductByProductName($event.target.value)" [typeahead]="getProductByProductNameArray"
-                typeaheadOptionField='text'>
+              <input [(ngModel)]="element.productName" type="text" disabled>
             </td>
           </ng-container>
 
@@ -90,42 +80,26 @@
           <ng-container matColumnDef="availbleQtyinBranch">
             <th mat-header-cell *matHeaderCellDef>{{ 'purchaserequisition.availbleQtyinBranch' | translate }}</th>
             <td mat-cell *matCellDef="let element">
-              <input matInput [value]="element.availbleQtyinBranch" disabled [(ngModel)]="element.availbleQtyinBranch" (input)="
-                  setToFormModel(
-                    element.text,
-                    'availbleQtyinBranch',
-                    element.availbleQtyinBranch
-                  )
-                " />
+              <input matInput [value]="element.availbleQtyinBranch" disabled
+                [(ngModel)]="element.availbleQtyinBranch" />
             </td>
           </ng-container>
 
-          <ng-container matColumnDef="availbleQtyinGowdown" >
-            <th mat-header-cell *matHeaderCellDef >{{ 'purchaserequisition.availbleQtyinGowdown' |
+          <ng-container matColumnDef="availbleQtyinGowdown">
+            <th mat-header-cell *matHeaderCellDef>{{ 'purchaserequisition.availbleQtyinGowdown' |
               translate }}</th>
-            <td mat-cell *matCellDef="let element" >
-              <input matInput [value]="element.availbleQtyinGowdown" disabled [(ngModel)]="element.availbleQtyinGowdown" (input)="
-                  setToFormModel(
-                    element.text,
-                    'availbleQtyinGowdown',
-                    element.availbleQtyinGowdown
-                  )
-                " />
+            <td mat-cell *matCellDef="let element">
+              <input matInput [value]="element.availbleQtyinGowdown" disabled
+                [(ngModel)]="element.availbleQtyinGowdown" />
             </td>
           </ng-container>
 
 
-          <ng-container matColumnDef="last30Daysqty" >
-            <th mat-header-cell *matHeaderCellDef >{{ 'purchaserequisition.last30Daysqty' |
+          <ng-container matColumnDef="last30Daysqty">
+            <th mat-header-cell *matHeaderCellDef>{{ 'purchaserequisition.last30Daysqty' |
               translate }}</th>
-            <td mat-cell *matCellDef="let element" >
-              <input matInput [value]="element.last30Daysqty" disabled [(ngModel)]="element.last30Daysqty" (input)="
-                  setToFormModel(
-                    element.text,
-                    'last30Daysqty',
-                    element.last30Daysqty
-                  )
-                " />
+            <td mat-cell *matCellDef="let element">
+              <input matInput [value]="element.last30Daysqty" disabled [(ngModel)]="element.last30Daysqty" />
             </td>
           </ng-container>
 
@@ -190,7 +164,7 @@
             <!--<mat-label>{{ 'COMMON.PRINT' | translate }}</mat-label>-->
             <!--<mat-slide-toggle formControlName="printBill"></mat-slide-toggle>-->
           </div>
-          <button mat-raised-button type="submit" class="button-color-bule mr-2 text-white" (click)="save()">
+          <button mat-raised-button type="submit" [disabled]="routeUrl != ''" class="button-color-bule mr-2 text-white" (click)="save()">
             <!-- <mat-icon>save</mat-icon> -->
             {{ 'COMMON.SAVE' | translate }}
           </button>
